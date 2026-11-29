@@ -935,7 +935,8 @@
    "load": "machine:chest_press",
    "warmup": false,
    "form": "Handles at mid-chest, press out, come back until your chest stretches.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "Bench Press: Machine"
   },
   {
    "id": "Leverage_Incline_Chest_Press",
@@ -2188,6 +2189,124 @@
    "reviewed": true,
    "custom": true,
    "why": "Not in free-exercise-db; a calf warm-up."
+  },
+  {
+   "id": "Zottman_Curl",
+   "name": "Zottman curl",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [],
+   "class": "isolation",
+   "pattern": "elbow_flex",
+   "stretched": false,
+   "load": "dumbbell",
+   "warmup": false,
+   "form": "Curl up palms up, turn your palms down at the top, lower slowly.",
+   "reviewed": true,
+   "drawing": "Zottman Curl with Dumbbells",
+   "custom": true,
+   "why": "Added 29 November for variety; its drawing is exact."
+  },
+  {
+   "id": "One_Arm_Cable_Upright_Row",
+   "name": "One-arm cable upright row",
+   "primary": [
+    "side_delts"
+   ],
+   "secondary": [],
+   "class": "isolation",
+   "pattern": "lateral_raise",
+   "stretched": false,
+   "load": "cable",
+   "warmup": false,
+   "form": "Low pulley, lead with your elbow out to the side, stop at shoulder height.",
+   "reviewed": true,
+   "drawing": "Upright Cable Row",
+   "custom": true,
+   "why": "Added 29 November for variety; its drawing is exact. Elbow-led to shoulder height is side delts, like the dumbbell upright row."
+  },
+  {
+   "id": "Dumbbell_Squat",
+   "name": "Dumbbell squat",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "class": "compound",
+   "pattern": "squat",
+   "stretched": false,
+   "load": "dumbbell",
+   "warmup": false,
+   "form": "Dumbbells at your sides, sit down between your heels, stand up tall.",
+   "reviewed": true,
+   "drawing": "Squats: Dumbbells",
+   "custom": true,
+   "why": "Added 29 November for variety; its drawing is exact."
+  },
+  {
+   "id": "Seated_Barbell_Shoulder_Press",
+   "name": "Seated barbell shoulder press",
+   "primary": [
+    "front_delts"
+   ],
+   "secondary": [
+    "side_delts",
+    "triceps"
+   ],
+   "class": "heavy",
+   "pattern": "v_push",
+   "stretched": false,
+   "load": "barbell",
+   "warmup": false,
+   "form": "Sit tall on an upright bench, bar from your collarbone to straight arms overhead.",
+   "reviewed": true,
+   "drawing": "Seated Military Press",
+   "custom": true,
+   "why": "Added 29 November for the shoulders and arms day: the standing overhead press has no exact drawing, the seated one does."
+  },
+  {
+   "id": "One_Arm_Dumbbell_Shoulder_Press",
+   "name": "One-arm dumbbell shoulder press",
+   "primary": [
+    "front_delts"
+   ],
+   "secondary": [
+    "side_delts",
+    "triceps"
+   ],
+   "class": "compound",
+   "pattern": "v_push",
+   "stretched": false,
+   "load": "dumbbell",
+   "warmup": false,
+   "form": "Stand tall, free hand on your hip, press from your shoulder to straight up.",
+   "reviewed": true,
+   "drawing": "One Arm Dumbbell Shoulder Press",
+   "custom": true,
+   "why": "Added 29 November for the shoulders and arms day; its drawing is exact."
+  },
+  {
+   "id": "Standing_Rear_Delt_Raise_Head_On_Bench",
+   "name": "Rear-delt raise, head on bench",
+   "primary": [
+    "rear_delts"
+   ],
+   "secondary": [
+    "back"
+   ],
+   "class": "isolation",
+   "pattern": "rear_delt",
+   "stretched": false,
+   "load": "dumbbell",
+   "warmup": false,
+   "form": "Bend over with your forehead resting on a bench, raise the dumbbells out to the sides.",
+   "reviewed": true,
+   "drawing": "Bent Over Rear Deltoid Raise With Head On Bench",
+   "custom": true,
+   "why": "Added 29 November for variety; its drawing is exact. The forehead rests on the bench, not the chest, so it is not a chest-pad exercise."
   },
   {
    "id": "Cable_Crunch",

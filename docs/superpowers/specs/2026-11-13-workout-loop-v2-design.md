@@ -52,7 +52,8 @@ colours or components.
 
 ## Her setup
 
-- **Schedule:** 4 lifting days a week, about 60 minutes each. Sessions go in
+- **Schedule:** 5 lifting days a week (changed 29 November: she goes to
+  about one class a week now), about 60 minutes each. Sessions go in
   order, not by weekday, so a missed day shifts the rest and nothing is lost.
 - **Goals:** lean muscle and strength, balanced across muscle groups. Arms
   are slightly weaker, so biceps and triceps each get about 2 to 3 more weekly
@@ -72,23 +73,26 @@ carries its reason and its confidence rating from the research report.
 
 ### Weekly structure
 
-- **Split (changed 16 November, her choice):** four focused days, two muscle
-  groups each, so every muscle is trained hard once a week:
+- **Split (changed 29 November, her choice):** five days, with one leg day:
   1. Back + biceps
-  2. Glutes + hamstrings, ending with abs
-  3. Chest + triceps, with a little shoulder work
-  4. Quads + glutes, ending with abs
+  2. Legs: squat, Romanian deadlift, a lunge or second squat, leg curl,
+     glutes, leg extension. No abs, so the hour is all legs.
+  3. Chest + triceps, with optional shoulder work
+  4. Full body: a lighter squat and hinge, chest, back, a little of
+     everything, ending with abs
+  5. Shoulders + arms: shoulder press, lateral raises, rear delts, curls and
+     triceps, ending with abs
 
-  The research finds growth about equal to twice a week when weekly sets
-  match, with a slight edge to twice (Schoenfeld 2019, Pelland 2024). She
-  chose focus. Each day carries its muscles' whole week.
-- **Full body every other week:** on alternate weeks, the quads + glutes day
-  is a full body day instead.
+  The 16 November split had two leg days (plus a full body day every other
+  week in place of one); she found that too much legs. Legs and full body
+  are never next to each other. Arms are trained on two days, every other
+  muscle has one main day; the research finds growth about equal to twice a
+  week when weekly sets match (Schoenfeld 2019, Pelland 2024).
 - **Volume:** counted per muscle per week in fractional sets. A set counts 1
   for each primary muscle of its exercise and 0.5 for each secondary muscle.
   Warm-up sets count 0.
-  - Start at 10 sets per muscle (biceps and triceps 12 to 13, shoulders 5
-    as a small extra), then grow toward 16 (arms 18), never past 20.
+  - Start at 10 sets per muscle (biceps and triceps 12 to 13, shoulders 8),
+    then grow toward 16 (arms 18, shoulders 14), never past 20.
   - At most 12 fractional sets per muscle in one session, since each muscle
     has one day a week.
   - Each session holds at least 14 working sets and at most 22 sets in all
@@ -152,10 +156,14 @@ Reactive, not on a calendar, because the evidence for fixed deloads is thin.
 
 ### Exercises stay long enough to progress
 
-- **Big lifts** (the heavy compounds) stay for a long time and change only
-  on a second stall or when she complains.
-- **Small exercises** rotate every 4 to 6 weeks, or straight away when she
-  complains.
+- **Big lifts** (the heavy compounds) stay for 6 weeks, or change sooner
+  on a second stall or when she complains. (Changed 29 November: they used
+  to stay indefinitely, and she found the weeks too repetitive.)
+- **Small exercises** rotate every 3 weeks (was 5), or straight away when
+  she complains. Up to three exercises rotate in one session.
+- **When a slot rotates, something fresh comes in:** exercises done in the
+  last 6 weeks rank below ones she has not done lately, and the model is
+  told the same. A slot with no other exercise that fits stays as it is.
 - **Bodyweight exercises** appear now and then: at most one per session, and
   only where one fits the slot.
 

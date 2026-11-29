@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { buildSession, type Picker } from "./build.ts";
-import { catalogue, exercise, family } from "./catalogue.ts";
+import { fits, recentlyDone } from "./candidates.ts";
+import { catalogue, exercise, family, isBodyweight } from "./catalogue.ts";
 import { checkPlan } from "./check.ts";
 import { DEFAULT_EQUIPMENT as EQ, isWeighted, loadable } from "./equipment.ts";
 import { rng, simulate } from "./fixtures.mts";
@@ -118,7 +119,7 @@ test("leg days warm up the legs, upper days the upper body", async () => {
   const legs = new Set(["quads", "hamstrings", "glutes"]);
   for (const s of h) {
     if (s.plan.position.type === "full") continue;
-    const lower = s.plan.position.type === "glutes_hams" || s.plan.position.type === "quads_glutes";
+    const lower = s.plan.position.type === "legs";
     for (const w of s.plan.warmup.filter((w) => !w.practice)) {
       const isLeg = exercise(w.exerciseId)!.primary.some((m) => legs.has(m));
       assert.equal(isLeg, lower, `${s.plan.position.type}: ${exercise(w.exerciseId)!.name}`);
@@ -128,20 +129,48 @@ test("leg days warm up the legs, upper days the upper body", async () => {
   }
 });
 
-test("big lifts keep their exercise week to week; at most two small ones rotate in a session", async () => {
-  const h = await simulate(24, { seed: 5 });
-  const byKey = new Map<string, string[]>();
-  for (const s of h) for (const x of s.plan.exercises) byKey.set(x.slot, [...(byKey.get(x.slot) ?? []), x.main.exerciseId]);
-  for (const s of h) {
-    assert.ok(s.plan.exercises.filter((x) => x.change?.kind === "rotation").length <= 2);
-  }
-  const heavy = h[0].plan.exercises.filter((x) => x.class === "heavy").map((x) => x.slot);
-  for (const k of heavy) {
-    const changes = (byKey.get(k) ?? []).filter((id, i, a) => i > 0 && id !== a[i - 1]).length;
-    assert.ok(changes <= 2, `${k} changed ${changes} times`);
-  }
-  const small = [...byKey.entries()].filter(([k]) => !heavy.includes(k) && !k.endsWith(":7") && !k.endsWith(":8"));
-  assert.ok(small.some(([, ids]) => new Set(ids).size > 1), "small exercises do rotate over six weeks");
+test("big lifts keep their exercise for six weeks, small ones for three; at most three rotate in a session", async () => {
+  const h = await simulate(40, { seed: 5 });
+  const WEEK = 7 * 864e5;
+  for (const s of h) assert.ok(s.plan.exercises.filter((x) => x.change?.kind === "rotation").length <= 3);
+  // Every rotation comes after the slot's exercise had its full time.
+  const since = new Map<string, { id: string; at: number }>();
+  let heavyRotated = false;
+  let smallRotated = false;
+  for (const s of h)
+    for (const x of s.plan.exercises) {
+      const prev = since.get(x.slot);
+      if (prev && prev.id !== x.main.exerciseId && x.change?.kind === "rotation") {
+        const weeks = x.class === "heavy" ? 6 : 3;
+        assert.ok(s.date.getTime() - prev.at >= weeks * WEEK, `${x.slot} rotated after ${(s.date.getTime() - prev.at) / WEEK} weeks`);
+        if (x.class === "heavy") heavyRotated = true;
+        else smallRotated = true;
+      }
+      if (!prev || prev.id !== x.main.exerciseId) since.set(x.slot, { id: x.main.exerciseId, at: s.date.getTime() });
+    }
+  assert.ok(smallRotated, "small exercises rotate");
+  assert.ok(heavyRotated, "big lifts rotate too, after a longer block");
+});
+
+test("a rotation brings back something done lately only when nothing fresh fits", async () => {
+  const h = await simulate(40, { seed: 7 });
+  let rotations = 0;
+  h.forEach((s, i) => {
+    const recent = recentlyDone(h.slice(0, i), s.date);
+    const today = s.plan.exercises.map((x) => x.main.exerciseId);
+    for (const x of s.plan.exercises) {
+      if (x.change?.kind !== "rotation") continue;
+      rotations++;
+      assert.notEqual(x.main.exerciseId, x.previous, `${x.slot} rotated to itself`);
+      if (!recent.has(x.main.exerciseId)) continue;
+      const slot = skeleton(s.plan.position).slots.find((y) => y.key === x.slot)!;
+      const fresh = catalogue().filter(
+        (e) => fits(e, slot) && !isBodyweight(e) && !recent.has(e.id) && !today.includes(e.id) && e.id !== x.previous,
+      );
+      assert.deepEqual(fresh.map((e) => e.name), [], `${x.slot}: ${exercise(x.main.exerciseId)!.name} again though fresh options fit`);
+    }
+  });
+  assert.ok(rotations > 10, `${rotations} rotations`);
 });
 
 test("at most one bodyweight exercise in a session's working sets", async () => {

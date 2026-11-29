@@ -11,16 +11,16 @@ import { readByKeywords } from "./read.ts";
 const DAY = 864e5;
 const t0 = new Date("2026-11-15T08:00:00Z");
 
-/** Upper A, logged as written, then a note, then Upper A again a cycle later. */
+/** Back and biceps, logged as written, then a note, then back and biceps again a week later. */
 async function upperAWith(noteFor: (plan: SessionRecord["plan"]) => Note[]) {
   const history: SessionRecord[] = [];
   let now = t0;
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 5; i++) {
     const { plan } = await buildSession({ history, notes: [], equipment: EQ, now });
     history.push({ workoutId: `w${i}`, date: now, plan, logs: logAll(plan, () => ({ reps: 8, tap: "done" })) });
     now = new Date(now.getTime() + 2 * DAY);
   }
-  const notes = noteFor(history[0].plan).map((n) => ({ ...n, createdAt: new Date(history[3].date.getTime() + DAY) }));
+  const notes = noteFor(history[0].plan).map((n) => ({ ...n, createdAt: new Date(history[4].date.getTime() + DAY) }));
   const next = await buildSession({ history, notes, equipment: EQ, now });
   return { first: history[0].plan, next: next.plan, history, notes, now };
 }
@@ -65,11 +65,11 @@ test("undo deletes the note's effect and the original exercise comes back", asyn
   assert.notEqual(swapped.main.exerciseId, slotOf(first, "biceps").main.exerciseId);
   const later = [...history, { workoutId: "w5", date: now, plan: next, logs: logAll(next, () => ({ reps: 8, tap: "done" as const })) }];
   const undone = notes.map((n) => ({ ...n, undoneAt: new Date(now.getTime() + DAY) }));
-  // Run to the next Upper A.
+  // Run to the next back and biceps day.
   let h = later;
   let t = new Date(now.getTime() + 2 * DAY);
   let plan = next;
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 5; i++) {
     plan = (await buildSession({ history: h, notes: undone, equipment: EQ, now: t })).plan;
     h = [...h, { workoutId: `u${i}`, date: t, plan, logs: logAll(plan, () => ({ reps: 8, tap: "done" as const })) }];
     t = new Date(t.getTime() + 2 * DAY);
@@ -106,6 +106,6 @@ test("saying worn out makes the rest of the cycle lighter", async () => {
 
 test("disliking the only exercise for a slot leaves the slot out instead of failing the workout", async () => {
   const notes: Note[] = [{ id: "d1", reason: "dislike", exerciseId: "Leg_Extensions", text: "hate leg extensions", createdAt: t0, undoneAt: null }];
-  const built = await buildSession({ history: [], notes, equipment: EQ, now: t0, position: { type: "quads_glutes", cycle: 0, index: 3 } });
+  const built = await buildSession({ history: [], notes, equipment: EQ, now: t0, position: { type: "legs", cycle: 0, index: 1 } });
   assert.ok(!built.plan.exercises.some((x) => x.main.exerciseId === "Leg_Extensions" || x.swap?.exerciseId === "Leg_Extensions"));
 });

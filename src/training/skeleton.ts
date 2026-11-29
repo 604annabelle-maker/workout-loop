@@ -6,11 +6,13 @@
  * each gets. The model only fills slots (choose.ts), and check.ts refuses any
  * filling that does not train the slot's muscle.
  *
- * A "week" here is a cycle of four sessions in order: back and biceps,
- * glutes and hamstrings, chest and triceps, quads and glutes. Sessions go in
- * order rather than by weekday, so a missed day shifts the rest and nothing
- * is lost. Every other cycle, the quads and glutes day is full body instead. Weekly volume is aimed at per cycle; the summary in the
- * email counts Sunday to Saturday, which is what she sees.
+ * A "week" here is a cycle of five sessions in order: back and biceps, legs,
+ * chest and triceps, full body, shoulders and arms. There is one leg day; the
+ * full body day trains legs lightly and sits two sessions after it, so legs
+ * never come two days running. Sessions go in order rather than by weekday,
+ * so a missed day shifts the rest and nothing is lost. Weekly volume is aimed
+ * at per cycle; the summary in the email counts Sunday to Saturday, which is
+ * what she sees.
  */
 
 import type { Pattern } from "./catalogue";
@@ -30,20 +32,26 @@ import {
   type Targeted,
 } from "./rules";
 
-export const SESSION_TYPES = ["back_biceps", "glutes_hams", "chest_triceps", "quads_glutes", "full"] as const;
+export const SESSION_TYPES = ["back_biceps", "legs", "chest_triceps", "full", "shoulders_arms", "glutes_hams", "quads_glutes"] as const;
 export type SessionType = (typeof SESSION_TYPES)[number];
 
 export const SESSION_NAME: Record<SessionType, string> = {
   back_biceps: "Back + biceps",
-  glutes_hams: "Glutes + hamstrings",
+  legs: "Legs",
   chest_triceps: "Chest + triceps",
-  quads_glutes: "Quads + glutes",
   full: "Full body",
+  shoulders_arms: "Shoulders + arms",
+  // The two leg days of the old four-day split, kept so sessions already sent still read and render.
+  glutes_hams: "Glutes + hamstrings",
+  quads_glutes: "Quads + glutes",
 };
 
+/** The week in order. */
+export const CYCLE: SessionType[] = ["back_biceps", "legs", "chest_triceps", "full", "shoulders_arms"];
+
 /** Which days count as upper and lower, for "send me an upper workout". */
-export const UPPER: SessionType[] = ["back_biceps", "chest_triceps"];
-export const LOWER: SessionType[] = ["glutes_hams", "quads_glutes"];
+export const UPPER: SessionType[] = ["back_biceps", "chest_triceps", "shoulders_arms"];
+export const LOWER: SessionType[] = ["legs"];
 
 export interface SlotSpec {
   /** Stable across weeks: "back_biceps:2". Rotation is tracked per key. */
@@ -89,11 +97,17 @@ const finisher = (type: SessionType, n: number): SlotSpec[] =>
   );
 
 /**
- * Four focused days, two muscle groups each, as she chose: every muscle is
- * trained hard once a week. The research finds growth about equal to twice a
- * week when weekly sets match (Schoenfeld 2019, Pelland 2024, a slight edge
- * to twice), so each day carries the whole week's sets for its muscles.
- * Chest day has a little shoulder work, and both leg days end with abs.
+ * Five days (changed 29 November, her choice): one leg day, as she asked,
+ * a full body day that keeps a lighter squat and hinge, and a shoulders and
+ * arms day now that she goes to fewer classes. Arms get two days a week,
+ * which suits their small lean; every other muscle has one main day, and the
+ * research finds growth about equal to twice a week when weekly sets match
+ * (Schoenfeld 2019, Pelland 2024). Abs end the full body and shoulders and
+ * arms days, so the leg day keeps its whole hour for legs.
+ *
+ * Slot numbers are stable keys: a slot that is removed leaves its number
+ * unused rather than shifting the rest, so rotation history stays with the
+ * right slot.
  */
 export const TEMPLATES: Record<SessionType, SlotSpec[]> = {
   back_biceps: [
@@ -101,9 +115,52 @@ export const TEMPLATES: Record<SessionType, SlotSpec[]> = {
     s("back_biceps", 2, "back", "compound", ["v_pull"], [3, 4], PULLDOWN, { preferStretched: true }),
     s("back_biceps", 3, "back", "compound", ["h_pull"], [2, 3], PULL),
     s("back_biceps", 4, "back", "isolation", ["pullover"], [0, 3], {}),
-    s("back_biceps", 5, "biceps", "isolation", ["elbow_flex"], [3, 4], {}, { preferStretched: true }),
-    s("back_biceps", 6, "biceps", "isolation", ["elbow_flex"], [2, 4], {}),
+    s("back_biceps", 5, "biceps", "isolation", ["elbow_flex"], [2, 4], {}, { preferStretched: true }),
+    s("back_biceps", 6, "biceps", "isolation", ["elbow_flex"], [0, 3], {}),
   ],
+  // The one leg day: everything for quads, hamstrings and glutes, no abs.
+  legs: [
+    s("legs", 1, "quads", "heavy", ["squat"], [3, 4], { glutes: 0.5 }),
+    s("legs", 2, "hamstrings", "heavy", ["hinge"], [3, 4], { glutes: 0.5 }),
+    s("legs", 3, "quads", "compound", ["squat", "lunge"], [2, 3], { glutes: 0.5 }),
+    s("legs", 4, "hamstrings", "isolation", ["knee_flex"], [3, 4], {}, { preferStretched: true }),
+    s("legs", 5, "glutes", "isolation", ["abduction", "hip_ext"], [2, 3], {}),
+    s("legs", 6, "quads", "isolation", ["knee_ext"], [0, 3], {}),
+    s("legs", 7, "glutes", "compound", ["lunge", "hinge", "hip_ext"], [0, 3], { hamstrings: 0.5 }),
+  ],
+  chest_triceps: [
+    s("chest_triceps", 1, "chest", "heavy", ["h_push"], [3, 4], PRESS),
+    s("chest_triceps", 2, "chest", "compound", ["h_push"], [3, 4], PRESS, { preferStretched: true }),
+    s("chest_triceps", 3, "chest", "isolation", ["fly"], [0, 3], {}),
+    // Shoulders have their own day now, so this is optional.
+    s("chest_triceps", 4, "side_delts", "isolation", ["lateral_raise"], [0, 3], {}),
+    s("chest_triceps", 5, "triceps", "isolation", ["elbow_ext"], [2, 4], {}, { preferStretched: true }),
+    s("chest_triceps", 6, "triceps", "isolation", ["elbow_ext"], [0, 3], {}),
+  ],
+  // Lighter on legs than before: the squat and hinge stay, at two or three sets, and the leg extension is gone.
+  full: [
+    s("full", 1, "quads", "heavy", ["squat"], [2, 3], { glutes: 0.5 }),
+    s("full", 2, "chest", "compound", ["h_push"], [2, 3], PRESS),
+    s("full", 3, "back", "compound", ["v_pull", "h_pull"], [2, 3], PULLDOWN),
+    s("full", 4, "hamstrings", "compound", ["hinge"], [2, 3], { glutes: 0.5 }),
+    s("full", 5, "glutes", "compound", ["hip_ext", "lunge", "hinge"], [0, 2], { hamstrings: 0.5 }),
+    s("full", 7, "side_delts", "isolation", ["lateral_raise"], [0, 3], {}),
+    s("full", 8, "biceps", "isolation", ["elbow_flex"], [0, 2], {}),
+    s("full", 9, "triceps", "isolation", ["elbow_ext"], [0, 2], {}),
+    ...finisher("full", 10),
+  ],
+  shoulders_arms: [
+    s("shoulders_arms", 1, "front_delts", "heavy", ["v_push"], [3, 4], { side_delts: 0.5, triceps: 0.5 }),
+    s("shoulders_arms", 2, "side_delts", "isolation", ["lateral_raise"], [3, 4], {}),
+    s("shoulders_arms", 3, "rear_delts", "isolation", ["rear_delt"], [2, 3], { back: 0.5 }),
+    s("shoulders_arms", 4, "biceps", "isolation", ["elbow_flex"], [2, 4], {}, { preferStretched: true }),
+    s("shoulders_arms", 5, "triceps", "isolation", ["elbow_ext"], [2, 4], {}, { preferStretched: true }),
+    s("shoulders_arms", 6, "side_delts", "isolation", ["lateral_raise"], [0, 3], {}),
+    s("shoulders_arms", 7, "biceps", "isolation", ["elbow_flex"], [0, 3], {}),
+    s("shoulders_arms", 8, "triceps", "isolation", ["elbow_ext"], [0, 3], {}),
+    ...finisher("shoulders_arms", 9),
+  ],
+  // The old split's two leg days. Not in the cycle any more; kept so past sessions still have their slots.
   glutes_hams: [
     s("glutes_hams", 1, "hamstrings", "heavy", ["hinge"], [3, 4], { glutes: 0.5 }),
     // A glute-led lunge or step-up: the hip thrust has no accurate drawing, and a second heavy hinge would be too much.
@@ -112,14 +169,6 @@ export const TEMPLATES: Record<SessionType, SlotSpec[]> = {
     s("glutes_hams", 4, "glutes", "isolation", ["abduction", "hip_ext"], [2, 3], {}),
     s("glutes_hams", 5, "glutes", "isolation", ["hip_ext"], [0, 3], { hamstrings: 0.5 }),
     ...finisher("glutes_hams", 6),
-  ],
-  chest_triceps: [
-    s("chest_triceps", 1, "chest", "heavy", ["h_push"], [3, 4], PRESS),
-    s("chest_triceps", 2, "chest", "compound", ["h_push"], [3, 4], PRESS, { preferStretched: true }),
-    s("chest_triceps", 3, "chest", "isolation", ["fly"], [0, 3], {}),
-    s("chest_triceps", 4, "side_delts", "isolation", ["lateral_raise"], [2, 6], {}),
-    s("chest_triceps", 5, "triceps", "isolation", ["elbow_ext"], [3, 4], {}, { preferStretched: true }),
-    s("chest_triceps", 6, "triceps", "isolation", ["elbow_ext"], [2, 4], {}),
   ],
   quads_glutes: [
     s("quads_glutes", 1, "quads", "heavy", ["squat"], [3, 4], { glutes: 0.5 }),
@@ -130,39 +179,32 @@ export const TEMPLATES: Record<SessionType, SlotSpec[]> = {
     s("quads_glutes", 5, "glutes", "compound", ["lunge", "hinge"], [0, 3], { quads: 1 }),
     ...finisher("quads_glutes", 6),
   ],
-  full: [
-    s("full", 1, "quads", "heavy", ["squat"], [3, 4], { glutes: 0.5 }),
-    s("full", 2, "chest", "compound", ["h_push"], [2, 3], PRESS),
-    s("full", 3, "back", "compound", ["v_pull", "h_pull"], [2, 3], PULLDOWN),
-    s("full", 4, "hamstrings", "compound", ["hinge"], [2, 3], { glutes: 0.5 }),
-    s("full", 5, "glutes", "compound", ["hip_ext", "lunge", "hinge"], [2, 3], { hamstrings: 0.5 }),
-    s("full", 6, "quads", "isolation", ["knee_ext"], [0, 3], {}),
-    s("full", 7, "side_delts", "isolation", ["lateral_raise"], [0, 3], {}),
-    s("full", 8, "biceps", "isolation", ["elbow_flex"], [0, 2], {}),
-    s("full", 9, "triceps", "isolation", ["elbow_ext"], [0, 2], {}),
-    ...finisher("full", 10),
-  ],
 };
 
-/** The four focused days in order; every other cycle the quads and glutes day is full body instead. */
-export function cycleTypes(cycle: number): SessionType[] {
-  return ["back_biceps", "glutes_hams", "chest_triceps", cycle % 2 === 1 ? "full" : "quads_glutes"];
+/** The week in order. The cycle number is kept so a week's sessions can be found together. */
+export function cycleTypes(_cycle: number): SessionType[] {
+  return CYCLE;
 }
 
 export interface Position {
   type: SessionType;
-  /** Which cycle of four this is, from 0. */
+  /** Which cycle this is, from 0. */
   cycle: number;
-  /** Where in the cycle, 0 to 3. */
+  /** Where in the cycle, from 0. */
   index: number;
 }
 
-/** The session after the last one sent, in order. With no history, Upper A of cycle 0. */
+/**
+ * The session after the last one sent, in order. With no history, back and
+ * biceps of cycle 0. A session from the old four-day split carries on by its
+ * place: after its glutes day comes chest, after its quads or full body day
+ * comes shoulders and arms.
+ */
 export function nextPosition(last: Position | null): Position {
-  if (!last) return { type: "back_biceps", cycle: 0, index: 0 };
-  const index = (last.index + 1) % 4;
+  if (!last) return { type: CYCLE[0], cycle: 0, index: 0 };
+  const index = (last.index + 1) % CYCLE.length;
   const cycle = index === 0 ? last.cycle + 1 : last.cycle;
-  return { type: cycleTypes(cycle)[index], cycle, index };
+  return { type: CYCLE[index], cycle, index };
 }
 
 export type Targets = Record<Targeted, number>;

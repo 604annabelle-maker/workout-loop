@@ -88,15 +88,16 @@ export function decide(
 
   if (ctx.swapExercise) return { mode: "open", change: { kind: "stall" }, previous: cur.id };
 
-  // Big lifts stay; small exercises rotate after a few weeks.
-  if (slot.class !== "heavy" && h.since && ctx.now.getTime() - h.since.getTime() >= ROTATION.smallWeeks * WEEK)
+  // Small exercises rotate after a few weeks, big lifts after a longer block.
+  const weeks = slot.class === "heavy" ? ROTATION.heavyWeeks : ROTATION.smallWeeks;
+  if (h.since && ctx.now.getTime() - h.since.getTime() >= weeks * WEEK)
     return { mode: "open", change: { kind: "rotation" }, previous: cur.id, dueSince: h.since };
 
   return { mode: "locked", exerciseId: cur.id };
 }
 
 /**
- * At most two slots change for rotation in one session; the ones due longest
+ * At most three slots change for rotation in one session; the ones due longest
  * go first and the rest wait. Changes she asked for, by note or by a stall,
  * are never held back.
  */
@@ -110,6 +111,14 @@ export function capRotations(decisions: Decision[], histories: SlotHistory[]): D
     due.some((x) => x.i === i) && !keep.has(i) && histories[i].current
       ? { mode: "locked", exerciseId: histories[i].current as string }
       : d,
+  );
+}
+
+/** Exercises planned in any slot within the last few weeks. */
+export function recentlyDone(history: SessionRecord[], now: Date): Set<string> {
+  const after = now.getTime() - ROTATION.recentWeeks * WEEK;
+  return new Set(
+    history.filter((s) => s.date.getTime() >= after && s.date.getTime() <= now.getTime()).flatMap((s) => s.plan.exercises.map((x) => x.main.exerciseId)),
   );
 }
 
@@ -133,7 +142,9 @@ export function fitsSwap(e: Exercise, slot: Slot): boolean {
 
 /**
  * The exercises that may fill an open slot, best first: stretched where the
- * slot prefers it, then ones she liked, then ones she has done before.
+ * slot prefers it, then ones she liked, and ones she has not done lately
+ * above ones she has, so a rotation brings something new rather than the
+ * same favourite back.
  * `taken` are already in this session. Avoided exercises (missed the muscle,
  * or hurt recently) drop out unless nothing else fits.
  */
@@ -141,7 +152,7 @@ export function candidates(
   slot: Slot,
   ctx: { notes: Note[]; now: Date; equipment: Equipment; history: SessionRecord[]; taken: string[]; exclude?: string[] },
 ): Exercise[] {
-  const done = new Set(ctx.history.flatMap((s) => s.logs.map((l) => l.exerciseId)));
+  const recent = recentlyDone(ctx.history, ctx.now);
   const pool = catalogue().filter(
     (e) =>
       fits(e, slot) &&
@@ -156,7 +167,7 @@ export function candidates(
   const score = (e: Exercise) =>
     (e.stretched ? (slot.preferStretched ? 4 : 1) : 0) +
     (liked(ctx.notes, e.id) ? 3 : 0) +
-    (done.has(e.id) ? 1 : 0) +
+    (recent.has(e.id) ? -5 : 0) +
     // She learns a movement from its drawing, and only exact drawings are kept, so a drawn one is preferred.
     (e.drawing ? 2 : 0) -
     (isBodyweight(e) && !slot.finisher ? 5 : 0);
