@@ -14,38 +14,66 @@ const weekVolume = (cycle: number) => {
   return { types, sets, v };
 };
 
-test("four focused days in order, and every other cycle the quads and glutes day is full body", () => {
+test("five days in order: back and biceps, legs, chest and triceps, full body, shoulders and arms", () => {
   let pos: Position | null = null;
   const seen: string[] = [];
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 10; i++) {
     pos = nextPosition(pos);
     seen.push(pos.type);
   }
-  assert.deepEqual(seen, ["back_biceps", "glutes_hams", "chest_triceps", "quads_glutes", "back_biceps", "glutes_hams", "chest_triceps", "full"]);
+  const week = ["back_biceps", "legs", "chest_triceps", "full", "shoulders_arms"];
+  assert.deepEqual(seen, [...week, ...week]);
+  assert.equal(pos!.cycle, 1);
 });
 
 test("a missed day shifts the order and loses nothing", () => {
   // Whatever day she comes back, the next session is the one after the last she was sent.
-  assert.equal(nextPosition({ type: "glutes_hams", cycle: 3, index: 1 }).type, "chest_triceps");
+  assert.equal(nextPosition({ type: "legs", cycle: 3, index: 1 }).type, "chest_triceps");
 });
 
-test("each focused day trains its two groups and nothing else, apart from a little shoulders on chest day and abs on leg days", () => {
+test("after the old four-day split, the week carries on by place", () => {
+  assert.equal(nextPosition({ type: "glutes_hams", cycle: 2, index: 1 }).type, "chest_triceps");
+  assert.deepEqual(nextPosition({ type: "quads_glutes", cycle: 2, index: 3 }), { type: "shoulders_arms", cycle: 2, index: 4 });
+  assert.deepEqual(nextPosition({ type: "full", cycle: 3, index: 3 }), { type: "shoulders_arms", cycle: 3, index: 4 });
+});
+
+test("there is one leg day, and legs never come two days running", () => {
+  const legs = new Set(["quads", "hamstrings", "glutes"]);
+  const types = cycleTypes(0);
+  const legDays = types.filter((t) => TEMPLATES[t].some((s) => legs.has(s.muscle)));
+  assert.deepEqual(legDays, ["legs", "full"]);
+  const i = types.indexOf("legs");
+  const j = types.indexOf("full");
+  assert.ok(Math.abs(i - j) > 1 && (i + types.length - j) % types.length > 1, "legs and full body are not neighbours");
+  // The full body day is the lighter one: fewer leg sets than the leg day.
+  const sets = balance(types, targets());
+  const legSets = (t: (typeof types)[number]) =>
+    TEMPLATES[t].reduce((n, s, k) => n + (legs.has(s.muscle) ? sets[types.indexOf(t)][k] : 0), 0);
+  assert.ok(legSets("full") < legSets("legs") / 2, `full ${legSets("full")} vs legs ${legSets("legs")}`);
+});
+
+test("each focused day trains its groups and nothing else", () => {
   const groups: Record<string, string[]> = {
     back_biceps: ["back", "biceps"],
-    glutes_hams: ["glutes", "hamstrings", "abs"],
+    legs: ["quads", "hamstrings", "glutes"],
     chest_triceps: ["chest", "triceps", "side_delts"],
-    quads_glutes: ["quads", "glutes", "abs"],
+    shoulders_arms: ["front_delts", "side_delts", "rear_delts", "biceps", "triceps", "abs"],
   };
   for (const [type, allowed] of Object.entries(groups))
     for (const slot of TEMPLATES[type as keyof typeof TEMPLATES]) assert.ok(allowed.includes(slot.muscle), `${type}: ${slot.muscle}`);
 });
 
-for (const cycle of [0, 1]) {
-  test(`every muscle lands near its weekly target, arms a little above (${cycle ? "full body" : "normal"} week)`, () => {
+test("arms are trained on two days a week", () => {
+  for (const m of ["biceps", "triceps"])
+    assert.equal(cycleTypes(0).filter((t) => t !== "full" && TEMPLATES[t].some((s) => s.muscle === m)).length, 2, m);
+});
+
+for (const cycle of [0]) {
+  test("every muscle lands near its weekly target, arms a little above", () => {
     const { v } = weekVolume(cycle);
     for (const m of TARGETED) {
       assert.ok(v[m] >= floorFor(m), `${m} at ${v[m]}`);
-      if (!cycle) assert.ok(v[m] >= WEEKLY[m].start - 1.5, `${m} at ${v[m]}`);
+      assert.ok(v[m] >= WEEKLY[m].start - 1.5, `${m} at ${v[m]}`);
       assert.ok(v[m] <= Math.min(WEEKLY[m].start + 4, WEEKLY_CAP), `${m} at ${v[m]}`);
     }
     const others = (["hamstrings", "chest", "back"] as const).map((m) => v[m]);
@@ -53,7 +81,7 @@ for (const cycle of [0, 1]) {
     assert.ok(v.biceps - avg >= 1.5 && v.triceps - avg >= 1.5, `arms ${v.biceps}/${v.triceps} vs ${avg}`);
   });
 
-  test(`no session breaks its set budget or a muscle's session cap (${cycle ? "full body" : "normal"} week)`, () => {
+  test("no session breaks its set budget or a muscle's session cap", () => {
     const { types, sets } = weekVolume(cycle);
     types.forEach((t, i) => {
       const work = TEMPLATES[t].reduce((s, slot, j) => s + (slot.finisher ? 0 : sets[i][j]), 0);
@@ -65,8 +93,9 @@ for (const cycle of [0, 1]) {
   });
 }
 
-test("both leg days and full body end with abs", () => {
-  for (const pos of [{ type: "glutes_hams", cycle: 0, index: 1 }, { type: "quads_glutes", cycle: 0, index: 3 }, { type: "full", cycle: 1, index: 3 }] as Position[]) {
+test("full body and shoulders and arms end with abs; the leg day keeps its hour for legs", () => {
+  assert.ok(!skeleton({ type: "legs", cycle: 0, index: 1 }).slots.some((s) => s.finisher));
+  for (const pos of [{ type: "full", cycle: 0, index: 3 }, { type: "shoulders_arms", cycle: 0, index: 4 }] as Position[]) {
     const slots = skeleton(pos).slots;
     assert.equal(slots.filter((s) => s.finisher).length, 2, pos.type);
     assert.ok(slots[slots.length - 1].finisher, `${pos.type} ends with abs`);
@@ -85,7 +114,7 @@ test("lateral raises use higher reps; heavy lifts use 5 to 8, and 6 to 10 on the
   const ct = skeleton({ type: "chest_triceps", cycle: 0, index: 2 }).slots;
   assert.deepEqual(ct.find((s) => s.muscle === "side_delts")!.reps, [12, 20]);
   assert.deepEqual(ct.find((s) => s.class === "heavy")!.reps, [5, 8]);
-  const full = skeleton({ type: "full", cycle: 1, index: 3 }).slots;
+  const full = skeleton({ type: "full", cycle: 0, index: 3 }).slots;
   assert.deepEqual(full.find((s) => s.class === "heavy")!.reps, [6, 10]);
 });
 

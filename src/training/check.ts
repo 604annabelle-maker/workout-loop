@@ -141,7 +141,7 @@ export function checkPlan(input: {
     const add = (x: Partial<Record<Muscle, number>>) => {
       for (const [m, n] of Object.entries(x) as [Muscle, number][]) week[m] = (week[m] ?? 0) + n;
     };
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < types.length; i++) {
       if (i === skeleton.index) continue;
       const earlier = input.history.find(
         (s) => s.plan.position.cycle === skeleton.cycle && s.plan.position.index === i,

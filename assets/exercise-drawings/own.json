@@ -1,0 +1,957 @@
+{
+ "note": "Drawn for this project by src/drawings; see CREDITS.md.",
+ "exercises": [
+  {
+   "name": "own/Goblet_Squat",
+   "files": [
+    "own-Goblet_Squat-0.png",
+    "own-Goblet_Squat-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Bodyweight_Squat",
+   "files": [
+    "own-Bodyweight_Squat-0.png",
+    "own-Bodyweight_Squat-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Split_Squat_with_Dumbbells",
+   "files": [
+    "own-Split_Squat_with_Dumbbells-0.png",
+    "own-Split_Squat_with_Dumbbells-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Bodyweight_Walking_Lunge",
+   "files": [
+    "own-Bodyweight_Walking_Lunge-0.png",
+    "own-Bodyweight_Walking_Lunge-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Bulgarian_Split_Squat",
+   "files": [
+    "own-Bulgarian_Split_Squat-0.png",
+    "own-Bulgarian_Split_Squat-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Single_Leg_Romanian_Deadlift",
+   "files": [
+    "own-Single_Leg_Romanian_Deadlift-0.png",
+    "own-Single_Leg_Romanian_Deadlift-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Stiff-Legged_Dumbbell_Deadlift",
+   "files": [
+    "own-Stiff-Legged_Dumbbell_Deadlift-0.png",
+    "own-Stiff-Legged_Dumbbell_Deadlift-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Bodyweight_Hip_Hinge",
+   "files": [
+    "own-Bodyweight_Hip_Hinge-0.png",
+    "own-Bodyweight_Hip_Hinge-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Band_Good_Morning",
+   "files": [
+    "own-Band_Good_Morning-0.png",
+    "own-Band_Good_Morning-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Leg_Swings",
+   "files": [
+    "own-Leg_Swings-0.png",
+    "own-Leg_Swings-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Weighted_Sissy_Squat",
+   "files": [
+    "own-Weighted_Sissy_Squat-0.png",
+    "own-Weighted_Sissy_Squat-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Reverse_Nordic",
+   "files": [
+    "own-Reverse_Nordic-0.png",
+    "own-Reverse_Nordic-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Natural_Glute_Ham_Raise",
+   "files": [
+    "own-Natural_Glute_Ham_Raise-0.png",
+    "own-Natural_Glute_Ham_Raise-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Barbell_Hip_Thrust",
+   "files": [
+    "own-Barbell_Hip_Thrust-0.png",
+    "own-Barbell_Hip_Thrust-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Barbell_Glute_Bridge",
+   "files": [
+    "own-Barbell_Glute_Bridge-0.png",
+    "own-Barbell_Glute_Bridge-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Single_Leg_Glute_Bridge",
+   "files": [
+    "own-Single_Leg_Glute_Bridge-0.png",
+    "own-Single_Leg_Glute_Bridge-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Single-Leg_Leg_Extension",
+   "files": [
+    "own-Single-Leg_Leg_Extension-0.png",
+    "own-Single-Leg_Leg_Extension-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Cable_Hip_Abduction",
+   "files": [
+    "own-Cable_Hip_Abduction-0.png",
+    "own-Cable_Hip_Abduction-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Monster_Walk",
+   "files": [
+    "own-Monster_Walk-0.png",
+    "own-Monster_Walk-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Glute_Kickback",
+   "files": [
+    "own-Glute_Kickback-0.png",
+    "own-Glute_Kickback-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Machine_Glute_Kickback",
+   "files": [
+    "own-Machine_Glute_Kickback-0.png",
+    "own-Machine_Glute_Kickback-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Pull_Through",
+   "files": [
+    "own-Pull_Through-0.png",
+    "own-Pull_Through-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Standing_Dumbbell_Calf_Raise",
+   "files": [
+    "own-Standing_Dumbbell_Calf_Raise-0.png",
+    "own-Standing_Dumbbell_Calf_Raise-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Bodyweight_Calf_Raise",
+   "files": [
+    "own-Bodyweight_Calf_Raise-0.png",
+    "own-Bodyweight_Calf_Raise-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Incline_Push-Up",
+   "files": [
+    "own-Incline_Push-Up-0.png",
+    "own-Incline_Push-Up-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Incline_Push-Up_Close-Grip",
+   "files": [
+    "own-Incline_Push-Up_Close-Grip-0.png",
+    "own-Incline_Push-Up_Close-Grip-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Leverage_Incline_Chest_Press",
+   "files": [
+    "own-Leverage_Incline_Chest_Press-0.png",
+    "own-Leverage_Incline_Chest_Press-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Butterfly",
+   "files": [
+    "own-Butterfly-0.png",
+    "own-Butterfly-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Low_Cable_Crossover",
+   "files": [
+    "own-Low_Cable_Crossover-0.png",
+    "own-Low_Cable_Crossover-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Bent_Over_Barbell_Row",
+   "files": [
+    "own-Bent_Over_Barbell_Row-0.png",
+    "own-Bent_Over_Barbell_Row-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Bent_Over_Two-Dumbbell_Row",
+   "files": [
+    "own-Bent_Over_Two-Dumbbell_Row-0.png",
+    "own-Bent_Over_Two-Dumbbell_Row-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Seated_One-arm_Cable_Pulley_Rows",
+   "files": [
+    "own-Seated_One-arm_Cable_Pulley_Rows-0.png",
+    "own-Seated_One-arm_Cable_Pulley_Rows-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Wide-Grip_Lat_Pulldown",
+   "files": [
+    "own-Wide-Grip_Lat_Pulldown-0.png",
+    "own-Wide-Grip_Lat_Pulldown-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/One_Arm_Lat_Pulldown",
+   "files": [
+    "own-One_Arm_Lat_Pulldown-0.png",
+    "own-One_Arm_Lat_Pulldown-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Chin-Up",
+   "files": [
+    "own-Chin-Up-0.png",
+    "own-Chin-Up-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Band_Assisted_Pull-Up",
+   "files": [
+    "own-Band_Assisted_Pull-Up-0.png",
+    "own-Band_Assisted_Pull-Up-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Scapular_Pull-Up",
+   "files": [
+    "own-Scapular_Pull-Up-0.png",
+    "own-Scapular_Pull-Up-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Seated_Side_Lateral_Raise",
+   "files": [
+    "own-Seated_Side_Lateral_Raise-0.png",
+    "own-Seated_Side_Lateral_Raise-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Cable_Seated_Lateral_Raise",
+   "files": [
+    "own-Cable_Seated_Lateral_Raise-0.png",
+    "own-Cable_Seated_Lateral_Raise-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Standing_Low-Pulley_Deltoid_Raise",
+   "files": [
+    "own-Standing_Low-Pulley_Deltoid_Raise-0.png",
+    "own-Standing_Low-Pulley_Deltoid_Raise-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Lateral_Raise_-_With_Bands",
+   "files": [
+    "own-Lateral_Raise_-_With_Bands-0.png",
+    "own-Lateral_Raise_-_With_Bands-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Arm_Circles",
+   "files": [
+    "own-Arm_Circles-0.png",
+    "own-Arm_Circles-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Standing_Military_Press",
+   "files": [
+    "own-Standing_Military_Press-0.png",
+    "own-Standing_Military_Press-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Dumbbell_Shoulder_Press",
+   "files": [
+    "own-Dumbbell_Shoulder_Press-0.png",
+    "own-Dumbbell_Shoulder_Press-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Machine_Shoulder_Military_Press",
+   "files": [
+    "own-Machine_Shoulder_Military_Press-0.png",
+    "own-Machine_Shoulder_Military_Press-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Face_Pull",
+   "files": [
+    "own-Face_Pull-0.png",
+    "own-Face_Pull-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Seated_Bent-Over_Rear_Delt_Raise",
+   "files": [
+    "own-Seated_Bent-Over_Rear_Delt_Raise-0.png",
+    "own-Seated_Bent-Over_Rear_Delt_Raise-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Preacher_Curl",
+   "files": [
+    "own-Preacher_Curl-0.png",
+    "own-Preacher_Curl-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Bayesian_Cable_Curl",
+   "files": [
+    "own-Bayesian_Cable_Curl-0.png",
+    "own-Bayesian_Cable_Curl-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Cable_Rope_Overhead_Triceps_Extension",
+   "files": [
+    "own-Cable_Rope_Overhead_Triceps_Extension-0.png",
+    "own-Cable_Rope_Overhead_Triceps_Extension-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Band_Pushdown",
+   "files": [
+    "own-Band_Pushdown-0.png",
+    "own-Band_Pushdown-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Cable_Crunch",
+   "files": [
+    "own-Cable_Crunch-0.png",
+    "own-Cable_Crunch-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Hanging_Leg_Raise",
+   "files": [
+    "own-Hanging_Leg_Raise-0.png",
+    "own-Hanging_Leg_Raise-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Ab_Crunch_Machine",
+   "files": [
+    "own-Ab_Crunch_Machine-0.png",
+    "own-Ab_Crunch_Machine-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Dead_Bug",
+   "files": [
+    "own-Dead_Bug-0.png",
+    "own-Dead_Bug-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  },
+  {
+   "name": "own/Pallof_Press",
+   "files": [
+    "own-Pallof_Press-0.png",
+    "own-Pallof_Press-1.png"
+   ],
+   "sizes": [
+    [
+     400,
+     315
+    ],
+    [
+     400,
+     315
+    ]
+   ]
+  }
+ ]
+}

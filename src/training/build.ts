@@ -10,7 +10,7 @@
  */
 
 import { fresh, swapLine, tooHard, weightLine } from "../memory/apply";
-import { capRotations, candidates, decide, fits, fitsSwap, slotHistory, swapFor, type Decision } from "./candidates";
+import { capRotations, candidates, decide, fits, fitsSwap, recentlyDone, slotHistory, swapFor, type Decision } from "./candidates";
 import { catalogue, exercise, family, isBodyweight, type Exercise } from "./catalogue";
 import { checkPlan, volumeOf } from "./check";
 import { deloadNow, growth } from "./deload";
@@ -30,7 +30,7 @@ export interface PickRequest {
     sets: number;
     reps: [number, number];
     preferStretched: boolean;
-    candidates: { id: string; name: string; primary: string[]; secondary: string[]; stretched: boolean; equipment: string }[];
+    candidates: { id: string; name: string; primary: string[]; secondary: string[]; stretched: boolean; equipment: string; recent?: boolean }[];
   }[];
   /** Exercises already fixed in this session, for context. */
   fixed: { slot: string; name: string }[];
@@ -100,7 +100,13 @@ export async function buildSession(input: BuildInput): Promise<Built> {
       const h = histories[i];
       const cur = h.current ? exercise(h.current) : undefined;
       const flags = cur ? prescribe(cur, slot, input) : undefined;
-      return decide(slot, h, { notes, now, equipment, swapExercise: flags?.swapExercise, readyForHarder: flags?.readyForHarder });
+      const d = decide(slot, h, { notes, now, equipment, swapExercise: flags?.swapExercise, readyForHarder: flags?.readyForHarder });
+      // Due to rotate but nothing else fits (few exercises have exact drawings): it stays, and does not use up a rotation.
+      if (d.mode === "open" && d.change?.kind === "rotation" && h.current && exercise(h.current)) {
+        const others = candidates(slot, { notes, now, equipment, history, taken: [], exclude: [h.current] });
+        if (!others.length) return { mode: "locked", exerciseId: h.current } as Decision;
+      }
+      return d;
     }),
     histories,
   );
@@ -271,7 +277,7 @@ export async function buildSession(input: BuildInput): Promise<Built> {
   let modelUsed = false;
   if (input.pick && open.length) {
     for (let attempt = 0; attempt < 3; attempt++) {
-      const answer = await input.pick(request(sk, open, lists, locked, notes, failures)).catch(() => null);
+      const answer = await input.pick(request(sk, open, lists, locked, notes, failures, recentlyDone(history, now))).catch(() => null);
       if (!answer) break;
       const picks = new Map(answer.picks.map((p) => [p.slot, { id: p.exerciseId, why: p.why }]));
       const { chosen, why, bad } = fill(picks);
@@ -313,6 +319,7 @@ function request(
   locked: Map<string, string>,
   notes: Note[],
   failures: string[],
+  recent: Set<string>,
 ): PickRequest {
   return {
     sessionName: sk.type,
@@ -330,6 +337,7 @@ function request(
         secondary: e.secondary,
         stretched: e.stretched,
         equipment: e.load,
+        recent: recent.has(e.id),
       })),
     })),
     fixed: [...locked.entries()].map(([slot, id]) => ({ slot, name: exercise(id)?.name ?? id })),

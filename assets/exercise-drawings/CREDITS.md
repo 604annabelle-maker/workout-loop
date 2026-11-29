@@ -39,3 +39,15 @@ Wherever the drawings are shown, for example in the email footer:
 > Exercise drawings: Everkinetic (everkinetic.com, Greg Priday), CC BY-SA 4.0
 > (https://creativecommons.org/licenses/by-sa/4.0/), via
 > github.com/everkinetic/data. Converted from SVG to PNG.
+
+## Our own drawings (`own-*.png`)
+
+The files named `own-<exercise id>-0.png` and `-1.png`, indexed in
+`own.json`, are not Everkinetic's. They were drawn for this project, on 29
+November 2026, for every reviewed exercise that Everkinetic has no exact
+drawing of. They are generated from poses in `src/drawings` by
+`npm run draw:exercises`, and each was checked by eye against the exercise's
+form line. Frame 0 is the start of the movement and frame 1 the end.
+
+They are original work, not adaptations of the Everkinetic set, so the CC
+BY-SA attribution above does not apply to them; they are the project's own.

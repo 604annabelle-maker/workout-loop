@@ -97,8 +97,8 @@ export const WEEKLY: Record<Targeted, { start: number; grow: number }> = {
   glutes: { start: 10, grow: 16 },
   chest: { start: 10, grow: 16 },
   back: { start: 10, grow: 16 },
-  // Shoulders are a small extra on chest day, not one of the day's two groups.
-  side_delts: { start: 5, grow: 10 },
+  // Shoulders have their own day with arms since 29 November, so a little more than the small extra they were.
+  side_delts: { start: 8, grow: 14 },
   biceps: { start: 12.5, grow: 18 },
   triceps: { start: 12.5, grow: 18 },
 };
@@ -138,12 +138,22 @@ export const PROGRESSION = {
   findItShort: 2,
 };
 
-/** Exercises stay long enough to progress (spec §Exercises stay long enough). */
+/**
+ * Exercises stay long enough to progress (spec §Exercises stay long enough),
+ * but not so long that the weeks feel the same: she found 5 weeks for small
+ * exercises, and big lifts that never changed, too repetitive (29 November).
+ * Three weeks still gives each small exercise three sessions to progress;
+ * a big lift keeps six weeks, long enough to see its numbers go up (low).
+ */
 export const ROTATION = {
-  /** Small exercises rotate after this many weeks (she agreed 4 to 6). */
-  smallWeeks: 5,
+  /** Small exercises rotate after this many weeks. */
+  smallWeeks: 3,
+  /** Big lifts rotate after this many weeks, or sooner on a second stall. */
+  heavyWeeks: 6,
+  /** An exercise done in the last this many weeks ranks below one she has not done lately. */
+  recentWeeks: 6,
   /** At most this many exercises change for rotation in one session. */
-  maxRotationsPerSession: 2,
+  maxRotationsPerSession: 3,
   /** At most this many bodyweight exercises in one session's working sets. */
   maxBodyweightPerSession: 1,
   /** A "pain" note keeps the exercise out for this many weeks, then it may return. */

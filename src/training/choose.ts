@@ -16,7 +16,8 @@ You fill only the slots you are given, and only with an ID from that slot's cand
 Choose using the evidence:
 - Prefer exercises that load the muscle hard in its stretched position where a slot asks for it (seated over lying leg curl, overhead triceps extension, incline or Bayesian curls, deep dumbbell presses) — Maeo 2021, Maeo 2023, Pedrosa 2023.
 - Do not rank by EMG. Machines and free weights grow muscle equally; pick what is stable and easy to load progressively.
-- Vary equipment across the session so one busy machine does not stall it, and avoid two very similar exercises in one session.
+- Vary equipment across the session so one busy machine does not stall it.
+- She wants variety. A candidate marked "done lately" was in one of her last few weeks of sessions; prefer one that is not, unless she liked it or nothing else suits the slot.
 - Respect her notes: an exercise she liked is a good choice; one she said missed the muscle or hurt is a poor one.
 - If a previous answer was refused, fix exactly what the failures say.
 
@@ -51,7 +52,7 @@ export function prompt(req: PickRequest): string {
   for (const s of req.slots) {
     lines.push(`\n${s.key}: ${s.muscle}, ${s.class}, ${s.sets} sets of ${s.reps[0]}–${s.reps[1]}${s.preferStretched ? ", prefer stretched" : ""}`);
     for (const c of s.candidates)
-      lines.push(`  ${c.id} — ${c.name} [${c.equipment}; primary ${c.primary.join(", ")}${c.secondary.length ? `; secondary ${c.secondary.join(", ")}` : ""}${c.stretched ? "; stretched" : ""}]`);
+      lines.push(`  ${c.id} — ${c.name} [${c.equipment}; primary ${c.primary.join(", ")}${c.secondary.length ? `; secondary ${c.secondary.join(", ")}` : ""}${c.stretched ? "; stretched" : ""}${c.recent ? "; done lately" : ""}]`);
   }
   if (req.failures.length) lines.push("", "Your last answer was refused:", ...req.failures.map((f) => `- ${f}`));
   return lines.join("\n");
