@@ -12,6 +12,8 @@
  * scale, so the movement between them reads true.
  */
 
+import { drawFigure } from "./body";
+
 export type V = [number, number];
 
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -33,8 +35,9 @@ export const BODY = {
   hipHalf: 14,
 };
 
-const W = { torso: 40, torsoFront: 50, neck: 13, upperArm: 17, forearm: 14, thigh: 25, shin: 19, foot: 10, hand: 7.5 };
-const LINE = 3.5;
+const W = { torso: 40, torsoFront: 50, neck: 13, upperArm: 17, forearm: 14, thigh: 25, shin: 19, foot: 14.6, hand: 7.5 };
+/** Ink width, matched to the Everkinetic drawings at this canvas size. */
+const LINE = 3.1;
 const INK = "#1a1a1a";
 const NEAR = "#ffffff";
 const FAR = "#d6d6d6";
@@ -182,16 +185,18 @@ export function plate(c: V, r = 24, layer: Layer = "front"): Prop[] {
 export function dumbbellEnd(c: V, layer: Layer = "front"): Prop[] {
   return [circle(c, 11, layer), circle(c, 3, layer, INK)];
 }
-/** A dumbbell side-on: handle with a head at each end, along `angle`. */
+/** A dumbbell side-on: handle with a round head at each end, along `angle`. */
 export function dumbbell(c: V, angle = 90, layer: Layer = "front"): Prop[] {
-  const e1 = add(c, dir(angle, 17));
-  const e2 = add(c, dir(angle, -17));
-  const head = (at: V) => {
-    const a = dir(angle, 6);
-    const n = dir(angle + 90, 13);
-    return poly([add(add(at, a), n), add(add(at, a), [-n[0], -n[1]]), add(add(at, [-a[0], -a[1]]), [-n[0], -n[1]]), add(add(at, [-a[0], -a[1]]), n)], layer);
-  };
-  return [line(e1, e2, layer, { width: 5 }), head(e1), head(e2)];
+  const e1 = add(c, dir(angle, 16));
+  const e2 = add(c, dir(angle, -16));
+  // Screen rotation of the head ellipse: its long axis across the handle.
+  const rot = -angle;
+  const head = (at: V): Prop => ({
+    layer,
+    svg: `<ellipse cx="${f(at[0])}" cy="${f(at[1])}" rx="12.5" ry="7" transform="rotate(${f(rot)} ${f(at[0])} ${f(at[1])})" fill="${NEAR}" ${stroke}/>`,
+    pts: [add(at, [-13, -13]), add(at, [13, 13])],
+  });
+  return [line(e1, e2, layer, { width: 6 }), head(e1), head(e2)];
 }
 /** A barbell side-on (seen from the front): bar with plates at each end. */
 export function barFront(c: V, half = 70, layer: Layer = "front"): Prop[] {
@@ -221,40 +226,9 @@ export function floorProp(): Prop {
 
 /* ---------- the figure ---------- */
 
+/** The figure itself is drawn by body.ts, in the Everkinetic manner. */
 function figure(p: Pose): { far: string; body: string; near: string } {
-  const j = joints(p);
-  const front = p.view === "front";
-  const leg = (i: 0 | 1, fill: string) =>
-    chain(
-      [
-        { a: j.hipAt[i], b: j.knee[i], w: W.thigh },
-        { a: j.knee[i], b: j.ankle[i], w: W.shin },
-        { a: j.ankle[i], b: j.toe[i], w: W.foot },
-      ],
-      fill,
-    );
-  const arm = (i: 0 | 1, fill: string) =>
-    chain(
-      [
-        { a: j.shoulderAt[i], b: j.elbow[i], w: W.upperArm },
-        { a: j.elbow[i], b: j.hand[i], w: W.forearm },
-      ],
-      fill,
-      [{ at: j.hand[i], r: W.hand }],
-    );
-  const neckEnd = add(j.shoulder, dir(p.head ?? p.torso, BODY.neck * (p.torsoScale ?? 1)));
-  // A small nose shows which way the figure faces; none when it faces the viewer.
-  const nose = front ? [] : [{ at: add(j.head, dir((p.head ?? p.torso) - 90, BODY.head - 1)), r: 4 }];
-  const body = chain(
-    [
-      { a: j.hip, b: j.shoulder, w: front ? W.torsoFront : W.torso },
-      { a: j.shoulder, b: neckEnd, w: W.neck },
-    ],
-    NEAR,
-    p.headOver ? [] : [...nose, { at: j.head, r: BODY.head }],
-  ) + (p.headOver ? chain([], NEAR, [{ at: j.head, r: BODY.head }]) : "");
-  if (front) return { far: "", body: leg(0, NEAR) + leg(1, NEAR) + body + arm(0, NEAR) + arm(1, NEAR), near: "" };
-  return { far: arm(0, FAR) + leg(0, FAR), body, near: leg(1, NEAR) + arm(1, NEAR) };
+  return drawFigure(p, joints(p));
 }
 
 /** Every point the figure covers, padded by its thickness, for fitting. */
@@ -437,6 +411,10 @@ export function topPerson(hand: V, bow: number): Prop {
       [{ at: hand, r: W.hand }],
     );
   });
-  const body = chain([{ a: [-half, 0], b: [half, 0], w: 34 }], NEAR) + chain([], NEAR, [{ at: [0, 16], r: 4 }, { at: [0, 0], r: BODY.head }]);
+  // Shoulders as one broad shape with the deltoids rounding its ends, ears either side of the head.
+  const body =
+    chain([{ a: [-half, 0], b: [half, 0], w: 36 }, { a: [-half * 0.4, 4], b: [half * 0.4, 4], w: 40 }], NEAR) +
+    chain([], NEAR, [{ at: [-BODY.head, 1], r: 3.5 }, { at: [BODY.head, 1], r: 3.5 }]) +
+    chain([], NEAR, [{ at: [0, 16], r: 4 }, { at: [0, 0], r: BODY.head }]);
   return { layer: "front", svg: arms.join("") + body, pts: [[-half - 24, -24], [half + 24, 24], add(hand, [-16, -16]), add(hand, [16, 16])] };
 }

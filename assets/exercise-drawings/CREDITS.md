@@ -49,5 +49,9 @@ drawing of. They are generated from poses in `src/drawings` by
 `npm run draw:exercises`, and each was checked by eye against the exercise's
 form line. Frame 0 is the start of the movement and frame 1 the end.
 
-They are original work, not adaptations of the Everkinetic set, so the CC
-BY-SA attribution above does not apply to them; they are the project's own.
+They are drawn in the manner of the Everkinetic set (an athletic figure in
+shorts, black ink on white, a firm outline with thinner muscle lines inside),
+so the two sit together in one email. The style is copied, not the drawings:
+nothing is traced from or built out of Everkinetic's files, so they are
+original work, the CC BY-SA attribution above does not apply to them, and they
+are the project's own.
