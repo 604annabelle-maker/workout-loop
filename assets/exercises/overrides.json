@@ -195,7 +195,8 @@
    "load": "dumbbell",
    "warmup": false,
    "form": "Hold the dumbbell at your chest and sit deep between your knees.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Goblet_Squat"
   },
   {
    "id": "Leg_Press",
@@ -251,7 +252,8 @@
    "load": "dumbbell",
    "warmup": false,
    "form": "Long stance, drop the back knee straight down, front heel stays down.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Split_Squat_with_Dumbbells"
   },
   {
    "id": "Bulgarian_Split_Squat",
@@ -271,7 +273,8 @@
    "form": "Back foot on a bench, lower until the front thigh is level, lean slightly forward.",
    "reviewed": true,
    "custom": true,
-   "why": "Not in free-exercise-db; added because it is a well supported quad and glute builder."
+   "why": "Not in free-exercise-db; added because it is a well supported quad and glute builder.",
+   "drawing": "own/Bulgarian_Split_Squat"
   },
   {
    "id": "Dumbbell_Lunges",
@@ -353,7 +356,8 @@
    "load": "machine:leg_extension",
    "warmup": false,
    "form": "One leg at a time, squeeze at the top, lower slowly.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Single-Leg_Leg_Extension"
   },
   {
    "id": "Weighted_Sissy_Squat",
@@ -369,7 +373,8 @@
    "warmup": false,
    "form": "Hold something steady, rise onto your toes and lean back as your knees travel forward.",
    "reviewed": true,
-   "why": "Raw class compound; it isolates the quads through knee bending, loaded stretched."
+   "why": "Raw class compound; it isolates the quads through knee bending, loaded stretched.",
+   "drawing": "own/Weighted_Sissy_Squat"
   },
   {
    "id": "Reverse_Nordic",
@@ -386,7 +391,8 @@
    "form": "Kneel tall, lean back in one straight line from your knees, come back up.",
    "reviewed": true,
    "custom": true,
-   "why": "Not in free-exercise-db; a bodyweight quad exercise loaded stretched."
+   "why": "Not in free-exercise-db; a bodyweight quad exercise loaded stretched.",
+   "drawing": "own/Reverse_Nordic"
   },
   {
    "id": "Bodyweight_Squat",
@@ -403,7 +409,8 @@
    "load": "bodyweight",
    "warmup": true,
    "form": "Sit down as deep as is comfortable, stand tall.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Bodyweight_Squat"
   },
   {
    "id": "Bodyweight_Walking_Lunge",
@@ -419,7 +426,8 @@
    "load": "bodyweight",
    "warmup": true,
    "form": "Long steps, back knee close to the floor.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Bodyweight_Walking_Lunge"
   },
   {
    "id": "Romanian_Deadlift",
@@ -455,7 +463,8 @@
    "load": "dumbbell",
    "warmup": false,
    "form": "Hips back, dumbbells close to your legs, feel the stretch, stand up tall.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Stiff-Legged_Dumbbell_Deadlift"
   },
   {
    "id": "Single_Leg_Romanian_Deadlift",
@@ -474,7 +483,8 @@
    "form": "Weight in the opposite hand, hinge on one leg until your hamstring stretches, stand tall.",
    "reviewed": true,
    "custom": true,
-   "why": "Not in free-exercise-db with a dumbbell; a stretched hamstring hinge."
+   "why": "Not in free-exercise-db with a dumbbell; a stretched hamstring hinge.",
+   "drawing": "own/Single_Leg_Romanian_Deadlift"
   },
   {
    "id": "Barbell_Deadlift",
@@ -576,7 +586,8 @@
    "warmup": false,
    "form": "Feet anchored, lower yourself as slowly as you can, catch yourself with your hands.",
    "reviewed": true,
-   "why": "Knee flexion against bodyweight: hamstrings."
+   "why": "Knee flexion against bodyweight: hamstrings.",
+   "drawing": "own/Natural_Glute_Ham_Raise"
   },
   {
    "id": "Band_Good_Morning",
@@ -593,7 +604,8 @@
    "load": "band",
    "warmup": true,
    "form": "Band under your feet and over your neck, hinge back slowly.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Band_Good_Morning"
   },
   {
    "id": "Leg_Swings",
@@ -612,7 +624,8 @@
    "form": "Hold something steady, swing one leg forward and back, a little higher each time.",
    "reviewed": true,
    "custom": true,
-   "why": "Not in free-exercise-db; a dynamic warm-up for the hips."
+   "why": "Not in free-exercise-db; a dynamic warm-up for the hips.",
+   "drawing": "own/Leg_Swings"
   },
   {
    "id": "Bodyweight_Hip_Hinge",
@@ -631,7 +644,8 @@
    "form": "Hands on hips, push them back until you feel your hamstrings, stand up.",
    "reviewed": true,
    "custom": true,
-   "why": "Not in free-exercise-db; the movement of a Romanian deadlift without load."
+   "why": "Not in free-exercise-db; the movement of a Romanian deadlift without load.",
+   "drawing": "own/Bodyweight_Hip_Hinge"
   },
   {
    "id": "Barbell_Hip_Thrust",
@@ -648,7 +662,8 @@
    "load": "barbell",
    "warmup": false,
    "form": "Upper back on the bench, chin tucked, drive your hips up and squeeze at the top.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Barbell_Hip_Thrust"
   },
   {
    "id": "Barbell_Glute_Bridge",
@@ -665,7 +680,8 @@
    "load": "barbell",
    "warmup": false,
    "form": "Back on the floor, drive your hips up, pause at the top.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Barbell_Glute_Bridge"
   },
   {
    "id": "Single_Leg_Glute_Bridge",
@@ -682,7 +698,8 @@
    "load": "bodyweight",
    "warmup": true,
    "form": "One foot down, drive that heel and lift your hips level.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Single_Leg_Glute_Bridge"
   },
   {
    "id": "Butt_Lift_Bridge",
@@ -734,7 +751,8 @@
    "form": "Ankle strap on the far leg, sweep it out to the side without leaning.",
    "reviewed": true,
    "custom": true,
-   "why": "Not in free-exercise-db; works the upper glutes (glute medius)."
+   "why": "Not in free-exercise-db; works the upper glutes (glute medius).",
+   "drawing": "own/Cable_Hip_Abduction"
   },
   {
    "id": "Machine_Glute_Kickback",
@@ -753,7 +771,8 @@
    "form": "Push the pad back with your heel until your hip is straight, squeeze, return slowly.",
    "reviewed": true,
    "custom": true,
-   "why": "Not in free-exercise-db; a glute isolation machine common in gyms."
+   "why": "Not in free-exercise-db; a glute isolation machine common in gyms.",
+   "drawing": "own/Machine_Glute_Kickback"
   },
   {
    "id": "One-Legged_Cable_Kickback",
@@ -789,7 +808,8 @@
    "warmup": false,
    "form": "Face away from the cable, hips back, then snap them forward and squeeze.",
    "reviewed": true,
-   "why": "Raw tags say hamstrings; set up as a hinge it is glute-led."
+   "why": "Raw tags say hamstrings; set up as a hinge it is glute-led.",
+   "drawing": "own/Pull_Through"
   },
   {
    "id": "Hyperextensions_Back_Extensions",
@@ -824,7 +844,8 @@
    "warmup": true,
    "form": "Band around your knees, stay low, small steps sideways.",
    "reviewed": true,
-   "why": "Raw tags say abductors; that is the glute medius."
+   "why": "Raw tags say abductors; that is the glute medius.",
+   "drawing": "own/Monster_Walk"
   },
   {
    "id": "Glute_Kickback",
@@ -841,7 +862,8 @@
    "load": "bodyweight",
    "warmup": true,
    "form": "On hands and knees, push one heel up to the ceiling.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Glute_Kickback"
   },
   {
    "id": "Barbell_Bench_Press_-_Medium_Grip",
@@ -954,7 +976,8 @@
    "load": "machine:incline_chest_press",
    "warmup": false,
    "form": "Handles at upper chest, press up and out, return slowly.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Leverage_Incline_Chest_Press"
   },
   {
    "id": "Dumbbell_Flyes",
@@ -1007,7 +1030,8 @@
    "load": "machine:pec_deck",
    "warmup": false,
    "form": "Back on the pad, bring the handles together in front, open slowly.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Butterfly"
   },
   {
    "id": "Cable_Crossover",
@@ -1042,7 +1066,8 @@
    "load": "cable",
    "warmup": false,
    "form": "Cables low, sweep your hands up and together to chin height.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Low_Cable_Crossover"
   },
   {
    "id": "Pushups",
@@ -1082,7 +1107,8 @@
    "warmup": true,
    "form": "Hands on a bench, body straight, chest to the edge.",
    "reviewed": true,
-   "harder": "Pushups"
+   "harder": "Pushups",
+   "drawing": "own/Incline_Push-Up"
   },
   {
    "id": "Push-Ups_With_Feet_Elevated",
@@ -1140,7 +1166,8 @@
    "warmup": false,
    "form": "Hinge to about 45 degrees, pull the bar to your lower ribs, lower under control.",
    "reviewed": true,
-   "why": "Raw tags say middle back; counted as back."
+   "why": "Raw tags say middle back; counted as back.",
+   "drawing": "own/Bent_Over_Barbell_Row"
   },
   {
    "id": "One-Arm_Dumbbell_Row",
@@ -1177,7 +1204,8 @@
    "load": "dumbbell",
    "warmup": false,
    "form": "Hinge forward, pull both dumbbells to your ribs, squeeze your shoulder blades.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Bent_Over_Two-Dumbbell_Row"
   },
   {
    "id": "Seated_Cable_Rows",
@@ -1214,7 +1242,8 @@
    "load": "cable",
    "warmup": false,
    "form": "One arm at a time, reach forward, pull your elbow back past your side.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Seated_One-arm_Cable_Pulley_Rows"
   },
   {
    "id": "Inverted_Row",
@@ -1251,7 +1280,8 @@
    "warmup": false,
    "form": "Lean back slightly, pull the bar to your upper chest, let it rise to a full stretch.",
    "reviewed": true,
-   "why": "Raw tags say lats; counted as back."
+   "why": "Raw tags say lats; counted as back.",
+   "drawing": "own/Wide-Grip_Lat_Pulldown"
   },
   {
    "id": "Close-Grip_Front_Lat_Pulldown",
@@ -1322,7 +1352,8 @@
    "load": "cable",
    "warmup": false,
    "form": "One handle overhead, pull your elbow down to your side.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/One_Arm_Lat_Pulldown"
   },
   {
    "id": "Pullups",
@@ -1359,7 +1390,8 @@
    "warmup": false,
    "form": "Palms facing you, pull your chin over the bar, lower all the way.",
    "reviewed": true,
-   "easier": "Band_Assisted_Pull-Up"
+   "easier": "Band_Assisted_Pull-Up",
+   "drawing": "own/Chin-Up"
   },
   {
    "id": "Band_Assisted_Pull-Up",
@@ -1377,7 +1409,8 @@
    "warmup": false,
    "form": "Knee or foot in the band, pull your chest toward the bar.",
    "reviewed": true,
-   "harder": "Pullups"
+   "harder": "Pullups",
+   "drawing": "own/Band_Assisted_Pull-Up"
   },
   {
    "id": "Straight-Arm_Pulldown",
@@ -1409,7 +1442,8 @@
    "warmup": true,
    "form": "Hang from the bar, pull your shoulders down without bending your arms.",
    "reviewed": true,
-   "why": "Raw tags say traps; it warms the lats and lower traps."
+   "why": "Raw tags say traps; it warms the lats and lower traps.",
+   "drawing": "own/Scapular_Pull-Up"
   },
   {
    "id": "Side_Lateral_Raise",
@@ -1441,7 +1475,8 @@
    "load": "dumbbell",
    "warmup": false,
    "form": "Seated tall, raise out to the sides, lead with your elbows.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Seated_Side_Lateral_Raise"
   },
   {
    "id": "Cable_Seated_Lateral_Raise",
@@ -1456,7 +1491,8 @@
    "load": "cable",
    "warmup": false,
    "form": "Cable low and across your body, raise out to the side.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Cable_Seated_Lateral_Raise"
   },
   {
    "id": "Standing_Low-Pulley_Deltoid_Raise",
@@ -1471,7 +1507,8 @@
    "load": "cable",
    "warmup": false,
    "form": "Stand side-on to a low cable, raise your arm out to shoulder height.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Standing_Low-Pulley_Deltoid_Raise"
   },
   {
    "id": "Lateral_Raise_-_With_Bands",
@@ -1486,7 +1523,8 @@
    "load": "band",
    "warmup": true,
    "form": "Stand on the band, raise your arms out to the sides.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Lateral_Raise_-_With_Bands"
   },
   {
    "id": "Arm_Circles",
@@ -1503,7 +1541,8 @@
    "load": "bodyweight",
    "warmup": true,
    "form": "Arms out to the sides, small circles growing bigger, both directions.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Arm_Circles"
   },
   {
    "id": "Standing_Military_Press",
@@ -1521,7 +1560,8 @@
    "load": "barbell",
    "warmup": false,
    "form": "Squeeze your glutes, press the bar straight up, head through at the top.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Standing_Military_Press"
   },
   {
    "id": "Dumbbell_Shoulder_Press",
@@ -1539,7 +1579,8 @@
    "load": "dumbbell",
    "warmup": false,
    "form": "Seated tall, press up until your arms are straight, lower to your ears.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Dumbbell_Shoulder_Press"
   },
   {
    "id": "Machine_Shoulder_Military_Press",
@@ -1557,7 +1598,8 @@
    "load": "machine:shoulder_press",
    "warmup": false,
    "form": "Handles at shoulder height, press up, lower slowly.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Machine_Shoulder_Military_Press"
   },
   {
    "id": "Face_Pull",
@@ -1574,7 +1616,8 @@
    "load": "cable",
    "warmup": false,
    "form": "Rope at face height, pull to your eyes with elbows high, squeeze.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Face_Pull"
   },
   {
    "id": "Cable_Rear_Delt_Fly",
@@ -1609,7 +1652,8 @@
    "load": "dumbbell",
    "warmup": false,
    "form": "Sit at the end of a bench and lean over your thighs, raise the dumbbells out to the sides.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Seated_Bent-Over_Rear_Delt_Raise"
   },
   {
    "id": "Band_Pull_Apart",
@@ -1754,7 +1798,8 @@
    "load": "ezbar",
    "warmup": false,
    "form": "Arms on the pad, lower until nearly straight, curl up.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Preacher_Curl"
   },
   {
    "id": "One_Arm_Dumbbell_Preacher_Curl",
@@ -1835,7 +1880,8 @@
    "form": "Face away from a low cable, arm behind you, curl forward without moving your elbow.",
    "reviewed": true,
    "custom": true,
-   "why": "Not in free-exercise-db; added for its stretched-position loading."
+   "why": "Not in free-exercise-db; added for its stretched-position loading.",
+   "drawing": "own/Bayesian_Cable_Curl"
   },
   {
    "id": "Concentration_Curls",
@@ -1932,7 +1978,8 @@
    "load": "cable",
    "warmup": false,
    "form": "Face away from the cable, rope behind your head, straighten your arms forward and up.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Cable_Rope_Overhead_Triceps_Extension"
   },
   {
    "id": "Standing_Dumbbell_Triceps_Extension",
@@ -2107,7 +2154,8 @@
    "form": "Band over a high bar, elbows at your sides, push down.",
    "reviewed": true,
    "custom": true,
-   "why": "Not in free-exercise-db; a light triceps warm-up."
+   "why": "Not in free-exercise-db; a light triceps warm-up.",
+   "drawing": "own/Band_Pushdown"
   },
   {
    "id": "Incline_Push-Up_Close-Grip",
@@ -2124,7 +2172,8 @@
    "load": "bodyweight",
    "warmup": true,
    "form": "Hands close on a bench, elbows near your sides, chest to the bench.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Incline_Push-Up_Close-Grip"
   },
   {
    "id": "Standing_Calf_Raises",
@@ -2171,7 +2220,8 @@
    "load": "dumbbell",
    "warmup": false,
    "form": "On a step, heels down to a stretch, pause, rise up.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Standing_Dumbbell_Calf_Raise"
   },
   {
    "id": "Bodyweight_Calf_Raise",
@@ -2188,7 +2238,8 @@
    "form": "On a step, slow down and up.",
    "reviewed": true,
    "custom": true,
-   "why": "Not in free-exercise-db; a calf warm-up."
+   "why": "Not in free-exercise-db; a calf warm-up.",
+   "drawing": "own/Bodyweight_Calf_Raise"
   },
   {
    "id": "Zottman_Curl",
@@ -2321,7 +2372,8 @@
    "load": "cable",
    "warmup": false,
    "form": "Kneel facing the cable, curl your ribs to your hips.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Cable_Crunch"
   },
   {
    "id": "Hanging_Leg_Raise",
@@ -2336,7 +2388,8 @@
    "load": "bodyweight",
    "warmup": false,
    "form": "Hang still, curl your knees or legs up toward your chest.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Hanging_Leg_Raise"
   },
   {
    "id": "Ab_Crunch_Machine",
@@ -2351,7 +2404,8 @@
    "load": "machine:ab_crunch",
    "warmup": false,
    "form": "Curl forward from your ribs, return slowly.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Ab_Crunch_Machine"
   },
   {
    "id": "Reverse_Crunch",
@@ -2382,7 +2436,8 @@
    "load": "bodyweight",
    "warmup": true,
    "form": "Lower back pressed down, reach the opposite arm and leg away slowly.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Dead_Bug"
   },
   {
    "id": "Barbell_Ab_Rollout_-_On_Knees",
@@ -2413,7 +2468,8 @@
    "load": "cable",
    "warmup": false,
    "form": "Side-on to the cable, press the handle straight out and resist the turn.",
-   "reviewed": true
+   "reviewed": true,
+   "drawing": "own/Pallof_Press"
   },
   {
    "id": "Decline_Crunch",

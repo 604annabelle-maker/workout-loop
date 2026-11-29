@@ -16,6 +16,7 @@
     "workout": "tsx src/scripts/workout.mts",
     "tick": "tsx src/scripts/tick.mts",
     "vendor:drawings": "tsx src/scripts/vendor-drawings.mts",
+    "draw:exercises": "tsx src/scripts/draw-exercises.mts",
     "vendor:catalogue": "tsx src/scripts/vendor-catalogue.mts",
     "preview:email": "tsx src/scripts/preview-email.mts",
     "e2e:v2": "tsx src/scripts/e2e-v2.mts"

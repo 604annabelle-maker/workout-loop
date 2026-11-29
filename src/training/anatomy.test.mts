@@ -4,6 +4,7 @@
  */
 import assert from "node:assert/strict";
 import test from "node:test";
+import data from "../../assets/exercises/overrides.json" with { type: "json" };
 import { banned, catalogue, exercise } from "./catalogue.ts";
 import { TEMPLATES } from "./skeleton.ts";
 import { fits } from "./candidates.ts";
@@ -78,13 +79,30 @@ test("every slot of every session has at least three exercises that fit, and eve
   }
 });
 
+test("every reviewed exercise can be chosen: nothing is left out for want of a drawing", () => {
+  const reviewed = (data.exercises as { id: string; reviewed: boolean }[]).filter((e) => e.reviewed && !banned().includes(e.id));
+  for (const e of reviewed) assert.ok(exercise(e.id), `${e.id} has no drawing, so it can never be chosen`);
+});
+
+test("every one of our drawings is on disk, two frames each, and drawn from src/drawings", async () => {
+  const { existsSync, readFileSync } = await import("node:fs");
+  const { DRAWINGS } = await import("../drawings/exercises.ts");
+  const own = (JSON.parse(readFileSync("assets/exercise-drawings/own.json", "utf8")) as { exercises: { name: string; files: string[] }[] }).exercises;
+  assert.deepEqual(own.map((e) => e.name).sort(), Object.keys(DRAWINGS).map((id) => `own/${id}`).sort(), "run npm run draw:exercises");
+  for (const e of own) {
+    assert.equal(e.files.length, 2, e.name);
+    for (const f of e.files) assert.ok(existsSync(`assets/exercise-drawings/${f}`), f);
+  }
+});
+
 test("every correction of the raw tags says why, and every custom exercise is marked", () => {
   for (const e of all) if (e.custom) assert.ok(e.why, `${e.name} is custom without a reason`);
 });
 
 test("every exercise that can be chosen has an exact drawing that exists", async () => {
   const { readFileSync } = await import("node:fs");
-  const names = new Set((JSON.parse(readFileSync("assets/exercise-drawings/index.json", "utf8")) as { exercises: { name: string }[] }).exercises.map((e) => e.name));
+  const read = (f: string) => (JSON.parse(readFileSync(`assets/exercise-drawings/${f}`, "utf8")) as { exercises: { name: string }[] }).exercises.map((e) => e.name);
+  const names = new Set([...read("index.json"), ...read("own.json")]);
   for (const e of all) {
     assert.ok(e.drawing, `${e.name} has no drawing`);
     assert.ok(names.has(e.drawing!), `${e.name}: ${e.drawing} is not in the drawings`);
