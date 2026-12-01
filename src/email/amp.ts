@@ -180,7 +180,7 @@ function pics(mail: Mail, frames: Frame[], name: string): string {
   const cells = frames
     .map(
       (f) =>
-        `<td><div class="frame"><amp-img src="${esc(`${mail.base}/pictures/d/${encodeURIComponent(f.file)}`)}" alt="${esc(name)}" width="${f.width}" height="${f.height}" layout="responsive"></amp-img></div></td>`,
+        `<td><div class="frame"><amp-img src="${esc(`${mail.base}/pictures/d/${encodeURIComponent(f.file)}${f.v ? `?v=${encodeURIComponent(f.v)}` : ""}`)}" alt="${esc(name)}" width="${f.width}" height="${f.height}" layout="responsive"></amp-img></div></td>`,
     )
     .join("");
   return `<table class="pics" role="presentation"><tr>${cells}</tr></table>`;

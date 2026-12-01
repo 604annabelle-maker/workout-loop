@@ -102,14 +102,6 @@ test("full body and shoulders and arms end with abs; the leg day keeps its hour 
   }
 });
 
-test("a deload halves the sets and keeps every exercise", () => {
-  const pos: Position = { type: "back_biceps", cycle: 2, index: 0 };
-  const normal = skeleton(pos).slots;
-  const light = skeleton(pos, { deload: true }).slots;
-  assert.equal(light.length, normal.length);
-  light.forEach((s, i) => assert.equal(s.setCount, Math.max(1, Math.round(normal[i].setCount / 2))));
-});
-
 test("lateral raises use higher reps; heavy lifts use 5 to 8, and 6 to 10 on the full body day", () => {
   const ct = skeleton({ type: "chest_triceps", cycle: 0, index: 2 }).slots;
   assert.deepEqual(ct.find((s) => s.muscle === "side_delts")!.reps, [12, 20]);

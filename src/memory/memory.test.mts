@@ -98,10 +98,10 @@ test("the keyword reader: reasons, the exercise, and a burn is not pain", () => 
   assert.deepEqual(readByKeywords("loved the reverse lunges but leg press was too easy", ids).map((n) => [n.reason, n.exerciseId]), [["liked", "Dumbbell_Rear_Lunge"], ["too_easy", "Leg_Press"]]);
 });
 
-test("saying worn out makes the rest of the cycle lighter", async () => {
+test("saying worn out does not make a lighter week", async () => {
   const { history, now } = await upperAWith(() => []);
   const built = await buildSession({ history, notes: [{ ...note("too_hard", null, "worn out"), createdAt: new Date(now.getTime() - DAY) }], equipment: EQ, now });
-  assert.equal(built.plan.deload, true);
+  assert.equal(built.plan.deload, false);
 });
 
 test("disliking the only exercise for a slot leaves the slot out instead of failing the workout", async () => {

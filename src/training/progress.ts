@@ -193,8 +193,7 @@ export function next(input: {
 }
 
 /** The effort line, in plain words. Never "RIR". */
-export function effortLine(cls: "heavy" | "compound" | "isolation", deload = false): string {
-  if (deload) return "easy week: stop with 3–4 left in the tank";
+export function effortLine(cls: "heavy" | "compound" | "isolation"): string {
   if (cls === "heavy") return "stop with 2 left in the tank";
   if (cls === "compound") return "stop with 1–2 left in the tank";
   return "stop with 1 left, last set all out";

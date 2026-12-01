@@ -19,6 +19,12 @@ export interface Frame {
   file: string;
   width: number;
   height: number;
+  /**
+   * A fingerprint of the picture's bytes, put on its link. The pictures are
+   * cached for a year, by Gmail too, so a redrawn picture needs a new link or
+   * she keeps seeing the old one.
+   */
+  v?: string;
 }
 
 export interface Numbers {
@@ -153,7 +159,7 @@ export function compose(input: {
   return {
     subject: `${input.preview ? "Preview · " : ""}${title} · ${day}`,
     title,
-    sub: `${plan.minutes} min · ${work} exercises${plan.deload ? " · easy week" : ""} · ${day}`,
+    sub: `${plan.minutes} min · ${work} exercises · ${day}`,
     deload: plan.deload,
     changes: plan.changes,
     warmup,

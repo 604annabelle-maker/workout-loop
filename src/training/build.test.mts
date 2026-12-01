@@ -181,15 +181,16 @@ test("at most one bodyweight exercise in a session's working sets", async () => 
   }
 });
 
-test("a deload is never scheduled without a trigger", async () => {
-  const h = await simulate(40, { seed: 11, how: (_r, x) => ({ reps: x.main.range[1], tap: "done" }) });
-  assert.ok(h.every((s) => !s.plan.deload));
-});
-
-test("mostly hard taps two sessions running makes the next sessions lighter", async () => {
-  const h = await simulate(3, { seed: 2, how: (_r, x) => ({ reps: x.main.range[0], tap: "hard" }) });
-  const after = await buildSession({ history: h, notes: [], equipment: EQ, now: new Date(now.getTime() + 10 * 864e5) });
-  assert.equal(after.plan.deload, true);
-  assert.ok(after.plan.exercises.every((x) => x.effort.startsWith("easy week")));
-  void skeleton;
+test("there is never a lighter week, however the sessions went", async () => {
+  const good = await simulate(40, { seed: 11, how: (_r, x) => ({ reps: x.main.range[1], tap: "done" }) });
+  const hard = await simulate(12, { seed: 2, how: (_r, x) => ({ reps: x.main.range[0], tap: "hard" }) });
+  for (const s of [...good, ...hard]) {
+    assert.equal(s.plan.deload, false);
+    assert.ok(s.plan.exercises.every((x) => !/easy week/.test(x.effort)));
+  }
+  // Mostly hard taps two sessions running used to halve the next session: now the sets are the full ones.
+  const after = await buildSession({ history: hard.slice(0, 3), notes: [], equipment: EQ, now: new Date(now.getTime() + 10 * 864e5) });
+  assert.equal(after.plan.deload, false);
+  const full = skeleton(after.plan.position, { targets: targets() }).slots;
+  assert.ok(after.plan.exercises.every((x) => x.sets === full.find((f) => f.key === x.slot)?.setCount));
 });

@@ -161,19 +161,12 @@ export const ROTATION = {
 };
 
 /**
- * Deloads are reactive only: she does not want one on a schedule, and the
- * evidence for fixed deloads is thin (Coleman 2024; low).
+ * No lighter weeks. They were reactive (a run of hard sessions, lifts going
+ * backwards, or her saying she was worn out halved the sets), but on 1
+ * December she said she does not want an "easy week" at all. A hard session
+ * still holds or drops that exercise's weight (progress.ts); the session
+ * itself stays full.
  */
-export const DELOAD = {
-  /** Two or more exercises regressing in one week. */
-  regressions: 2,
-  /** Hard taps across two sessions in a row at or above this share. */
-  hardShare: 0.6,
-  /** Sets are multiplied by this in a deload week. */
-  setFactor: 0.5,
-  /** And sets stop this many reps short. */
-  shortOfFailure: [3, 4] as [number, number],
-};
 
 /** The warm-up (spec §The warm-up; moderate for the practice set, Ribeiro 2020). */
 export const WARMUP = {

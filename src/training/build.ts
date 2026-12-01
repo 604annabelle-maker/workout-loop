@@ -13,7 +13,7 @@ import { fresh, swapLine, tooHard, weightLine } from "../memory/apply";
 import { capRotations, candidates, decide, fits, fitsSwap, recentlyDone, slotHistory, swapFor, type Decision } from "./candidates";
 import { catalogue, exercise, family, isBodyweight, type Exercise } from "./catalogue";
 import { checkPlan, volumeOf } from "./check";
-import { deloadNow, growth } from "./deload";
+import { growth } from "./deload";
 import { stepDown, type Equipment } from "./equipment";
 import { effortLine, next, type Next } from "./progress";
 import { CLASS, ROTATION, SESSION_MUSCLE_CAP, type Muscle } from "./rules";
@@ -78,10 +78,9 @@ export async function buildSession(input: BuildInput): Promise<Built> {
   const last = latest(history);
   const position = input.position ?? nextPosition(last?.plan.position ?? null);
   const since = last?.date ?? null;
-  const { deload } = deloadNow({ history, notes, cycle: position.cycle, since });
   const t = targets(growth(history));
-  let sk = skeleton(position, { targets: t, deload });
-  if (input.budget && input.budget < 1 && !deload) {
+  let sk = skeleton(position, { targets: t });
+  if (input.budget && input.budget < 1) {
     // "Too long" from the check-in: drop a set from the biggest slots, keeping every slot at two or more.
     let cut = Math.round(sk.slots.reduce((s, x) => s + x.setCount, 0) * (1 - input.budget));
     const slots = sk.slots.map((x) => ({ ...x }));
@@ -249,7 +248,7 @@ export async function buildSession(input: BuildInput): Promise<Built> {
         class: slot.class,
         sets: slot.setCount,
         rest: cls.rest,
-        effort: effortLine(slot.class, sk.deload),
+        effort: effortLine(slot.class),
         main: mainP,
         swap,
         ...(why.get(slot.key) ? { why: why.get(slot.key) } : {}),

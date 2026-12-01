@@ -1,17 +1,19 @@
 /**
- * Lighter weeks and volume growth (spec §Deloads, §Weekly structure).
+ * Volume growth (spec §Weekly structure).
  *
- * Pure. Deloads are reactive only: she does not want one on a schedule. A
- * lighter cycle starts when her logs show she is struggling, or when she says
- * she is worn out, and lasts to the end of that cycle of four sessions.
+ * Pure. There are no lighter weeks: she said on 1 December she does not want
+ * an "easy week" at all, so nothing here or anywhere else makes a session
+ * lighter. Old plans may still be marked as deloads; growth counts from the
+ * last of those, as before.
+ *
  * Volume grows a set at a time, only for muscles whose every exercise has
  * been progressing without a hard tap.
  */
 
 import { exercise } from "./catalogue";
 import { exposures, strength } from "./progress";
-import { DELOAD, GROWTH_WINDOW_WEEKS, TARGETED, WEEKLY, type Targeted } from "./rules";
-import type { Note, SessionRecord } from "./types";
+import { GROWTH_WINDOW_WEEKS, TARGETED, WEEKLY, type Targeted } from "./rules";
+import type { SessionRecord } from "./types";
 
 const byDate = (h: SessionRecord[]) => [...h].sort((a, b) => a.date.getTime() - b.date.getTime());
 const work = (weight: number | null, reps: number[]) => strength({ weight, reps });
@@ -21,44 +23,6 @@ function sinceDeload(history: SessionRecord[]): SessionRecord[] {
   const sorted = byDate(history);
   const last = sorted.map((s) => s.plan.deload).lastIndexOf(true);
   return sorted.slice(last + 1);
-}
-
-/** How many exercises did less than their previous exposure, at the same weight or lighter, in these sessions. */
-export function regressions(sessions: SessionRecord[], history: SessionRecord[]): number {
-  let n = 0;
-  for (const s of sessions)
-    for (const log of s.logs) {
-      const list = exposures(log.exerciseId, history).filter((e) => e.date <= s.date);
-      if (list.length < 2) continue;
-      const [prev, cur] = list.slice(-2);
-      if ((cur.weight ?? 0) <= (prev.weight ?? 0) && work(cur.weight, cur.reps) < work(prev.weight, prev.reps)) n++;
-    }
-  return n;
-}
-
-export function deloadNow(input: { history: SessionRecord[]; notes: Note[]; cycle: number; since: Date | null }): {
-  deload: boolean;
-  why: string | null;
-} {
-  const { history, cycle } = input;
-  if (history.some((s) => s.plan.position.cycle === cycle && s.plan.deload)) return { deload: true, why: "this cycle is lighter" };
-  const worn = input.notes.find(
-    (n) => !n.undoneAt && n.exerciseId === null && n.reason === "too_hard" && (!input.since || n.createdAt > input.since),
-  );
-  if (worn) return { deload: true, why: "she said she is worn out" };
-
-  const recent = sinceDeload(history);
-  const lastTwo = recent.slice(-2);
-  if (lastTwo.length === 2) {
-    const taps = lastTwo.flatMap((s) => s.logs.map((l) => l.tap));
-    if (taps.length >= 4 && taps.filter((t) => t === "hard").length / taps.length >= DELOAD.hardShare)
-      return { deload: true, why: "mostly hard taps two sessions running" };
-  }
-  const lastCycle = Math.max(-1, ...recent.map((s) => s.plan.position.cycle).filter((c) => c < cycle));
-  const inLast = recent.filter((s) => s.plan.position.cycle === lastCycle);
-  if (inLast.length && regressions(inLast, history) >= DELOAD.regressions)
-    return { deload: true, why: "several lifts went backwards last cycle" };
-  return { deload: false, why: null };
 }
 
 /**
