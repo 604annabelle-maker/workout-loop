@@ -127,7 +127,7 @@ test("the effort line is plain words and never says RIR", () => {
     assert.ok(!/rir/i.test(effortLine(c)));
     assert.match(effortLine(c), /left/);
   }
-  assert.match(effortLine("heavy", true), /easy week/);
+  assert.ok(!/easy/i.test(effortLine("heavy")));
 });
 
 test("after a stall drop, the next session does not count as another stall", () => {

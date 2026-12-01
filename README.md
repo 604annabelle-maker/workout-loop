@@ -71,7 +71,9 @@ the weight goes up a step that exists at her gym (her plates are 10, 7.5 and
 also take her 15 kg bar, which makes 15 and 25 kg, and the card says when). The numbers she sets
 are the effort check: she sets them to what was just right. A stall drops the weight and rebuilds it; a second stall swaps the
 exercise. A first-time exercise starts light and she finds the weight.
-Lighter weeks happen only when she is struggling, never on a schedule.
+There are no lighter weeks: she asked for none, so a session is never
+halved and never says "easy week". A hard session holds or drops that
+exercise's weight instead.
 
 **Exercises.** 135 exercises reviewed by hand (`assets/exercises/overrides.json`).
 The 78 with an exact Everkinetic drawing are the ones that can be chosen,
@@ -103,7 +105,7 @@ plan, never written on its own.
 | `training/check.ts` | The plan checker | yes |
 | `training/progress.ts` | Double progression from what she logged | yes |
 | `training/warmup.ts` | The warm-up, from the plan | yes |
-| `training/deload.ts` | Lighter weeks when needed, and volume growth | yes |
+| `training/deload.ts` | Volume growth (there are no lighter weeks) | yes |
 | `training/build.ts` | History to a checked plan | yes, given a picker |
 | `training/choose.ts` | The model picks among candidates | no |
 | `training/history.ts` | The log, notes and equipment in the database | no |

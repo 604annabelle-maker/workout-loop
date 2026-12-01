@@ -144,15 +144,12 @@ left, `done` means 1 to 2 left, `hard` means none left or reps missed.
 
 ### Deloads
 
-Reactive, not on a calendar, because the evidence for fixed deloads is thin.
-
-- **When:**
-  - two or more exercises regress in the same week, or
-  - 60% or more of the taps across two sessions in a row are `hard`, or
-  - she says she is worn out.
-- **If none of that happens:** no deload. There is no deload on a schedule.
-- **A deload week:** the same exercises and weights, half the sets, and stop
-  3 to 4 reps short. Nothing progresses that week.
+None. (Changed 1 December: she got a short session marked "easy week" and
+does not want that. They used to be reactive: two lifts regressing in a
+week, 60% hard taps across two sessions, or her saying she was worn out
+halved the sets for the rest of the cycle.) Every session has its full sets.
+A hard tap still holds that exercise's weight, and a stall still drops it
+and rebuilds, so struggling is handled one exercise at a time.
 
 ### Exercises stay long enough to progress
 

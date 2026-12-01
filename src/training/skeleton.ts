@@ -18,7 +18,6 @@
 import type { Pattern } from "./catalogue";
 import {
   CLASS,
-  DELOAD,
   FINISHER,
   HEAVY_REPS_B,
   HIGH_REP_PATTERNS,
@@ -312,6 +311,7 @@ export interface Skeleton {
   type: SessionType;
   cycle: number;
   index: number;
+  /** Always false: she does not want lighter weeks (1 December). Kept so older stored plans still read. */
   deload: boolean;
   slots: Slot[];
   /** Slots left out because nothing could fill them; the session may then be shorter. */
@@ -319,20 +319,19 @@ export interface Skeleton {
 }
 
 /** One session's slots, with sets from the cycle's balance and reps by class. */
-export function skeleton(pos: Position, opts: { targets?: Targets; deload?: boolean } = {}): Skeleton {
+export function skeleton(pos: Position, opts: { targets?: Targets } = {}): Skeleton {
   const types = cycleTypes(pos.cycle);
   const all = balance(types, opts.targets ?? targets());
   const sets = all[pos.index];
   const slots: Slot[] = TEMPLATES[pos.type]
     .map((spec, j) => {
-      let setCount = sets[j];
-      if (opts.deload && setCount > 0) setCount = Math.max(1, Math.round(setCount * DELOAD.setFactor));
+      const setCount = sets[j];
       const high = spec.patterns.length && spec.patterns.every((p) => HIGH_REP_PATTERNS[p]) ? HIGH_REP_PATTERNS[spec.patterns[0]] : null;
       const reps = high ?? (spec.class === "heavy" && pos.type === "full" ? HEAVY_REPS_B : CLASS[spec.class].reps);
       return { ...spec, setCount, reps: [...reps] as [number, number] };
     })
     .filter((slot) => slot.setCount > 0);
-  return { type: pos.type, cycle: pos.cycle, index: pos.index, deload: !!opts.deload, slots };
+  return { type: pos.type, cycle: pos.cycle, index: pos.index, deload: false, slots };
 }
 
 /** Rough minutes for the working sets of a session, warm-up not included. */

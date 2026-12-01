@@ -132,6 +132,23 @@ test("the drawing drops down from a small arrow by the name, the swap's too; no 
   assert.ok(!amp.includes("/pictures/p/"), "no photos");
 });
 
+test("a picture's link changes when the picture is redrawn, so Gmail's cached copy is not shown", async () => {
+  const { drawings, fingerprint } = await import("./drawings.ts");
+  const { createHash } = await import("node:crypto");
+  const { readFileSync } = await import("node:fs");
+  const own = drawings("Barbell_Hip_Thrust").frames;
+  assert.equal(own.length, 2);
+  for (const f of own) {
+    const bytes = readFileSync(`assets/exercise-drawings/${f.file}`);
+    assert.equal(f.v, createHash("sha256").update(bytes).digest("hex").slice(0, 10), f.file);
+  }
+  assert.notEqual(own[0].v, own[1].v);
+  assert.equal(fingerprint("not-a-file.png"), undefined);
+  const [m] = await mails(1);
+  const amp = composeAmp({ ...m, cards: [{ ...m.cards[0], main: { ...m.cards[0].main, frames: own } }] });
+  assert.ok(amp.includes(`/pictures/d/${own[0].file}?v=${own[0].v}"`), "the link carries the fingerprint");
+});
+
 test("no drawing: the name alone, no arrow", async () => {
   const [m] = await mails(1);
   const c = { ...m.cards[0], main: { ...m.cards[0].main, frames: [] } };

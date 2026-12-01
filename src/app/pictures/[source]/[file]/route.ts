@@ -4,8 +4,9 @@ import path from "node:path";
 /**
  * The exercise drawings (Everkinetic, CC BY-SA 4.0), over https, for How to
  * in the dynamic email. Gmail fetches these through its own image servers, so
- * her phone never opens a link. They never change, so they are cached for a
- * year. next.config.ts names the directory so the deployment carries it.
+ * her phone never opens a link. They are cached for a year, so the email's
+ * links carry a fingerprint of each file (?v=, src/email/drawings.ts): a
+ * redrawn picture gets a new link instead of Gmail's old copy. next.config.ts names the directory so the deployment carries it.
  */
 const DRAWINGS = path.join("assets", "exercise-drawings");
 
