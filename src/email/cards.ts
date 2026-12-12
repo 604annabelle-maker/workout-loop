@@ -30,11 +30,10 @@ export interface Frame {
 }
 
 /**
- * The picture sets: Everkinetic's line drawings, and for the exercises it
- * does not draw, the Open Exercises Dataset's animations, or Open Exercise
- * Illustrations' for the two that has none. See assets/exercise-drawings/CREDITS.md.
+ * The picture sets: the Open Exercises Dataset's animations, or Open Exercise
+ * Illustrations' for the few it has none of. See assets/exercise-drawings/CREDITS.md.
  */
-export type Credit = "everkinetic" | "open-exercises-dataset" | "open-exercise-illustrations";
+export type Credit = "open-exercises-dataset" | "open-exercise-illustrations";
 
 export interface Numbers {
   exerciseId: string;

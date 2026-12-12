@@ -1,12 +1,10 @@
 /**
- * The pictures for How to: Everkinetic's line drawings (CC BY-SA 4.0), the
- * set she chose, vendored in assets/exercise-drawings (index.json), and for
- * every exercise Everkinetic does not draw an animation (anim.json, written
- * by src/scripts/vendor-animations.mts; asked for on 12 December, in place of
- * the drawings we had made, which she found unclear). Both are served by
- * /pictures/d/<file>.
- * Each reviewed exercise names its drawing in assets/exercises/overrides.json,
- * checked by hand.
+ * The pictures for How to: a looping animation of each exercise, vendored in
+ * assets/exercise-drawings (anim.json, written by
+ * src/scripts/vendor-animations.mts), served by /pictures/d/<file>. Asked for
+ * on 12 December, in place of Everkinetic's line drawings and the drawings we
+ * had made, which she found unclear. Each reviewed exercise names its picture
+ * in assets/exercises/overrides.json, checked by hand.
  *
  * Each frame carries a fingerprint of its file, which goes on its link: the
  * pictures are cached for a year (by Gmail's image servers too), so without
@@ -26,13 +24,9 @@ interface Index {
   exercises: { name: string; files: string[]; sizes?: [number, number][]; source?: string }[];
 }
 
-/** Whose picture: an animation's index says which set it came from, and the rest are Everkinetic's. */
+/** Whose picture: the index says which set each came from. */
 const creditOf = (source?: string): Credit =>
-  source?.startsWith("open-exercise-illustrations/")
-    ? "open-exercise-illustrations"
-    : source?.startsWith("open-exercises-dataset/")
-      ? "open-exercises-dataset"
-      : "everkinetic";
+  source?.startsWith("open-exercise-illustrations/") ? "open-exercise-illustrations" : "open-exercises-dataset";
 
 let cached: Map<string, Frame[]> | null = null;
 
@@ -54,7 +48,7 @@ export function fingerprint(file: string): string | undefined {
 function load(): Map<string, Frame[]> {
   if (cached) return cached;
   const map = new Map<string, Frame[]>();
-  for (const name of ["index.json", "anim.json"]) {
+  for (const name of ["anim.json"]) {
     try {
       const file = path.join(DIR(), name);
       const index = JSON.parse(readFileSync(file, "utf8")) as Index;
@@ -64,8 +58,8 @@ function load(): Map<string, Frame[]> {
             e.name,
             e.files.map((f, i) => ({
               file: f,
-              width: e.sizes?.[i]?.[0] ?? 400,
-              height: e.sizes?.[i]?.[1] ?? 315,
+              width: e.sizes?.[i]?.[0] ?? 512,
+              height: e.sizes?.[i]?.[1] ?? 384,
               credit: creditOf(e.source),
             })),
           );

@@ -15,7 +15,7 @@
  * all back: an email cannot load state by itself. Her note is kept as she
  * types and read before the next workout is planned.
  *
- * An exercise's drawing opens from a small arrow by its name, as the
+ * An exercise's picture opens from a small arrow by its name, as the
  * warm-up's do, and the swap's from its own name inside Swap.
  *
  * Gmail silently shows the plain version instead of one that breaks any AMP
@@ -96,9 +96,6 @@ body{margin:0;padding:0 4px;background-color:${C.paper};color:${C.ink};font-fami
 .more>section>h4{margin:0;padding:4px 0;border:0;background-color:${C.paper};color:${C.accent};font-size:14px;font-weight:700}
 .inner{padding:8px 0 4px 12px;border-left:2px solid ${C.rule}}
 .inner .name{font-size:16px}
-.pics{width:100%;max-width:320px;border-collapse:collapse}
-.pics td{width:50%;padding:0 4px 0 0;vertical-align:top}
-.frame{border:1px solid ${C.rule};border-radius:8px}
 .anim{max-width:320px;border:1px solid ${C.rule};border-radius:8px}
 .hint{margin:8px 0 0;font-size:12px;color:${C.faint}}
 .end{margin:22px 0 0;padding:14px 0 0;border-top:1px solid ${C.rule}}
@@ -178,23 +175,11 @@ const mark = (c: Card, state: string) => `AMP.setState({${c.id}: {${state}}}), f
 const src = (mail: Mail, f: Frame) =>
   esc(`${mail.base}/pictures/d/${encodeURIComponent(f.file)}${f.v ? `?v=${encodeURIComponent(f.v)}` : ""}`);
 
-/** An animation, the movement looping, as GIFs do. */
-const isAnim = (frames: Frame[]) => frames.length === 1 && /\.gif$/i.test(frames[0].file);
-
-/** The picture: a drawing's two frames small and side by side, or one animation the width of the two. */
+/** The picture: the movement, looping, the width of the column up to 320px. */
 function pics(mail: Mail, frames: Frame[], name: string): string {
-  if (!mail.base || !frames.length) return "";
-  if (isAnim(frames)) {
-    const f = frames[0];
-    return `<div class="anim"><amp-anim src="${src(mail, f)}" alt="${esc(name)}" width="${f.width}" height="${f.height}" layout="responsive"></amp-anim></div>`;
-  }
-  const cells = frames
-    .map(
-      (f) =>
-        `<td><div class="frame"><amp-img src="${src(mail, f)}" alt="${esc(name)}" width="${f.width}" height="${f.height}" layout="responsive"></amp-img></div></td>`,
-    )
-    .join("");
-  return `<table class="pics" role="presentation"><tr>${cells}</tr></table>`;
+  const f = frames[0];
+  if (!mail.base || !f) return "";
+  return `<div class="anim"><amp-anim src="${src(mail, f)}" alt="${esc(name)}" width="${f.width}" height="${f.height}" layout="responsive"></amp-anim></div>`;
 }
 
 /** Every picture the email shows. */
@@ -207,7 +192,6 @@ function shown(mail: Mail): Frame[] {
 }
 
 const CREDITS: Record<Credit, string> = {
-  everkinetic: "Drawings: Everkinetic (everkinetic.com), CC BY-SA 4.0.",
   "open-exercises-dataset":
     "Animations: Open Exercises Dataset by Laurent Wu (github.com/laurentwu/open-exercises-dataset), CC BY 4.0 (creativecommons.org/licenses/by/4.0).",
   "open-exercise-illustrations":
@@ -216,14 +200,14 @@ const CREDITS: Record<Credit, string> = {
 
 /** A line for each set of pictures shown, as their licences ask. */
 function credits(mail: Mail): string {
-  const used = new Set(shown(mail).map((f) => f.credit ?? "everkinetic"));
+  const used = new Set(shown(mail).map((f) => f.credit ?? "open-exercises-dataset"));
   return (Object.keys(CREDITS) as Credit[])
     .filter((c) => used.has(c))
     .map((c) => `<p class="credit">${esc(CREDITS[c])}</p>`)
     .join("\n");
 }
 
-/** An exercise's name with a small arrow that drops its drawing down, as the warm-up does. No drawing: the name alone. */
+/** An exercise's name with a small arrow that drops its picture down, as the warm-up does. No picture: the name alone. */
 function named(mail: Mail, n: Numbers): string {
   const p = pics(mail, n.frames, n.name);
   return p
@@ -231,7 +215,7 @@ function named(mail: Mail, n: Numbers): string {
     : `<p class="name">${esc(n.name)}</p>`;
 }
 
-/** The warm-up: each line opens on its drawing. */
+/** The warm-up: each line opens on its picture. */
 function warmup(mail: Mail): string {
   const sections = mail.warmup
     .map((w) => {
@@ -370,7 +354,7 @@ export function composeAmp(mail: Mail): string {
   if (!mail.logUrl) return "";
   const work = mail.cards.filter((c) => !c.finisher);
   const abs = mail.cards.filter((c) => c.finisher);
-  const animated = shown(mail).some((f) => /\.gif$/i.test(f.file));
+  const animated = shown(mail).length > 0;
   return `<!doctype html>
 <html amp4email data-css-strict>
 <head>

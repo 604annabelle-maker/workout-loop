@@ -104,7 +104,7 @@ test("every correction of the raw tags says why, and every custom exercise is ma
 test("every exercise that can be chosen has an exact drawing that exists", async () => {
   const { readFileSync } = await import("node:fs");
   const read = (f: string) => (JSON.parse(readFileSync(`assets/exercise-drawings/${f}`, "utf8")) as { exercises: { name: string }[] }).exercises.map((e) => e.name);
-  const names = new Set([...read("index.json"), ...read("anim.json")]);
+  const names = new Set(read("anim.json"));
   for (const e of all) {
     assert.ok(e.drawing, `${e.name} has no drawing`);
     assert.ok(names.has(e.drawing!), `${e.name}: ${e.drawing} is not in the drawings`);
