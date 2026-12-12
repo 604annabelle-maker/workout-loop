@@ -1,6 +1,6 @@
-# Exercise drawings: credits and licence
+# Exercise pictures: credits and licences
 
-Two line drawings per exercise, made from the Everkinetic open data set by
+The line drawings (`<id>-0.png`, `<id>-1.png`): two per exercise, made from the Everkinetic open data set by
 `npm run vendor:drawings` (src/scripts/vendor-drawings.mts).
 
 - **Source:** [github.com/everkinetic/data](https://github.com/everkinetic/data),
@@ -40,18 +40,49 @@ Wherever the drawings are shown, for example in the email footer:
 > (https://creativecommons.org/licenses/by-sa/4.0/), via
 > github.com/everkinetic/data. Converted from SVG to PNG.
 
-## Our own drawings (`own-*.png`)
+## Animations (`anim-*.gif`)
 
-The files named `own-<exercise id>-0.png` and `-1.png`, indexed in
-`own.json`, are not Everkinetic's. They were drawn for this project, on 29
-November 2026, for every reviewed exercise that Everkinetic has no exact
-drawing of. They are generated from poses in `src/drawings` by
-`npm run draw:exercises`, and each was checked by eye against the exercise's
-form line. Frame 0 is the start of the movement and frame 1 the end.
+The files named `anim-<exercise id>.gif`, indexed in `anim.json`, are not
+Everkinetic's. They are for the 56 exercises Everkinetic has no exact drawing
+of, written by `npm run vendor:animations` (src/scripts/vendor-animations.mts)
+on 12 December 2026, which lists which source picture each one is. They
+replace drawings this project had made itself, which she found unclear. Each
+was checked by eye against the exercise. Both sources say their pictures were
+generated with AI tools.
 
-They are drawn in the manner of the Everkinetic set (an athletic figure in
-shorts, black ink on white, a firm outline with thinner muscle lines inside),
-so the two sit together in one email. The style is copied, not the drawings:
-nothing is traced from or built out of Everkinetic's files, so they are
-original work, the CC BY-SA attribution above does not apply to them, and they
-are the project's own.
+### Open Exercises Dataset (54 of them)
+
+- **Source:** [github.com/laurentwu/open-exercises-dataset](https://github.com/laurentwu/open-exercises-dataset),
+  `main` branch, files `media/<id>.gif`.
+- **Author:** Laurent Wu.
+- **Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/. The maintainer confirmed on
+  27 November 2026, in the repository's issue #1, that every image and
+  animation in `media/` was generated with AI tools and may be used under
+  CC BY 4.0 with attribution.
+- **What was changed:** nothing. The GIFs are the originals, byte for byte,
+  under a new file name.
+
+Attribution line, wherever they are shown:
+
+> Animations: Open Exercises Dataset
+> (https://github.com/laurentwu/open-exercises-dataset) by Laurent Wu,
+> licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+### Open Exercise Illustrations (2 of them)
+
+`anim-Bodyweight_Hip_Hinge.gif` (from `bodyweight-good-mornings`) and
+`anim-Scapular_Pull-Up.gif` (from `scap-pulls`).
+
+- **Source:** [github.com/hitmanrepo/open-exercise-illustrations](https://github.com/hitmanrepo/open-exercise-illustrations),
+  `main` branch, files `images/<id>/start.webp` and `end.webp`.
+- **Licence:** CC0 1.0 (public domain dedication). No credit is required; it
+  is given anyway.
+- **What was changed:** the black background was made white, both pictures
+  were cropped to the figure and fitted to 512 by 384, and they were made
+  into one GIF that eases from the start to the end and back.
+
+Credit line used:
+
+> Open Exercise Illustrations (github.com/hitmanrepo/open-exercise-illustrations),
+> CC0, background removed and made into an animation.

@@ -136,7 +136,7 @@ test("a picture's link changes when the picture is redrawn, so Gmail's cached co
   const { drawings, fingerprint } = await import("./drawings.ts");
   const { createHash } = await import("node:crypto");
   const { readFileSync } = await import("node:fs");
-  const own = drawings("Barbell_Hip_Thrust").frames;
+  const own = drawings("Reverse_Grip_Bent-Over_Rows").frames;
   assert.equal(own.length, 2);
   for (const f of own) {
     const bytes = readFileSync(`assets/exercise-drawings/${f.file}`);
@@ -147,6 +147,30 @@ test("a picture's link changes when the picture is redrawn, so Gmail's cached co
   const [m] = await mails(1);
   const amp = composeAmp({ ...m, cards: [{ ...m.cards[0], main: { ...m.cards[0].main, frames: own } }] });
   assert.ok(amp.includes(`/pictures/d/${own[0].file}?v=${own[0].v}"`), "the link carries the fingerprint");
+  const [anim] = drawings("Barbell_Hip_Thrust").frames;
+  assert.equal(anim.v, createHash("sha256").update(readFileSync(`assets/exercise-drawings/${anim.file}`)).digest("hex").slice(0, 10));
+});
+
+test("an exercise Everkinetic does not draw shows one looping animation, credited", async () => {
+  const { drawings } = await import("./drawings.ts");
+  const thrust = drawings("Barbell_Hip_Thrust");
+  assert.equal(thrust.frames.length, 1);
+  assert.match(thrust.frames[0].file, /^anim-Barbell_Hip_Thrust\.gif$/);
+  assert.equal(thrust.frames[0].credit, "open-exercises-dataset");
+  const hinge = drawings("Bodyweight_Hip_Hinge");
+  assert.equal(hinge.frames[0].credit, "open-exercise-illustrations");
+  const [m] = await mails(1);
+  const amp = composeAmp({
+    ...m,
+    cards: [{ ...m.cards[0], swap: null, main: { ...m.cards[0].main, frames: thrust.frames } }],
+    warmup: [{ name: "Hip hinge", text: "Hip hinge × 10", practice: false, frames: hinge.frames }],
+  });
+  assert.match(amp, /<div class="anim"><amp-anim src="https:\/\/workout\.example\.app\/pictures\/d\/anim-Barbell_Hip_Thrust\.gif\?v=[0-9a-f]{10}" alt="[^"]+" width="512" height="384" layout="responsive"><\/amp-anim><\/div>/);
+  assert.match(amp, /<script async custom-element="amp-anim" src="https:\/\/cdn\.ampproject\.org\/v0\/amp-anim-0\.1\.js"><\/script>/);
+  assert.match(amp, /Open Exercises Dataset by Laurent Wu .*CC BY 4\.0/);
+  assert.match(amp, /Open Exercise Illustrations .*CC0/);
+  assert.ok(!/Everkinetic/.test(amp), "only the sets shown are credited");
+  assert.ok(!/<table class="pics"/.test(amp));
 });
 
 test("no drawing: the name alone, no arrow", async () => {
