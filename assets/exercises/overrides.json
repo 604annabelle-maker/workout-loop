@@ -19,7 +19,7 @@
    "warmup": false,
    "form": "Palms up, hinge to about 45 degrees, pull the bar to your lower ribs.",
    "reviewed": true,
-   "drawing": "Reverse Grips Bent Over Barbell Rows",
+   "drawing": "anim/Reverse_Grip_Bent-Over_Rows",
    "why": "Raw tags say middle back; counted as back. Chosen because its drawing is exact."
   },
   {
@@ -38,7 +38,7 @@
    "warmup": false,
    "form": "Palms facing each other, hang fully, pull your chin over the bar.",
    "reviewed": true,
-   "drawing": "Narrow Parallel Grip Chin-ups",
+   "drawing": "anim/Neutral_Grip_Chin-Up",
    "custom": true,
    "why": "Not in free-exercise-db under this name; its drawing is exact."
   },
@@ -56,7 +56,7 @@
    "warmup": false,
    "form": "Hands shoulder-width, lead with your elbows, stop at chest height.",
    "reviewed": true,
-   "drawing": "Upright Row: Dumbbell",
+   "drawing": "anim/Standing_Dumbbell_Upright_Row",
    "why": "Raw tags say traps; with a wide grip to chest height it is a side-delt lift."
   },
   {
@@ -73,7 +73,6 @@
    "warmup": true,
    "form": "Stand on the band, lead with your elbows up to chest height.",
    "reviewed": true,
-   "drawing": "Upright Band Rows",
    "why": "Raw tags say traps; used light as a shoulder warm-up."
   },
   {
@@ -92,7 +91,7 @@
    "warmup": true,
    "form": "Stand on the band, handles at your shoulders, sit down and stand up.",
    "reviewed": true,
-   "drawing": "Squats: Exercise Bands",
+   "drawing": "anim/Squats_-_With_Bands",
    "why": "A light squat warm-up."
   },
   {
@@ -109,7 +108,7 @@
    "warmup": false,
    "form": "Hands by your head, curl your shoulders off the floor, lower slowly.",
    "reviewed": true,
-   "drawing": "Crunches"
+   "drawing": "anim/Crunches"
   },
   {
    "id": "Flat_Bench_Lying_Leg_Raise",
@@ -125,7 +124,7 @@
    "warmup": false,
    "form": "Lying on a bench, legs straight, raise them to vertical and lower slowly.",
    "reviewed": true,
-   "drawing": "Flat Bench Leg Raises"
+   "drawing": "anim/Flat_Bench_Lying_Leg_Raise"
   },
   {
    "id": "Cable_Seated_Crunch",
@@ -141,7 +140,7 @@
    "warmup": false,
    "form": "Seated facing away from a high cable, curl your ribs down to your hips.",
    "reviewed": true,
-   "drawing": "Seated Ab Crunch with Cable"
+   "drawing": "anim/Cable_Seated_Crunch"
   },
   {
    "id": "Barbell_Squat",
@@ -160,7 +159,7 @@
    "warmup": false,
    "form": "Brace, sit down between your hips, knees follow your toes.",
    "reviewed": true,
-   "drawing": "Barbell Squat"
+   "drawing": "anim/Barbell_Squat"
   },
   {
    "id": "Front_Barbell_Squat",
@@ -178,7 +177,7 @@
    "warmup": false,
    "form": "Elbows high, stay upright, sit straight down.",
    "reviewed": true,
-   "drawing": "Front Squat with Barbell"
+   "drawing": "anim/Front_Barbell_Squat"
   },
   {
    "id": "Goblet_Squat",
@@ -215,7 +214,7 @@
    "warmup": false,
    "form": "Lower until your knees are well bent, keep your lower back on the pad.",
    "reviewed": true,
-   "drawing": "Leg Press"
+   "drawing": "anim/Leg_Press"
   },
   {
    "id": "Hack_Squat",
@@ -233,7 +232,7 @@
    "warmup": false,
    "form": "Feet mid-platform, lower deep under control, drive up through the whole foot.",
    "reviewed": true,
-   "drawing": "Hack Squat: Machine",
+   "drawing": "anim/Hack_Squat",
    "why": "Raw tags call it calves-led; it is a knee-dominant squat."
   },
   {
@@ -291,7 +290,7 @@
    "warmup": false,
    "form": "Step forward, both knees to about 90 degrees, push back up.",
    "reviewed": true,
-   "drawing": "Lunges: Dumbbell"
+   "drawing": "anim/Dumbbell_Lunges"
   },
   {
    "id": "Dumbbell_Rear_Lunge",
@@ -308,7 +307,7 @@
    "warmup": false,
    "form": "Step back, drop the back knee, drive up through the front heel.",
    "reviewed": true,
-   "drawing": "Lunges: Dumbbell (Rear)"
+   "drawing": "anim/Dumbbell_Rear_Lunge"
   },
   {
    "id": "Dumbbell_Step_Ups",
@@ -325,7 +324,7 @@
    "warmup": false,
    "form": "Whole foot on the box, stand up through that leg without pushing off the back one.",
    "reviewed": true,
-   "drawing": "Step Ups: Dumbbell"
+   "drawing": "anim/Dumbbell_Step_Ups"
   },
   {
    "id": "Leg_Extensions",
@@ -341,7 +340,7 @@
    "warmup": false,
    "form": "Knees in line with the pivot, straighten fully, lower slowly.",
    "reviewed": true,
-   "drawing": "Leg Extensions"
+   "drawing": "anim/Leg_Extensions"
   },
   {
    "id": "Single-Leg_Leg_Extension",
@@ -445,7 +444,7 @@
    "warmup": false,
    "form": "Soft knees, push your hips back, bar close to your legs, stop when your hamstrings are stretched.",
    "reviewed": true,
-   "drawing": "Romanian Dead Lift",
+   "drawing": "anim/Romanian_Deadlift",
    "why": "Counted as hamstrings first and half for glutes, as the research mapping does."
   },
   {
@@ -503,7 +502,7 @@
    "warmup": false,
    "form": "Bar over mid-foot, flat back, push the floor away and stand tall.",
    "reviewed": true,
-   "drawing": "Dead Lifts: Barbell",
+   "drawing": "anim/Barbell_Deadlift",
    "why": "Raw tags say lower back first; the hips do most of the work."
   },
   {
@@ -522,7 +521,7 @@
    "warmup": false,
    "form": "Bar on your upper back, soft knees, hinge until your back is near level.",
    "reviewed": true,
-   "drawing": "Good Mornings: Barbell"
+   "drawing": "anim/Good_Morning"
   },
   {
    "id": "Seated_Leg_Curl",
@@ -538,7 +537,7 @@
    "warmup": false,
    "form": "Lean slightly forward, curl all the way, return slowly to a full stretch.",
    "reviewed": true,
-   "drawing": "Seated Leg Curl"
+   "drawing": "anim/Seated_Leg_Curl"
   },
   {
    "id": "Lying_Leg_Curls",
@@ -554,7 +553,7 @@
    "warmup": false,
    "form": "Hips pressed down, curl to your glutes, lower slowly.",
    "reviewed": true,
-   "drawing": "Lying Leg Curl Machine"
+   "drawing": "anim/Lying_Leg_Curls"
   },
   {
    "id": "Standing_Leg_Curl",
@@ -570,7 +569,7 @@
    "warmup": false,
    "form": "Stay upright, curl the heel up, lower slowly.",
    "reviewed": true,
-   "drawing": "Standing Leg Curls"
+   "drawing": "anim/Standing_Leg_Curl"
   },
   {
    "id": "Natural_Glute_Ham_Raise",
@@ -717,7 +716,7 @@
    "warmup": true,
    "form": "Feet flat, push through your heels, squeeze at the top.",
    "reviewed": true,
-   "drawing": "Bridging"
+   "drawing": "anim/Butt_Lift_Bridge"
   },
   {
    "id": "Thigh_Abductor",
@@ -733,7 +732,7 @@
    "warmup": false,
    "form": "Lean slightly forward, push your knees out, return slowly.",
    "reviewed": true,
-   "drawing": "Thigh Abductor",
+   "drawing": "anim/Thigh_Abductor",
    "why": "Raw tags say abductors; it trains the upper glutes (glute medius), counted as glutes."
   },
   {
@@ -790,7 +789,7 @@
    "warmup": false,
    "form": "Ankle strap on, kick back and up without arching your lower back.",
    "reviewed": true,
-   "drawing": "One Legged Cable Kickback"
+   "drawing": "anim/One-Legged_Cable_Kickback"
   },
   {
    "id": "Pull_Through",
@@ -827,7 +826,7 @@
    "warmup": true,
    "form": "Round slightly and squeeze your glutes to come up; stop at a straight line.",
    "reviewed": true,
-   "drawing": "Hyperextensions",
+   "drawing": "anim/Hyperextensions_Back_Extensions",
    "why": "Raw tags say lower back; done glute-biased."
   },
   {
@@ -882,7 +881,7 @@
    "warmup": false,
    "form": "Shoulder blades back, bar to mid-chest, press up and slightly back.",
    "reviewed": true,
-   "drawing": "Bench Press: Barbell"
+   "drawing": "anim/Barbell_Bench_Press_-_Medium_Grip"
   },
   {
    "id": "Barbell_Incline_Bench_Press_-_Medium_Grip",
@@ -901,7 +900,7 @@
    "warmup": false,
    "form": "Bench at a low incline, bar to upper chest, press straight up.",
    "reviewed": true,
-   "drawing": "Bench Press: Barbell (Incline)"
+   "drawing": "anim/Barbell_Incline_Bench_Press_-_Medium_Grip"
   },
   {
    "id": "Dumbbell_Bench_Press",
@@ -920,7 +919,7 @@
    "warmup": false,
    "form": "Lower until you feel your chest stretch, press up together.",
    "reviewed": true,
-   "drawing": "Bench Press: Dumbbell"
+   "drawing": "anim/Dumbbell_Bench_Press"
   },
   {
    "id": "Incline_Dumbbell_Press",
@@ -939,7 +938,7 @@
    "warmup": false,
    "form": "Low incline, deep stretch at the bottom, press up.",
    "reviewed": true,
-   "drawing": "Incline Dumbbell Press"
+   "drawing": "anim/Incline_Dumbbell_Press"
   },
   {
    "id": "Machine_Bench_Press",
@@ -958,7 +957,7 @@
    "warmup": false,
    "form": "Handles at mid-chest, press out, come back until your chest stretches.",
    "reviewed": true,
-   "drawing": "Bench Press: Machine"
+   "drawing": "anim/Machine_Bench_Press"
   },
   {
    "id": "Leverage_Incline_Chest_Press",
@@ -995,7 +994,7 @@
    "warmup": false,
    "form": "Slight bend in the elbows, open wide until your chest stretches, hug back up.",
    "reviewed": true,
-   "drawing": "Dumbbell Flys"
+   "drawing": "anim/Dumbbell_Flyes"
   },
   {
    "id": "Incline_Dumbbell_Flyes",
@@ -1013,7 +1012,7 @@
    "warmup": false,
    "form": "Low incline, open wide with soft elbows, bring the dumbbells together.",
    "reviewed": true,
-   "drawing": "Incline Dumbbell Fly's"
+   "drawing": "anim/Incline_Dumbbell_Flyes"
   },
   {
    "id": "Butterfly",
@@ -1049,7 +1048,7 @@
    "warmup": false,
    "form": "Step forward, arms wide, bring your hands together in front of your chest.",
    "reviewed": true,
-   "drawing": "Cable Crossover"
+   "drawing": "anim/Cable_Crossover"
   },
   {
    "id": "Low_Cable_Crossover",
@@ -1088,7 +1087,7 @@
    "reviewed": true,
    "easier": "Incline_Push-Up",
    "harder": "Push-Ups_With_Feet_Elevated",
-   "drawing": "Push Up: Body Weight"
+   "drawing": "anim/Pushups"
   },
   {
    "id": "Incline_Push-Up",
@@ -1128,7 +1127,7 @@
    "form": "Feet on a bench, body straight, chest to the floor.",
    "reviewed": true,
    "easier": "Pushups",
-   "drawing": "Push Up: Bench (Feet Elevated)"
+   "drawing": "anim/Push-Ups_With_Feet_Elevated"
   },
   {
    "id": "Dips_-_Chest_Version",
@@ -1147,7 +1146,7 @@
    "warmup": false,
    "form": "Lean forward, lower until your shoulders are just below your elbows, press up.",
    "reviewed": true,
-   "drawing": "Chest Dips"
+   "drawing": "anim/Dips_-_Chest_Version"
   },
   {
    "id": "Bent_Over_Barbell_Row",
@@ -1186,7 +1185,7 @@
    "warmup": false,
    "form": "Hand and knee on the bench, let the weight hang, pull your elbow to your hip.",
    "reviewed": true,
-   "drawing": "Rear Deltoid Row Dumbbell"
+   "drawing": "anim/One-Arm_Dumbbell_Row"
   },
   {
    "id": "Bent_Over_Two-Dumbbell_Row",
@@ -1224,7 +1223,7 @@
    "warmup": false,
    "form": "Sit tall, let your shoulders reach forward, pull to your stomach.",
    "reviewed": true,
-   "drawing": "Seated Cable Rows"
+   "drawing": "anim/Seated_Cable_Rows"
   },
   {
    "id": "Seated_One-arm_Cable_Pulley_Rows",
@@ -1262,7 +1261,7 @@
    "warmup": true,
    "form": "Under a bar, body straight, pull your chest to the bar.",
    "reviewed": true,
-   "drawing": "Body Row"
+   "drawing": "anim/Inverted_Row"
   },
   {
    "id": "Wide-Grip_Lat_Pulldown",
@@ -1297,9 +1296,9 @@
    "stretched": true,
    "load": "machine:lat_pulldown",
    "warmup": false,
-   "form": "Hands shoulder-width, pull to your chest, full stretch at the top.",
+   "form": "Hands close together on the handle, pull it to your chest, full stretch at the top.",
    "reviewed": true,
-   "drawing": "Pull Down: V Bar"
+   "drawing": "anim/Close-Grip_Front_Lat_Pulldown"
   },
   {
    "id": "Underhand_Cable_Pulldowns",
@@ -1317,7 +1316,7 @@
    "warmup": false,
    "form": "Palms facing you, pull to your chest, elbows down to your sides.",
    "reviewed": true,
-   "drawing": "Pull Down: Underhand"
+   "drawing": "anim/Underhand_Cable_Pulldowns"
   },
   {
    "id": "V-Bar_Pulldown",
@@ -1335,7 +1334,7 @@
    "warmup": false,
    "form": "Neutral grip, pull to your chest, let your shoulders rise at the top.",
    "reviewed": true,
-   "drawing": "Pull Down: V Bar"
+   "drawing": "anim/V-Bar_Pulldown"
   },
   {
    "id": "One_Arm_Lat_Pulldown",
@@ -1372,7 +1371,7 @@
    "form": "Hang fully, pull your chest toward the bar, lower all the way.",
    "reviewed": true,
    "easier": "Band_Assisted_Pull-Up",
-   "drawing": "Pull Ups"
+   "drawing": "anim/Pullups"
   },
   {
    "id": "Chin-Up",
@@ -1426,7 +1425,7 @@
    "warmup": false,
    "form": "Arms long, sweep the bar down to your thighs, let it rise to a stretch.",
    "reviewed": true,
-   "drawing": "Straight Arm Push Down"
+   "drawing": "anim/Straight-Arm_Pulldown"
   },
   {
    "id": "Scapular_Pull-Up",
@@ -1459,7 +1458,7 @@
    "warmup": false,
    "form": "Slight lean forward, raise out to the sides to shoulder height, lower slowly.",
    "reviewed": true,
-   "drawing": "Lateral Dumbbell Raises",
+   "drawing": "anim/Side_Lateral_Raise",
    "why": "Raw tags say shoulders; this is the side delts."
   },
   {
@@ -1635,7 +1634,7 @@
    "warmup": false,
    "form": "Cables crossed in front, sweep your arms out and back.",
    "reviewed": true,
-   "drawing": "Bent-over Lateral Cable Raises"
+   "drawing": "anim/Cable_Rear_Delt_Fly"
   },
   {
    "id": "Seated_Bent-Over_Rear_Delt_Raise",
@@ -1671,7 +1670,7 @@
    "warmup": true,
    "form": "Arms straight in front, pull the band apart to your chest.",
    "reviewed": true,
-   "drawing": "Back Fly's with Exercise Band"
+   "drawing": "anim/Band_Pull_Apart"
   },
   {
    "id": "Barbell_Curl",
@@ -1687,7 +1686,7 @@
    "warmup": false,
    "form": "Elbows at your sides, curl up, lower all the way.",
    "reviewed": true,
-   "drawing": "Biceps Curl: Barbell"
+   "drawing": "anim/Barbell_Curl"
   },
   {
    "id": "EZ-Bar_Curl",
@@ -1703,7 +1702,7 @@
    "warmup": false,
    "form": "Elbows still, curl up, lower to straight arms.",
    "reviewed": true,
-   "drawing": "EZ Bar Curl with Barbell"
+   "drawing": "anim/EZ-Bar_Curl"
   },
   {
    "id": "Dumbbell_Bicep_Curl",
@@ -1719,7 +1718,7 @@
    "warmup": false,
    "form": "Palms forward, curl both up, lower slowly to straight arms.",
    "reviewed": true,
-   "drawing": "Biceps Curl: Dumbbell"
+   "drawing": "anim/Dumbbell_Bicep_Curl"
   },
   {
    "id": "Dumbbell_Alternate_Bicep_Curl",
@@ -1735,11 +1734,11 @@
    "warmup": false,
    "form": "One arm at a time, turn the palm up as you curl.",
    "reviewed": true,
-   "drawing": "Alternating Bicep Curl with Dumbbell"
+   "drawing": "anim/Dumbbell_Alternate_Bicep_Curl"
   },
   {
    "id": "Incline_Dumbbell_Curl",
-   "name": "Alternating incline curl",
+   "name": "Incline dumbbell curl",
    "primary": [
     "biceps"
    ],
@@ -1749,9 +1748,9 @@
    "stretched": true,
    "load": "dumbbell",
    "warmup": false,
-   "form": "Back on an incline bench, arms hanging behind you, curl one arm at a time without moving your elbow.",
+   "form": "Back on an incline bench, arms hanging behind you, curl both up without moving your elbows.",
    "reviewed": true,
-   "drawing": "Alternating Incline Curl with Dumbbell"
+   "drawing": "anim/Incline_Dumbbell_Curl"
   },
   {
    "id": "Hammer_Curls",
@@ -1767,7 +1766,7 @@
    "warmup": false,
    "form": "Palms facing each other, curl up, lower slowly.",
    "reviewed": true,
-   "drawing": "Biceps Curl: Dumbbell (Hammer)"
+   "drawing": "anim/Hammer_Curls"
   },
   {
    "id": "Cable_Hammer_Curls_-_Rope_Attachment",
@@ -1783,7 +1782,7 @@
    "warmup": false,
    "form": "Rope on a low cable, palms facing in, curl up.",
    "reviewed": true,
-   "drawing": "Hammer Curls with Rope and Cable"
+   "drawing": "anim/Cable_Hammer_Curls_-_Rope_Attachment"
   },
   {
    "id": "Preacher_Curl",
@@ -1815,7 +1814,7 @@
    "warmup": false,
    "form": "Arm on the pad, lower to nearly straight, curl up.",
    "reviewed": true,
-   "drawing": "Preacher Curl: Dumbbell (One Arm)"
+   "drawing": "anim/One_Arm_Dumbbell_Preacher_Curl"
   },
   {
    "id": "Machine_Preacher_Curls",
@@ -1831,7 +1830,7 @@
    "warmup": false,
    "form": "Arms on the pad, curl up, return to a full stretch.",
    "reviewed": true,
-   "drawing": "Preacher Curl: Machine"
+   "drawing": "anim/Machine_Preacher_Curls"
   },
   {
    "id": "Cable_Preacher_Curl",
@@ -1847,7 +1846,7 @@
    "warmup": false,
    "form": "Preacher bench in front of a low cable, lower to nearly straight, curl up.",
    "reviewed": true,
-   "drawing": "Preacher Curl: Cable"
+   "drawing": "anim/Cable_Preacher_Curl"
   },
   {
    "id": "Standing_Biceps_Cable_Curl",
@@ -1863,7 +1862,7 @@
    "warmup": false,
    "form": "Low cable, elbows at your sides, curl up.",
    "reviewed": true,
-   "drawing": "Standing Biceps Curl with Cable"
+   "drawing": "anim/Standing_Biceps_Cable_Curl"
   },
   {
    "id": "Bayesian_Cable_Curl",
@@ -1897,7 +1896,7 @@
    "warmup": false,
    "form": "Seated, elbow against your inner thigh, curl up slowly.",
    "reviewed": true,
-   "drawing": "Concentration Curls with Dumbbell"
+   "drawing": "anim/Concentration_Curls"
   },
   {
    "id": "Band_Curl",
@@ -1911,9 +1910,9 @@
    "stretched": false,
    "load": "band",
    "warmup": true,
-   "form": "Stand on the band, curl up, lower slowly.",
+   "form": "Stand on the band, curl one arm at a time, lower slowly.",
    "reviewed": true,
-   "drawing": "Quick Alternating Biceps Curls with Band",
+   "drawing": "anim/Band_Curl",
    "custom": true,
    "why": "Not in free-exercise-db; a light biceps warm-up."
   },
@@ -1931,7 +1930,7 @@
    "warmup": false,
    "form": "Elbows pinned to your sides, push the bar down until your arms are straight.",
    "reviewed": true,
-   "drawing": "Triceps Pushdown: Cable"
+   "drawing": "anim/Triceps_Pushdown"
   },
   {
    "id": "Triceps_Pushdown_-_Rope_Attachment",
@@ -1947,7 +1946,7 @@
    "warmup": false,
    "form": "Elbows still, push down and spread the rope at the bottom.",
    "reviewed": true,
-   "drawing": "Triceps Pushdown: Cable (Rope)"
+   "drawing": "anim/Triceps_Pushdown_-_Rope_Attachment"
   },
   {
    "id": "Triceps_Pushdown_-_V-Bar_Attachment",
@@ -1963,7 +1962,7 @@
    "warmup": false,
    "form": "Elbows still, push down to straight arms.",
    "reviewed": true,
-   "drawing": "Triceps Pushdown: Cable (V-Bar)"
+   "drawing": "anim/Triceps_Pushdown_-_V-Bar_Attachment"
   },
   {
    "id": "Cable_Rope_Overhead_Triceps_Extension",
@@ -1995,7 +1994,7 @@
    "warmup": false,
    "form": "One dumbbell in both hands overhead, lower behind your head, press back up.",
    "reviewed": true,
-   "drawing": "Triceps Extension: Dumbbell (Standing)"
+   "drawing": "anim/Standing_Dumbbell_Triceps_Extension"
   },
   {
    "id": "EZ-Bar_Skullcrusher",
@@ -2011,7 +2010,7 @@
    "warmup": false,
    "form": "Lying down, lower the bar behind your head, straighten your arms.",
    "reviewed": true,
-   "drawing": "Lying Triceps Press with Barbell"
+   "drawing": "anim/EZ-Bar_Skullcrusher"
   },
   {
    "id": "Lying_Dumbbell_Tricep_Extension",
@@ -2027,7 +2026,7 @@
    "warmup": false,
    "form": "Lying down, palms facing in, lower beside your head, straighten up.",
    "reviewed": true,
-   "drawing": "Triceps Extension: Dumbbell (Lying)"
+   "drawing": "anim/Lying_Dumbbell_Tricep_Extension"
   },
   {
    "id": "Machine_Triceps_Extension",
@@ -2043,7 +2042,7 @@
    "warmup": false,
    "form": "Elbows on the pad, push the handles down to straight arms.",
    "reviewed": true,
-   "drawing": "Triceps Extension: Machine"
+   "drawing": "anim/Machine_Triceps_Extension"
   },
   {
    "id": "Tricep_Dumbbell_Kickback",
@@ -2059,7 +2058,7 @@
    "warmup": false,
    "form": "Hinge forward, upper arm still, straighten your arm back.",
    "reviewed": true,
-   "drawing": "Triceps Kickback with Dumbbell"
+   "drawing": "anim/Tricep_Dumbbell_Kickback"
   },
   {
    "id": "Close-Grip_Barbell_Bench_Press",
@@ -2078,7 +2077,7 @@
    "warmup": false,
    "form": "Hands shoulder-width, elbows close, bar to lower chest.",
    "reviewed": true,
-   "drawing": "Bench Press: Barbell (Close Grip)"
+   "drawing": "anim/Close-Grip_Barbell_Bench_Press"
   },
   {
    "id": "Dips_-_Triceps_Version",
@@ -2098,7 +2097,7 @@
    "form": "Stay upright, lower until your elbows are at 90 degrees, press up.",
    "reviewed": true,
    "easier": "Bench_Dips",
-   "drawing": "Triceps Dips: Body Weight"
+   "drawing": "anim/Dips_-_Triceps_Version"
   },
   {
    "id": "Bench_Dips",
@@ -2118,7 +2117,7 @@
    "form": "Hands on a bench behind you, lower until your elbows are at 90 degrees.",
    "reviewed": true,
    "harder": "Dips_-_Triceps_Version",
-   "drawing": "Bench Dips"
+   "drawing": "anim/Bench_Dips"
   },
   {
    "id": "Dip_Machine",
@@ -2137,7 +2136,7 @@
    "warmup": false,
    "form": "Sit tall, push the handles down to straight arms.",
    "reviewed": true,
-   "drawing": "Triceps Dips: Machine"
+   "drawing": "anim/Dip_Machine"
   },
   {
    "id": "Band_Pushdown",
@@ -2189,7 +2188,7 @@
    "warmup": false,
    "form": "Heels down to a full stretch, pause, rise all the way up.",
    "reviewed": true,
-   "drawing": "Standing Calf Raises using Machine"
+   "drawing": "anim/Standing_Calf_Raises"
   },
   {
    "id": "Seated_Calf_Raise",
@@ -2205,7 +2204,7 @@
    "warmup": false,
    "form": "Pad on your knees, heels down to a stretch, rise up.",
    "reviewed": true,
-   "drawing": "Seated Calf Raise using Machine"
+   "drawing": "anim/Seated_Calf_Raise"
   },
   {
    "id": "Standing_Dumbbell_Calf_Raise",
@@ -2255,13 +2254,13 @@
    "warmup": false,
    "form": "Curl up palms up, turn your palms down at the top, lower slowly.",
    "reviewed": true,
-   "drawing": "Zottman Curl with Dumbbells",
+   "drawing": "anim/Zottman_Curl",
    "custom": true,
    "why": "Added 29 November for variety; its drawing is exact."
   },
   {
    "id": "One_Arm_Cable_Upright_Row",
-   "name": "One-arm cable upright row",
+   "name": "Cable upright row",
    "primary": [
     "side_delts"
    ],
@@ -2271,9 +2270,9 @@
    "stretched": false,
    "load": "cable",
    "warmup": false,
-   "form": "Low pulley, lead with your elbow out to the side, stop at shoulder height.",
+   "form": "Bar on a low cable, lead with your elbows, stop at shoulder height.",
    "reviewed": true,
-   "drawing": "Upright Cable Row",
+   "drawing": "anim/One_Arm_Cable_Upright_Row",
    "custom": true,
    "why": "Added 29 November for variety; its drawing is exact. Elbow-led to shoulder height is side delts, like the dumbbell upright row."
   },
@@ -2293,7 +2292,7 @@
    "warmup": false,
    "form": "Dumbbells at your sides, sit down between your heels, stand up tall.",
    "reviewed": true,
-   "drawing": "Squats: Dumbbells",
+   "drawing": "anim/Dumbbell_Squat",
    "custom": true,
    "why": "Added 29 November for variety; its drawing is exact."
   },
@@ -2314,7 +2313,7 @@
    "warmup": false,
    "form": "Sit tall on an upright bench, bar from your collarbone to straight arms overhead.",
    "reviewed": true,
-   "drawing": "Seated Military Press",
+   "drawing": "anim/Seated_Barbell_Shoulder_Press",
    "custom": true,
    "why": "Added 29 November for the shoulders and arms day: the standing overhead press has no exact drawing, the seated one does."
   },
@@ -2335,7 +2334,7 @@
    "warmup": false,
    "form": "Stand tall, free hand on your hip, press from your shoulder to straight up.",
    "reviewed": true,
-   "drawing": "One Arm Dumbbell Shoulder Press",
+   "drawing": "anim/One_Arm_Dumbbell_Shoulder_Press",
    "custom": true,
    "why": "Added 29 November for the shoulders and arms day; its drawing is exact."
   },
@@ -2355,7 +2354,6 @@
    "warmup": false,
    "form": "Bend over with your forehead resting on a bench, raise the dumbbells out to the sides.",
    "reviewed": true,
-   "drawing": "Bent Over Rear Deltoid Raise With Head On Bench",
    "custom": true,
    "why": "Added 29 November for variety; its drawing is exact. The forehead rests on the bench, not the chest, so it is not a chest-pad exercise."
   },
@@ -2421,7 +2419,7 @@
    "warmup": false,
    "form": "On your back, roll your hips off the floor toward your chest.",
    "reviewed": true,
-   "drawing": "Bent Knee Hip Raise"
+   "drawing": "anim/Reverse_Crunch"
   },
   {
    "id": "Dead_Bug",
@@ -2453,7 +2451,7 @@
    "warmup": false,
    "form": "On your knees, roll out as far as you can with a flat back, pull back in.",
    "reviewed": true,
-   "drawing": "Ab Rollout on Knees with Barbell"
+   "drawing": "anim/Barbell_Ab_Rollout_-_On_Knees"
   },
   {
    "id": "Pallof_Press",
@@ -2485,7 +2483,7 @@
    "warmup": false,
    "form": "On a decline bench, curl up halfway, lower slowly.",
    "reviewed": true,
-   "drawing": "Decline Crunch"
+   "drawing": "anim/Decline_Crunch"
   },
   {
    "id": "Thigh_Adductor",
@@ -2501,7 +2499,7 @@
    "warmup": false,
    "form": "Squeeze your knees together, return slowly.",
    "reviewed": true,
-   "drawing": "Thigh Adductor"
+   "drawing": "anim/Thigh_Adductor"
   }
  ],
  "banned": [
@@ -2564,6 +2562,14 @@
   {
    "id": "Medicine_Ball_Chest_Pass",
    "why": "The medicine ball chest pass: never."
+  },
+  {
+   "id": "Upright_Row_-_With_Bands",
+   "why": "No exact animation (12 December, when the pictures became animations); the dumbbell and cable upright rows have one."
+  },
+  {
+   "id": "Standing_Rear_Delt_Raise_Head_On_Bench",
+   "why": "No exact animation (12 December, when the pictures became animations); the bent-over rear-delt raise has one."
   }
  ]
 }

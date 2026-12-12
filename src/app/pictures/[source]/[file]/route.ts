@@ -2,8 +2,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 /**
- * The exercise pictures (assets/exercise-drawings: PNG drawings and GIF
- * animations; credits in CREDITS.md there), over https, for How to in the
+ * The exercise pictures (assets/exercise-drawings: GIF animations; credits
+ * in CREDITS.md there), over https, for How to in the
  * dynamic email. Gmail fetches these through its own image servers, so
  * her phone never opens a link. They are cached for a year, so the email's
  * links carry a fingerprint of each file (?v=, src/email/drawings.ts): a

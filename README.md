@@ -76,9 +76,9 @@ halved and never says "easy week". A hard session holds or drops that
 exercise's weight instead.
 
 **Exercises.** 135 exercises reviewed by hand (`assets/exercises/overrides.json`).
-Every one that can be chosen has an exact picture, because the picture,
-behind a small arrow by the name, is the only how-to: an Everkinetic line
-drawing where there is one (85), else a looping animation (56). Big lifts stay for a long time; small
+Every one that can be chosen (139) has an exact picture, a looping
+animation, because the picture, behind a small arrow by the name, is the
+only how-to. Big lifts stay for a long time; small
 exercises rotate every five weeks, or straight away when she complains.
 
 **Her words.** Comments and replies become notes (`src/memory`): wrong muscle,
@@ -174,16 +174,14 @@ npm run workout            # record a session and send it, for real
 npm run tick               # one turn of the cron by hand
 npm run db:migrate         # apply migrations
 npm run vendor:catalogue   # refresh assets/exercises/raw.json
-npm run vendor:drawings    # rebuild the Everkinetic drawings in assets/exercise-drawings
-npm run vendor:animations  # rebuild the animations there
+npm run vendor:animations  # rebuild assets/exercise-drawings (needs Python with rembg)
 ```
 
-**The pictures are vendored.** `assets/exercise-drawings` holds 268 drawings
-from [Everkinetic](https://github.com/everkinetic/data) (CC BY-SA 4.0), and an
-animated GIF for each of the 56 exercises Everkinetic does not draw: 54 from
-the [Open Exercises Dataset](https://github.com/laurentwu/open-exercises-dataset)
-(CC BY 4.0) and 2 from [Open Exercise Illustrations](https://github.com/hitmanrepo/open-exercise-illustrations)
-(CC0), whose black background is taken out. Both of those are AI-generated.
+**The pictures are vendored.** `assets/exercise-drawings` holds an animated
+GIF for each exercise: 133 from the
+[Open Exercises Dataset](https://github.com/laurentwu/open-exercises-dataset)
+(CC BY 4.0) and 6 from [Open Exercise Illustrations](https://github.com/hitmanrepo/open-exercise-illustrations)
+(CC0), whose black background is cut out. Both are AI-generated.
 Each reviewed exercise names its exact picture in `overrides.json`, and a test
 checks that every choosable exercise has one that exists. Credits are in
 `assets/exercise-drawings/CREDITS.md` and the email's footer.

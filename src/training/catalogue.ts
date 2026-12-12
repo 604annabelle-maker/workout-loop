@@ -55,7 +55,7 @@ export interface Exercise {
   harder?: string;
   /** Not in free-exercise-db. */
   custom?: boolean;
-  /** The picture of this movement, by name: Everkinetic's drawing, or an animation ("anim/<id>", src/scripts/vendor-animations.mts). */
+  /** The picture of this movement, by name: an animation, "anim/<id>" (src/scripts/vendor-animations.mts). */
   drawing?: string;
   /** One line on how the drawing differs, when it shows a near version. */
   drawingNote?: string;
@@ -72,12 +72,11 @@ const ALL = data.exercises as unknown as (Exercise & { reviewed: boolean })[];
 const BANNED = (data.banned as Banned[]).map((b) => b.id);
 
 /**
- * Choosable: reviewed, not banned, and with an exact drawing. She learns each
- * movement from its drawing alone, so an exercise without an accurate one is
- * never offered (asked for on 16 November). Where Everkinetic has no exact
- * drawing it has an animation (asked for on 12 December, in place of the
- * drawings we made on 29 November, which she found unclear), so
- * every reviewed exercise can be chosen.
+ * Choosable: reviewed, not banned, and with an exact picture. She learns each
+ * movement from its picture alone, so an exercise without an accurate one is
+ * never offered (asked for on 16 November). Since 12 December every picture is
+ * an animation (src/scripts/vendor-animations.mts), and the two exercises
+ * with no exact one are banned.
  */
 const REACHABLE: Exercise[] = ALL.filter((e) => e.reviewed && !BANNED.includes(e.id) && !!e.drawing);
 const BY_ID = new Map(REACHABLE.map((e) => [e.id, e]));
