@@ -301,6 +301,9 @@ buttons move between those steps.
      has an exact sketch (17 November): one without an accurate drawing is
      never offered. That leaves out the hip thrust, so the glute day leads
      with a lunge or step-up. Warm-up lines open on their sketches too.
+     (12 December: an exercise Everkinetic does not draw shows a looping
+     animation instead, from the Open Exercises Dataset, or Open Exercise
+     Illustrations for two; see assets/exercise-drawings/CREDITS.md.)
    - On a first-time exercise, the weight shows "find it" until she sets it.
 5. **The abs finisher**, as cards, on lower days.
 6. **"Anything about today?"**, a comment box, then **one Save** for the

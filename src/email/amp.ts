@@ -26,7 +26,7 @@
  */
 
 import { kg } from "../training/equipment";
-import type { Card, Frame, Mail, Numbers } from "./cards";
+import type { Card, Credit, Frame, Mail, Numbers } from "./cards";
 import { dose } from "./cards";
 import { indexOf } from "./draft";
 
@@ -99,6 +99,7 @@ body{margin:0;padding:0 4px;background-color:${C.paper};color:${C.ink};font-fami
 .pics{width:100%;max-width:320px;border-collapse:collapse}
 .pics td{width:50%;padding:0 4px 0 0;vertical-align:top}
 .frame{border:1px solid ${C.rule};border-radius:8px}
+.anim{max-width:320px;border:1px solid ${C.rule};border-radius:8px}
 .hint{margin:8px 0 0;font-size:12px;color:${C.faint}}
 .end{margin:22px 0 0;padding:14px 0 0;border-top:1px solid ${C.rule}}
 .label{margin:0 0 6px;font-size:14px;color:${C.muted}}
@@ -174,16 +175,52 @@ const keep = (c: Card, state: string) => `AMP.setState({${state}, cur: {c: '${c.
 /** Set the card's flags, then post the card: this is what logs it or clears it. */
 const mark = (c: Card, state: string) => `AMP.setState({${c.id}: {${state}}}), f${c.id}.submit`;
 
-/** The drawing, two frames small and side by side. */
+const src = (mail: Mail, f: Frame) =>
+  esc(`${mail.base}/pictures/d/${encodeURIComponent(f.file)}${f.v ? `?v=${encodeURIComponent(f.v)}` : ""}`);
+
+/** An animation, the movement looping, as GIFs do. */
+const isAnim = (frames: Frame[]) => frames.length === 1 && /\.gif$/i.test(frames[0].file);
+
+/** The picture: a drawing's two frames small and side by side, or one animation the width of the two. */
 function pics(mail: Mail, frames: Frame[], name: string): string {
   if (!mail.base || !frames.length) return "";
+  if (isAnim(frames)) {
+    const f = frames[0];
+    return `<div class="anim"><amp-anim src="${src(mail, f)}" alt="${esc(name)}" width="${f.width}" height="${f.height}" layout="responsive"></amp-anim></div>`;
+  }
   const cells = frames
     .map(
       (f) =>
-        `<td><div class="frame"><amp-img src="${esc(`${mail.base}/pictures/d/${encodeURIComponent(f.file)}${f.v ? `?v=${encodeURIComponent(f.v)}` : ""}`)}" alt="${esc(name)}" width="${f.width}" height="${f.height}" layout="responsive"></amp-img></div></td>`,
+        `<td><div class="frame"><amp-img src="${src(mail, f)}" alt="${esc(name)}" width="${f.width}" height="${f.height}" layout="responsive"></amp-img></div></td>`,
     )
     .join("");
   return `<table class="pics" role="presentation"><tr>${cells}</tr></table>`;
+}
+
+/** Every picture the email shows. */
+function shown(mail: Mail): Frame[] {
+  if (!mail.base) return [];
+  return [
+    ...mail.warmup.flatMap((w) => w.frames),
+    ...mail.cards.flatMap((c) => [...c.main.frames, ...(c.swap?.frames ?? [])]),
+  ];
+}
+
+const CREDITS: Record<Credit, string> = {
+  everkinetic: "Drawings: Everkinetic (everkinetic.com), CC BY-SA 4.0.",
+  "open-exercises-dataset":
+    "Animations: Open Exercises Dataset by Laurent Wu (github.com/laurentwu/open-exercises-dataset), CC BY 4.0 (creativecommons.org/licenses/by/4.0).",
+  "open-exercise-illustrations":
+    "Open Exercise Illustrations (github.com/hitmanrepo/open-exercise-illustrations), CC0, background removed and made into an animation.",
+};
+
+/** A line for each set of pictures shown, as their licences ask. */
+function credits(mail: Mail): string {
+  const used = new Set(shown(mail).map((f) => f.credit ?? "everkinetic"));
+  return (Object.keys(CREDITS) as Credit[])
+    .filter((c) => used.has(c))
+    .map((c) => `<p class="credit">${esc(CREDITS[c])}</p>`)
+    .join("\n");
 }
 
 /** An exercise's name with a small arrow that drops its drawing down, as the warm-up does. No drawing: the name alone. */
@@ -333,14 +370,14 @@ export function composeAmp(mail: Mail): string {
   if (!mail.logUrl) return "";
   const work = mail.cards.filter((c) => !c.finisher);
   const abs = mail.cards.filter((c) => c.finisher);
-  const pictured = mail.base && mail.cards.some((c) => c.main.frames.length);
+  const animated = shown(mail).some((f) => /\.gif$/i.test(f.file));
   return `<!doctype html>
 <html amp4email data-css-strict>
 <head>
 <meta charset="utf-8">
 <script async src="https://cdn.ampproject.org/v0.js"></script>
 <script async custom-element="amp-accordion" src="https://cdn.ampproject.org/v0/amp-accordion-0.1.js"></script>
-<script async custom-element="amp-bind" src="https://cdn.ampproject.org/v0/amp-bind-0.1.js"></script>
+${animated ? `<script async custom-element="amp-anim" src="https://cdn.ampproject.org/v0/amp-anim-0.1.js"></script>\n` : ""}<script async custom-element="amp-bind" src="https://cdn.ampproject.org/v0/amp-bind-0.1.js"></script>
 <script async custom-element="amp-form" src="https://cdn.ampproject.org/v0/amp-form-0.1.js"></script>
 <script async custom-element="amp-list" src="https://cdn.ampproject.org/v0/amp-list-0.1.js"></script>
 <script async custom-template="amp-mustache" src="https://cdn.ampproject.org/v0/amp-mustache-0.2.js"></script>
@@ -369,7 +406,7 @@ ${abs.length ? `<p class="sec">ABS</p>\n${abs.map((c) => card(mail, c)).join("\n
 ${draftForm(mail)}
 <form id="dnote" method="post" action-xhr="${esc(mail.logUrl)}"><input type="hidden" name="kind" value="note"><input type="hidden" name="note" value="" [value]="nt.t"></form>
 ${week(mail)}
-${pictured ? `<p class="credit">Drawings: Everkinetic (everkinetic.com), CC BY-SA 4.0.</p>` : ""}
+${credits(mail)}
 </body>
 </html>`;
 }

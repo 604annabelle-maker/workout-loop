@@ -1,8 +1,10 @@
 /**
- * The drawings for How to: Everkinetic's line drawings (CC BY-SA 4.0), the
- * set she chose, vendored in assets/exercise-drawings, and our own drawings
- * in the same style for every exercise Everkinetic does not draw
- * (src/drawings, indexed in own.json). Both are served by /pictures/d/<file>.
+ * The pictures for How to: Everkinetic's line drawings (CC BY-SA 4.0), the
+ * set she chose, vendored in assets/exercise-drawings (index.json), and for
+ * every exercise Everkinetic does not draw an animation (anim.json, written
+ * by src/scripts/vendor-animations.mts; asked for on 12 December, in place of
+ * the drawings we had made, which she found unclear). Both are served by
+ * /pictures/d/<file>.
  * Each reviewed exercise names its drawing in assets/exercises/overrides.json,
  * checked by hand.
  *
@@ -18,11 +20,19 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { exercise } from "../training/catalogue";
-import type { Frame, Pictures } from "./cards";
+import type { Credit, Frame, Pictures } from "./cards";
 
 interface Index {
-  exercises: { name: string; files: string[]; sizes?: [number, number][] }[];
+  exercises: { name: string; files: string[]; sizes?: [number, number][]; source?: string }[];
 }
+
+/** Whose picture: an animation's index says which set it came from, and the rest are Everkinetic's. */
+const creditOf = (source?: string): Credit =>
+  source?.startsWith("open-exercise-illustrations/")
+    ? "open-exercise-illustrations"
+    : source?.startsWith("open-exercises-dataset/")
+      ? "open-exercises-dataset"
+      : "everkinetic";
 
 let cached: Map<string, Frame[]> | null = null;
 
@@ -44,7 +54,7 @@ export function fingerprint(file: string): string | undefined {
 function load(): Map<string, Frame[]> {
   if (cached) return cached;
   const map = new Map<string, Frame[]>();
-  for (const name of ["index.json", "own.json"]) {
+  for (const name of ["index.json", "anim.json"]) {
     try {
       const file = path.join(DIR(), name);
       const index = JSON.parse(readFileSync(file, "utf8")) as Index;
@@ -52,7 +62,12 @@ function load(): Map<string, Frame[]> {
         if (!map.has(e.name))
           map.set(
             e.name,
-            e.files.map((f, i) => ({ file: f, width: e.sizes?.[i]?.[0] ?? 400, height: e.sizes?.[i]?.[1] ?? 315 })),
+            e.files.map((f, i) => ({
+              file: f,
+              width: e.sizes?.[i]?.[0] ?? 400,
+              height: e.sizes?.[i]?.[1] ?? 315,
+              credit: creditOf(e.source),
+            })),
           );
     } catch (err) {
       console.error(`exercise drawings (${name}) unavailable, sending without them: ${err}`);

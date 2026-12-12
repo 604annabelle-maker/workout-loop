@@ -25,7 +25,16 @@ export interface Frame {
    * she keeps seeing the old one.
    */
   v?: string;
+  /** Whose picture it is, for the credit line: each set's licence asks for one. */
+  credit?: Credit;
 }
+
+/**
+ * The picture sets: Everkinetic's line drawings, and for the exercises it
+ * does not draw, the Open Exercises Dataset's animations, or Open Exercise
+ * Illustrations' for the two that has none. See assets/exercise-drawings/CREDITS.md.
+ */
+export type Credit = "everkinetic" | "open-exercises-dataset" | "open-exercise-illustrations";
 
 export interface Numbers {
   exerciseId: string;
@@ -42,7 +51,7 @@ export interface Numbers {
   range: [number, number];
   findIt: boolean;
   form: string;
-  /** The drawing's two frames, and a line on how it differs when it shows a near version. */
+  /** The picture (a drawing's two frames, or one animation), and a line on how it differs when it shows a near version. */
   frames: Frame[];
   drawingNote: string;
 }

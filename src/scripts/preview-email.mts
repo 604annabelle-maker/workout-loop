@@ -37,7 +37,7 @@ const staticView = (amp: string) =>
     .replace(/<amp-state[\s\S]*?<\/amp-state>/g, "")
     .replace(/<amp-list[\s\S]*?<\/amp-list>/g, '<button class="resume" type="submit">&#8634; Pick up where you left off</button>')
     .replace(/<div submit-(success|error)>[\s\S]*?<\/div>/g, "")
-    .replace(/<amp-img ([^>]*)><\/amp-img>/g, (_m, a) => `<img ${a.replace(/layout="responsive"/, 'style="width:100%;height:auto"')}>`)
+    .replace(/<amp-(?:img|anim) ([^>]*)><\/amp-(?:img|anim)>/g, (_m, a) => `<img ${a.replace(/layout="responsive"/, 'style="width:100%;height:auto"')}>`)
     .replace(/<\/?amp-accordion[^>]*>/g, "")
     .replace(/<style amp-custom>/, '<meta name="viewport" content="width=device-width, initial-scale=1"><style>')
     .replace(/<html amp4email data-css-strict>/, "<html>");
