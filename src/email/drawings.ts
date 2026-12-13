@@ -1,10 +1,11 @@
 /**
- * The pictures for How to: a looping animation of each exercise, vendored in
- * assets/exercise-drawings (anim.json, written by
- * src/scripts/vendor-animations.mts), served by /pictures/d/<file>. Asked for
- * on 12 December, in place of Everkinetic's line drawings and the drawings we
- * had made, which she found unclear. Each reviewed exercise names its picture
- * in assets/exercises/overrides.json, checked by hand.
+ * The pictures for How to: the start and end of each exercise, vendored in
+ * assets/exercise-drawings (pictures.json, written by
+ * src/scripts/vendor-pictures.mts), served by /pictures/d/<file>. Asked for on
+ * 12 December, in place of Everkinetic's line drawings and the drawings we had
+ * made, which she found unclear; first as animations, then on 13 December as
+ * start and end pictures. Each reviewed exercise names its pictures in
+ * assets/exercises/overrides.json, checked by hand.
  *
  * Each frame carries a fingerprint of its file, which goes on its link: the
  * pictures are cached for a year (by Gmail's image servers too), so without
@@ -48,7 +49,7 @@ export function fingerprint(file: string): string | undefined {
 function load(): Map<string, Frame[]> {
   if (cached) return cached;
   const map = new Map<string, Frame[]>();
-  for (const name of ["anim.json"]) {
+  for (const name of ["pictures.json"]) {
     try {
       const file = path.join(DIR(), name);
       const index = JSON.parse(readFileSync(file, "utf8")) as Index;
@@ -58,8 +59,8 @@ function load(): Map<string, Frame[]> {
             e.name,
             e.files.map((f, i) => ({
               file: f,
-              width: e.sizes?.[i]?.[0] ?? 512,
-              height: e.sizes?.[i]?.[1] ?? 384,
+              width: e.sizes?.[i]?.[0] ?? 400,
+              height: e.sizes?.[i]?.[1] ?? 400,
               credit: creditOf(e.source),
             })),
           );

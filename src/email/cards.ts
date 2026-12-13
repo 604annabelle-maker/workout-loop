@@ -30,8 +30,8 @@ export interface Frame {
 }
 
 /**
- * The picture sets: the Open Exercises Dataset's animations, or Open Exercise
- * Illustrations' for the few it has none of. See assets/exercise-drawings/CREDITS.md.
+ * The picture sets: the Open Exercises Dataset (frames of its animations), or
+ * Open Exercise Illustrations for the few it has none of. See assets/exercise-drawings/CREDITS.md.
  */
 export type Credit = "open-exercises-dataset" | "open-exercise-illustrations";
 
@@ -50,7 +50,7 @@ export interface Numbers {
   range: [number, number];
   findIt: boolean;
   form: string;
-  /** The picture (a drawing's two frames, or one animation), and a line on how it differs when it shows a near version. */
+  /** The pictures (the start, then the end), and a line on how they differ when they show a near version. */
   frames: Frame[];
   drawingNote: string;
 }

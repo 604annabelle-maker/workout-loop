@@ -55,7 +55,7 @@ export interface Exercise {
   harder?: string;
   /** Not in free-exercise-db. */
   custom?: boolean;
-  /** The picture of this movement, by name: an animation, "anim/<id>" (src/scripts/vendor-animations.mts). */
+  /** The pictures of this movement, by name: its start and end, "pic/<id>" (src/scripts/vendor-pictures.mts). */
   drawing?: string;
   /** One line on how the drawing differs, when it shows a near version. */
   drawingNote?: string;
@@ -75,7 +75,8 @@ const BANNED = (data.banned as Banned[]).map((b) => b.id);
  * Choosable: reviewed, not banned, and with an exact picture. She learns each
  * movement from its picture alone, so an exercise without an accurate one is
  * never offered (asked for on 16 November). Since 12 December every picture is
- * an animation (src/scripts/vendor-animations.mts), and the two exercises
+ * a start and an end picture (src/scripts/vendor-pictures.mts; animations at
+ * first, which she did not like), and the two exercises
  * with no exact one are banned.
  */
 const REACHABLE: Exercise[] = ALL.filter((e) => e.reviewed && !BANNED.includes(e.id) && !!e.drawing);

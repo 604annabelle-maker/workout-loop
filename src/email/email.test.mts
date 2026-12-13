@@ -114,18 +114,19 @@ test("numbers are kept as she taps, the note as she types, and one tap picks it 
 
 test("the drawing drops down from a small arrow by the name, the swap's too; no separate How to", async () => {
   const [m] = await mails(1);
-  const frames = [{ file: "anim-A.gif", width: 512, height: 384 }];
+  const frames = [{ file: "A-start.png", width: 300, height: 384 }, { file: "A-end.png", width: 300, height: 384 }];
   const withSwap = m.cards.find((c) => c.swap)!;
-  const c = { ...withSwap, main: { ...withSwap.main, frames }, swap: { ...withSwap.swap!, frames: [{ file: "anim-B.gif", width: 512, height: 384 }] } };
+  const c = { ...withSwap, main: { ...withSwap.main, frames }, swap: { ...withSwap.swap!, frames: [{ file: "B-start.png", width: 300, height: 384 }, { file: "B-end.png", width: 300, height: 384 }] } };
   const amp = composeAmp({ ...m, cards: [c], warmup: [{ name: "Band squat", text: "Band squat × 10", practice: false, frames }] });
-  assert.ok(amp.includes("/pictures/d/anim-A.gif"));
+  assert.ok(amp.includes("/pictures/d/A-start.png") && amp.includes("/pictures/d/A-end.png"));
+  assert.match(amp, /<table class="pics" role="presentation"><tr><td>/);
   assert.ok(!/How to/.test(amp), "no How to");
   assert.ok(!amp.includes(c.main.form), "no form line under the drawing");
   const arrow = (name: string) => `<h4>${name.replace(/&/g, "&amp;")} <span class="arrow">&#9662;</span></h4>`;
   assert.ok(amp.includes(`<amp-accordion class="look" animate>\n<section>\n${arrow(c.main.name)}`), "the name opens the drawing");
   const swap = amp.slice(amp.indexOf("<h4>Swap &#9662;</h4>"));
   assert.ok(swap.indexOf(arrow(c.swap.name)) > 0, "the swap's name opens its drawing");
-  assert.ok(swap.indexOf("/pictures/d/anim-B.gif") > 0);
+  assert.ok(swap.indexOf("/pictures/d/B-start.png") > 0);
   assert.match(amp, /<h4 class="warm">Band squat × 10 &#9662;<\/h4>/);
   assert.match(amp, /Open Exercises Dataset/);
   assert.ok(!amp.includes("/pictures/p/"), "no photos");
@@ -142,17 +143,16 @@ test("a picture's link changes when the picture is redrawn, so Gmail's cached co
     assert.equal(f.v, createHash("sha256").update(bytes).digest("hex").slice(0, 10), f.file);
   }
   assert.notEqual(row.v, thrust.v);
-  assert.equal(fingerprint("not-a-file.gif"), undefined);
+  assert.equal(fingerprint("not-a-file.png"), undefined);
   const [m] = await mails(1);
   const amp = composeAmp({ ...m, cards: [{ ...m.cards[0], main: { ...m.cards[0].main, frames: [row] } }] });
   assert.ok(amp.includes(`/pictures/d/${row.file}?v=${row.v}"`), "the link carries the fingerprint");
 });
 
-test("every exercise shows one looping animation, credited", async () => {
+test("every exercise shows its start and end pictures side by side, labelled and credited", async () => {
   const { drawings } = await import("./drawings.ts");
   const thrust = drawings("Barbell_Hip_Thrust");
-  assert.equal(thrust.frames.length, 1);
-  assert.match(thrust.frames[0].file, /^anim-Barbell_Hip_Thrust\.gif$/);
+  assert.deepEqual(thrust.frames.map((f) => f.file), ["Barbell_Hip_Thrust-start.png", "Barbell_Hip_Thrust-end.png"]);
   assert.equal(thrust.frames[0].credit, "open-exercises-dataset");
   const hinge = drawings("Bodyweight_Hip_Hinge");
   assert.equal(hinge.frames[0].credit, "open-exercise-illustrations");
@@ -162,9 +162,15 @@ test("every exercise shows one looping animation, credited", async () => {
     cards: [{ ...m.cards[0], swap: null, main: { ...m.cards[0].main, frames: thrust.frames } }],
     warmup: [{ name: "Hip hinge", text: "Hip hinge × 10", practice: false, frames: hinge.frames }],
   });
-  assert.match(amp, /<div class="anim"><amp-anim src="https:\/\/workout\.example\.app\/pictures\/d\/anim-Barbell_Hip_Thrust\.gif\?v=[0-9a-f]{10}" alt="[^"]+" width="512" height="384" layout="responsive"><\/amp-anim><\/div>/);
-  assert.match(amp, /<script async custom-element="amp-anim" src="https:\/\/cdn\.ampproject\.org\/v0\/amp-anim-0\.1\.js"><\/script>/);
-  assert.match(amp, /Open Exercises Dataset by Laurent Wu .*CC BY 4\.0/);
+  const [s, e] = thrust.frames;
+  assert.ok(
+    amp.includes(
+      `<td><div class="frame"><amp-img src="https://workout.example.app/pictures/d/${s.file}?v=${s.v}" alt="${m.cards[0].main.name.replace(/&/g, "&amp;")}, start" width="${s.width}" height="${s.height}" layout="responsive"></amp-img></div><p class="cap">Start</p></td>`,
+    ),
+  );
+  assert.ok(amp.includes(`/pictures/d/${e.file}?v=${e.v}"`) && amp.includes(`<p class="cap">End</p>`));
+  assert.ok(!amp.includes("amp-anim"), "no animation");
+  assert.match(amp, /Open Exercises Dataset by Laurent Wu .*CC BY 4\.0.*start and end frames/);
   assert.match(amp, /Open Exercise Illustrations .*CC0/);
   const one = composeAmp({ ...m, cards: [{ ...m.cards[0], swap: null, main: { ...m.cards[0].main, frames: thrust.frames } }], warmup: [] });
   assert.ok(!/Open Exercise Illustrations/.test(one), "only the sets shown are credited");

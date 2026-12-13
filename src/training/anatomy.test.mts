@@ -84,16 +84,16 @@ test("every reviewed exercise can be chosen: nothing is left out for want of a d
   for (const e of reviewed) assert.ok(exercise(e.id), `${e.id} has no drawing, so it can never be chosen`);
 });
 
-test("every animation is on disk, one GIF each, and is the picture of an exercise", async () => {
+test("every exercise's pictures are on disk, a start and an end, and each set is the picture of an exercise", async () => {
   const { existsSync, readFileSync } = await import("node:fs");
-  const anim = (JSON.parse(readFileSync("assets/exercise-drawings/anim.json", "utf8")) as { exercises: { name: string; files: string[]; sizes: [number, number][] }[] }).exercises;
-  const named = new Set(all.map((e) => e.drawing).filter((d) => d?.startsWith("anim/")));
-  assert.deepEqual(anim.map((e) => e.name).sort(), [...named].sort(), "run npm run vendor:animations");
-  for (const e of anim) {
-    assert.equal(e.files.length, 1, e.name);
-    assert.match(e.files[0], /\.gif$/, e.name);
-    assert.ok(existsSync(`assets/exercise-drawings/${e.files[0]}`), e.files[0]);
-    assert.ok(readFileSync(`assets/exercise-drawings/${e.files[0]}`).subarray(0, 6).toString() === "GIF89a", e.files[0]);
+  const pics = (JSON.parse(readFileSync("assets/exercise-drawings/pictures.json", "utf8")) as { exercises: { name: string; files: string[]; sizes: [number, number][] }[] }).exercises;
+  const named = new Set(all.map((e) => e.drawing).filter((d) => d?.startsWith("pic/")));
+  assert.deepEqual(pics.map((e) => e.name).sort(), [...named].sort(), "run npm run vendor:pictures");
+  for (const e of pics) {
+    const id = e.name.slice(4);
+    assert.deepEqual(e.files, [`${id}-start.png`, `${id}-end.png`], e.name);
+    for (const f of e.files) assert.ok(existsSync(`assets/exercise-drawings/${f}`), f);
+    assert.deepEqual(e.sizes[0], e.sizes[1], `${e.name}: both cut to the same box`);
   }
 });
 
@@ -104,7 +104,7 @@ test("every correction of the raw tags says why, and every custom exercise is ma
 test("every exercise that can be chosen has an exact drawing that exists", async () => {
   const { readFileSync } = await import("node:fs");
   const read = (f: string) => (JSON.parse(readFileSync(`assets/exercise-drawings/${f}`, "utf8")) as { exercises: { name: string }[] }).exercises.map((e) => e.name);
-  const names = new Set(read("anim.json"));
+  const names = new Set(read("pictures.json"));
   for (const e of all) {
     assert.ok(e.drawing, `${e.name} has no drawing`);
     assert.ok(names.has(e.drawing!), `${e.name}: ${e.drawing} is not in the drawings`);

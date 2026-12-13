@@ -76,9 +76,9 @@ halved and never says "easy week". A hard session holds or drops that
 exercise's weight instead.
 
 **Exercises.** 135 exercises reviewed by hand (`assets/exercises/overrides.json`).
-Every one that can be chosen (139) has an exact picture, a looping
-animation, because the picture, behind a small arrow by the name, is the
-only how-to. Big lifts stay for a long time; small
+Every one that can be chosen (139) has exact pictures of its start and
+end, side by side and labelled, because they, behind a small arrow by the
+name, are the only how-to. Big lifts stay for a long time; small
 exercises rotate every five weeks, or straight away when she complains.
 
 **Her words.** Comments and replies become notes (`src/memory`): wrong muscle,
@@ -174,11 +174,11 @@ npm run workout            # record a session and send it, for real
 npm run tick               # one turn of the cron by hand
 npm run db:migrate         # apply migrations
 npm run vendor:catalogue   # refresh assets/exercises/raw.json
-npm run vendor:animations  # rebuild assets/exercise-drawings (needs Python with rembg)
+npm run vendor:pictures    # rebuild assets/exercise-drawings (needs Python with rembg)
 ```
 
-**The pictures are vendored.** `assets/exercise-drawings` holds an animated
-GIF for each exercise: 133 from the
+**The pictures are vendored.** `assets/exercise-drawings` holds a start and
+an end picture for each exercise: 133 taken from the animations of the
 [Open Exercises Dataset](https://github.com/laurentwu/open-exercises-dataset)
 (CC BY 4.0) and 6 from [Open Exercise Illustrations](https://github.com/hitmanrepo/open-exercise-illustrations)
 (CC0), whose black background is cut out. Both are AI-generated.

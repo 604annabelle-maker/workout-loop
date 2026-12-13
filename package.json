@@ -15,7 +15,7 @@
     "db:migrate": "tsx src/db/migrate.ts",
     "workout": "tsx src/scripts/workout.mts",
     "tick": "tsx src/scripts/tick.mts",
-    "vendor:animations": "tsx src/scripts/vendor-animations.mts",
+    "vendor:pictures": "tsx src/scripts/vendor-pictures.mts",
     "vendor:catalogue": "tsx src/scripts/vendor-catalogue.mts",
     "preview:email": "tsx src/scripts/preview-email.mts",
     "e2e:v2": "tsx src/scripts/e2e-v2.mts"
