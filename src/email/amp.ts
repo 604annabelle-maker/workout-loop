@@ -96,7 +96,10 @@ body{margin:0;padding:0 4px;background-color:${C.paper};color:${C.ink};font-fami
 .more>section>h4{margin:0;padding:4px 0;border:0;background-color:${C.paper};color:${C.accent};font-size:14px;font-weight:700}
 .inner{padding:8px 0 4px 12px;border-left:2px solid ${C.rule}}
 .inner .name{font-size:16px}
-.anim{max-width:320px;border:1px solid ${C.rule};border-radius:8px}
+.pics{width:100%;max-width:480px;border-collapse:collapse}
+.pics td{width:50%;padding:0 4px 0 0;vertical-align:top}
+.frame{border:1px solid ${C.rule};border-radius:8px}
+.cap{margin:3px 0 0;font-size:12px;color:${C.muted};text-align:center}
 .hint{margin:8px 0 0;font-size:12px;color:${C.faint}}
 .end{margin:22px 0 0;padding:14px 0 0;border-top:1px solid ${C.rule}}
 .label{margin:0 0 6px;font-size:14px;color:${C.muted}}
@@ -175,11 +178,19 @@ const mark = (c: Card, state: string) => `AMP.setState({${c.id}: {${state}}}), f
 const src = (mail: Mail, f: Frame) =>
   esc(`${mail.base}/pictures/d/${encodeURIComponent(f.file)}${f.v ? `?v=${encodeURIComponent(f.v)}` : ""}`);
 
-/** The picture: the movement, looping, the width of the column up to 320px. */
+/** Under each picture, which it is: she could not always tell which way a movement went (13 December). */
+const CAPTIONS = ["Start", "End"];
+
+/** The pictures: the start and the end of the movement, side by side, each labelled. */
 function pics(mail: Mail, frames: Frame[], name: string): string {
-  const f = frames[0];
-  if (!mail.base || !f) return "";
-  return `<div class="anim"><amp-anim src="${src(mail, f)}" alt="${esc(name)}" width="${f.width}" height="${f.height}" layout="responsive"></amp-anim></div>`;
+  if (!mail.base || !frames.length) return "";
+  const cells = frames
+    .map(
+      (f, i) =>
+        `<td><div class="frame"><amp-img src="${src(mail, f)}" alt="${esc(`${name}, ${(CAPTIONS[i] ?? "").toLowerCase()}`)}" width="${f.width}" height="${f.height}" layout="responsive"></amp-img></div>${frames.length === 2 ? `<p class="cap">${CAPTIONS[i]}</p>` : ""}</td>`,
+    )
+    .join("");
+  return `<table class="pics" role="presentation"><tr>${cells}</tr></table>`;
 }
 
 /** Every picture the email shows. */
@@ -193,9 +204,9 @@ function shown(mail: Mail): Frame[] {
 
 const CREDITS: Record<Credit, string> = {
   "open-exercises-dataset":
-    "Animations: Open Exercises Dataset by Laurent Wu (github.com/laurentwu/open-exercises-dataset), CC BY 4.0 (creativecommons.org/licenses/by/4.0).",
+    "Pictures: Open Exercises Dataset by Laurent Wu (github.com/laurentwu/open-exercises-dataset), CC BY 4.0 (creativecommons.org/licenses/by/4.0); the start and end frames of its animations, cropped.",
   "open-exercise-illustrations":
-    "Open Exercise Illustrations (github.com/hitmanrepo/open-exercise-illustrations), CC0, background removed and made into an animation.",
+    "Open Exercise Illustrations (github.com/hitmanrepo/open-exercise-illustrations), CC0, background removed, cropped.",
 };
 
 /** A line for each set of pictures shown, as their licences ask. */
@@ -354,14 +365,13 @@ export function composeAmp(mail: Mail): string {
   if (!mail.logUrl) return "";
   const work = mail.cards.filter((c) => !c.finisher);
   const abs = mail.cards.filter((c) => c.finisher);
-  const animated = shown(mail).length > 0;
   return `<!doctype html>
 <html amp4email data-css-strict>
 <head>
 <meta charset="utf-8">
 <script async src="https://cdn.ampproject.org/v0.js"></script>
 <script async custom-element="amp-accordion" src="https://cdn.ampproject.org/v0/amp-accordion-0.1.js"></script>
-${animated ? `<script async custom-element="amp-anim" src="https://cdn.ampproject.org/v0/amp-anim-0.1.js"></script>\n` : ""}<script async custom-element="amp-bind" src="https://cdn.ampproject.org/v0/amp-bind-0.1.js"></script>
+<script async custom-element="amp-bind" src="https://cdn.ampproject.org/v0/amp-bind-0.1.js"></script>
 <script async custom-element="amp-form" src="https://cdn.ampproject.org/v0/amp-form-0.1.js"></script>
 <script async custom-element="amp-list" src="https://cdn.ampproject.org/v0/amp-list-0.1.js"></script>
 <script async custom-template="amp-mustache" src="https://cdn.ampproject.org/v0/amp-mustache-0.2.js"></script>

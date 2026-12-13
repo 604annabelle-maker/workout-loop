@@ -1,0 +1,2508 @@
+{
+ "note": "The start and end pictures of every exercise; see CREDITS.md. Written by npm run vendor:pictures.",
+ "vendoredAt": "2026-12-13",
+ "exercises": [
+  {
+   "name": "pic/Ab_Crunch_Machine",
+   "files": [
+    "Ab_Crunch_Machine-start.png",
+    "Ab_Crunch_Machine-end.png"
+   ],
+   "sizes": [
+    [
+     367,
+     383
+    ],
+    [
+     367,
+     383
+    ]
+   ],
+   "source": "open-exercises-dataset/machine-crunch"
+  },
+  {
+   "name": "pic/Arm_Circles",
+   "files": [
+    "Arm_Circles-start.png",
+    "Arm_Circles-end.png"
+   ],
+   "sizes": [
+    [
+     345,
+     381
+    ],
+    [
+     345,
+     381
+    ]
+   ],
+   "source": "open-exercises-dataset/arm-circle"
+  },
+  {
+   "name": "pic/Band_Assisted_Pull-Up",
+   "files": [
+    "Band_Assisted_Pull-Up-start.png",
+    "Band_Assisted_Pull-Up-end.png"
+   ],
+   "sizes": [
+    [
+     359,
+     384
+    ],
+    [
+     359,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/band-assisted-pull-up"
+  },
+  {
+   "name": "pic/Band_Curl",
+   "files": [
+    "Band_Curl-start.png",
+    "Band_Curl-end.png"
+   ],
+   "sizes": [
+    [
+     164,
+     384
+    ],
+    [
+     164,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/band-alternating-curl"
+  },
+  {
+   "name": "pic/Band_Good_Morning",
+   "files": [
+    "Band_Good_Morning-start.png",
+    "Band_Good_Morning-end.png"
+   ],
+   "sizes": [
+    [
+     242,
+     384
+    ],
+    [
+     242,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/band-good-morning"
+  },
+  {
+   "name": "pic/Band_Pull_Apart",
+   "files": [
+    "Band_Pull_Apart-start.png",
+    "Band_Pull_Apart-end.png"
+   ],
+   "sizes": [
+    [
+     424,
+     384
+    ],
+    [
+     424,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/band-pull-apart"
+  },
+  {
+   "name": "pic/Band_Pushdown",
+   "files": [
+    "Band_Pushdown-start.png",
+    "Band_Pushdown-end.png"
+   ],
+   "sizes": [
+    [
+     281,
+     384
+    ],
+    [
+     281,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/band-triceps-pushdown"
+  },
+  {
+   "name": "pic/Barbell_Ab_Rollout_-_On_Knees",
+   "files": [
+    "Barbell_Ab_Rollout_-_On_Knees-start.png",
+    "Barbell_Ab_Rollout_-_On_Knees-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     346
+    ],
+    [
+     480,
+     346
+    ]
+   ],
+   "source": "open-exercises-dataset/barbell-rollout"
+  },
+  {
+   "name": "pic/Barbell_Bench_Press_-_Medium_Grip",
+   "files": [
+    "Barbell_Bench_Press_-_Medium_Grip-start.png",
+    "Barbell_Bench_Press_-_Medium_Grip-end.png"
+   ],
+   "sizes": [
+    [
+     465,
+     384
+    ],
+    [
+     465,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/barbell-bench-press"
+  },
+  {
+   "name": "pic/Barbell_Curl",
+   "files": [
+    "Barbell_Curl-start.png",
+    "Barbell_Curl-end.png"
+   ],
+   "sizes": [
+    [
+     231,
+     384
+    ],
+    [
+     231,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/barbell-curl"
+  },
+  {
+   "name": "pic/Barbell_Deadlift",
+   "files": [
+    "Barbell_Deadlift-start.png",
+    "Barbell_Deadlift-end.png"
+   ],
+   "sizes": [
+    [
+     278,
+     384
+    ],
+    [
+     278,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/barbell-deadlift"
+  },
+  {
+   "name": "pic/Barbell_Glute_Bridge",
+   "files": [
+    "Barbell_Glute_Bridge-start.png",
+    "Barbell_Glute_Bridge-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     218
+    ],
+    [
+     480,
+     218
+    ]
+   ],
+   "source": "open-exercises-dataset/barbell-glute-bridge"
+  },
+  {
+   "name": "pic/Barbell_Hip_Thrust",
+   "files": [
+    "Barbell_Hip_Thrust-start.png",
+    "Barbell_Hip_Thrust-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     295
+    ],
+    [
+     480,
+     295
+    ]
+   ],
+   "source": "open-exercises-dataset/barbell-hip-thrust"
+  },
+  {
+   "name": "pic/Barbell_Incline_Bench_Press_-_Medium_Grip",
+   "files": [
+    "Barbell_Incline_Bench_Press_-_Medium_Grip-start.png",
+    "Barbell_Incline_Bench_Press_-_Medium_Grip-end.png"
+   ],
+   "sizes": [
+    [
+     438,
+     384
+    ],
+    [
+     438,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/barbell-incline-bench-press"
+  },
+  {
+   "name": "pic/Barbell_Squat",
+   "files": [
+    "Barbell_Squat-start.png",
+    "Barbell_Squat-end.png"
+   ],
+   "sizes": [
+    [
+     290,
+     384
+    ],
+    [
+     290,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/barbell-back-squat"
+  },
+  {
+   "name": "pic/Bayesian_Cable_Curl",
+   "files": [
+    "Bayesian_Cable_Curl-start.png",
+    "Bayesian_Cable_Curl-end.png"
+   ],
+   "sizes": [
+    [
+     443,
+     384
+    ],
+    [
+     443,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-bayesian-curl"
+  },
+  {
+   "name": "pic/Bench_Dips",
+   "files": [
+    "Bench_Dips-start.png",
+    "Bench_Dips-end.png"
+   ],
+   "sizes": [
+    [
+     455,
+     384
+    ],
+    [
+     455,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/bench-dip"
+  },
+  {
+   "name": "pic/Bent_Over_Barbell_Row",
+   "files": [
+    "Bent_Over_Barbell_Row-start.png",
+    "Bent_Over_Barbell_Row-end.png"
+   ],
+   "sizes": [
+    [
+     308,
+     384
+    ],
+    [
+     308,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/barbell-bent-over-row"
+  },
+  {
+   "name": "pic/Bent_Over_Two-Dumbbell_Row",
+   "files": [
+    "Bent_Over_Two-Dumbbell_Row-start.png",
+    "Bent_Over_Two-Dumbbell_Row-end.png"
+   ],
+   "sizes": [
+    [
+     302,
+     384
+    ],
+    [
+     302,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-bent-over-row"
+  },
+  {
+   "name": "pic/Bodyweight_Calf_Raise",
+   "files": [
+    "Bodyweight_Calf_Raise-start.png",
+    "Bodyweight_Calf_Raise-end.png"
+   ],
+   "sizes": [
+    [
+     205,
+     384
+    ],
+    [
+     205,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/bodyweight-standing-calf-raise"
+  },
+  {
+   "name": "pic/Bodyweight_Hip_Hinge",
+   "files": [
+    "Bodyweight_Hip_Hinge-start.png",
+    "Bodyweight_Hip_Hinge-end.png"
+   ],
+   "sizes": [
+    [
+     231,
+     480
+    ],
+    [
+     231,
+     480
+    ]
+   ],
+   "source": "open-exercise-illustrations/bodyweight-good-mornings"
+  },
+  {
+   "name": "pic/Bodyweight_Squat",
+   "files": [
+    "Bodyweight_Squat-start.png",
+    "Bodyweight_Squat-end.png"
+   ],
+   "sizes": [
+    [
+     264,
+     384
+    ],
+    [
+     264,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/bodyweight-squat"
+  },
+  {
+   "name": "pic/Bodyweight_Walking_Lunge",
+   "files": [
+    "Bodyweight_Walking_Lunge-start.png",
+    "Bodyweight_Walking_Lunge-end.png"
+   ],
+   "sizes": [
+    [
+     282,
+     377
+    ],
+    [
+     282,
+     377
+    ]
+   ],
+   "source": "open-exercises-dataset/walking-lunge"
+  },
+  {
+   "name": "pic/Bulgarian_Split_Squat",
+   "files": [
+    "Bulgarian_Split_Squat-start.png",
+    "Bulgarian_Split_Squat-end.png"
+   ],
+   "sizes": [
+    [
+     346,
+     384
+    ],
+    [
+     346,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-bulgarian-split-squat"
+  },
+  {
+   "name": "pic/Butt_Lift_Bridge",
+   "files": [
+    "Butt_Lift_Bridge-start.png",
+    "Butt_Lift_Bridge-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     232
+    ],
+    [
+     480,
+     232
+    ]
+   ],
+   "source": "open-exercises-dataset/glute-bridge"
+  },
+  {
+   "name": "pic/Butterfly",
+   "files": [
+    "Butterfly-start.png",
+    "Butterfly-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     360
+    ],
+    [
+     480,
+     360
+    ]
+   ],
+   "source": "open-exercises-dataset/pec-deck-fly"
+  },
+  {
+   "name": "pic/Cable_Crossover",
+   "files": [
+    "Cable_Crossover-start.png",
+    "Cable_Crossover-end.png"
+   ],
+   "sizes": [
+    [
+     466,
+     383
+    ],
+    [
+     466,
+     383
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-high-to-low-fly"
+  },
+  {
+   "name": "pic/Cable_Crunch",
+   "files": [
+    "Cable_Crunch-start.png",
+    "Cable_Crunch-end.png"
+   ],
+   "sizes": [
+    [
+     387,
+     384
+    ],
+    [
+     387,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-kneeling-crunch"
+  },
+  {
+   "name": "pic/Cable_Hammer_Curls_-_Rope_Attachment",
+   "files": [
+    "Cable_Hammer_Curls_-_Rope_Attachment-start.png",
+    "Cable_Hammer_Curls_-_Rope_Attachment-end.png"
+   ],
+   "sizes": [
+    [
+     319,
+     384
+    ],
+    [
+     319,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-hammer-curl"
+  },
+  {
+   "name": "pic/Cable_Hip_Abduction",
+   "files": [
+    "Cable_Hip_Abduction-start.png",
+    "Cable_Hip_Abduction-end.png"
+   ],
+   "sizes": [
+    [
+     428,
+     384
+    ],
+    [
+     428,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-hip-abduction"
+  },
+  {
+   "name": "pic/Cable_Preacher_Curl",
+   "files": [
+    "Cable_Preacher_Curl-start.png",
+    "Cable_Preacher_Curl-end.png"
+   ],
+   "sizes": [
+    [
+     422,
+     384
+    ],
+    [
+     422,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-preacher-curl"
+  },
+  {
+   "name": "pic/Cable_Rear_Delt_Fly",
+   "files": [
+    "Cable_Rear_Delt_Fly-start.png",
+    "Cable_Rear_Delt_Fly-end.png"
+   ],
+   "sizes": [
+    [
+     357,
+     355
+    ],
+    [
+     357,
+     355
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-high-reverse-fly"
+  },
+  {
+   "name": "pic/Cable_Rope_Overhead_Triceps_Extension",
+   "files": [
+    "Cable_Rope_Overhead_Triceps_Extension-start.png",
+    "Cable_Rope_Overhead_Triceps_Extension-end.png"
+   ],
+   "sizes": [
+    [
+     475,
+     384
+    ],
+    [
+     475,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-overhead-triceps-extension"
+  },
+  {
+   "name": "pic/Cable_Seated_Crunch",
+   "files": [
+    "Cable_Seated_Crunch-start.png",
+    "Cable_Seated_Crunch-end.png"
+   ],
+   "sizes": [
+    [
+     376,
+     384
+    ],
+    [
+     376,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-seated-crunch"
+  },
+  {
+   "name": "pic/Cable_Seated_Lateral_Raise",
+   "files": [
+    "Cable_Seated_Lateral_Raise-start.png",
+    "Cable_Seated_Lateral_Raise-end.png"
+   ],
+   "sizes": [
+    [
+     407,
+     384
+    ],
+    [
+     407,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-single-arm-lateral-raise"
+  },
+  {
+   "name": "pic/Chin-Up",
+   "files": [
+    "Chin-Up-start.png",
+    "Chin-Up-end.png"
+   ],
+   "sizes": [
+    [
+     314,
+     384
+    ],
+    [
+     314,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/chin-up"
+  },
+  {
+   "name": "pic/Close-Grip_Barbell_Bench_Press",
+   "files": [
+    "Close-Grip_Barbell_Bench_Press-start.png",
+    "Close-Grip_Barbell_Bench_Press-end.png"
+   ],
+   "sizes": [
+    [
+     467,
+     384
+    ],
+    [
+     467,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/barbell-close-grip-bench-press"
+  },
+  {
+   "name": "pic/Close-Grip_Front_Lat_Pulldown",
+   "files": [
+    "Close-Grip_Front_Lat_Pulldown-start.png",
+    "Close-Grip_Front_Lat_Pulldown-end.png"
+   ],
+   "sizes": [
+    [
+     332,
+     480
+    ],
+    [
+     332,
+     480
+    ]
+   ],
+   "source": "open-exercise-illustrations/close-grip-lat-pulldown"
+  },
+  {
+   "name": "pic/Concentration_Curls",
+   "files": [
+    "Concentration_Curls-start.png",
+    "Concentration_Curls-end.png"
+   ],
+   "sizes": [
+    [
+     390,
+     384
+    ],
+    [
+     390,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-concentration-curl"
+  },
+  {
+   "name": "pic/Crunches",
+   "files": [
+    "Crunches-start.png",
+    "Crunches-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     251
+    ],
+    [
+     480,
+     251
+    ]
+   ],
+   "source": "open-exercises-dataset/crunch"
+  },
+  {
+   "name": "pic/Dead_Bug",
+   "files": [
+    "Dead_Bug-start.png",
+    "Dead_Bug-end.png"
+   ],
+   "sizes": [
+    [
+     358,
+     206
+    ],
+    [
+     358,
+     206
+    ]
+   ],
+   "source": "open-exercises-dataset/dead-bug"
+  },
+  {
+   "name": "pic/Decline_Crunch",
+   "files": [
+    "Decline_Crunch-start.png",
+    "Decline_Crunch-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     346
+    ],
+    [
+     480,
+     346
+    ]
+   ],
+   "source": "open-exercises-dataset/decline-crunch"
+  },
+  {
+   "name": "pic/Dip_Machine",
+   "files": [
+    "Dip_Machine-start.png",
+    "Dip_Machine-end.png"
+   ],
+   "sizes": [
+    [
+     433,
+     384
+    ],
+    [
+     433,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/machine-triceps-dip"
+  },
+  {
+   "name": "pic/Dips_-_Chest_Version",
+   "files": [
+    "Dips_-_Chest_Version-start.png",
+    "Dips_-_Chest_Version-end.png"
+   ],
+   "sizes": [
+    [
+     257,
+     384
+    ],
+    [
+     257,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/chest-dip"
+  },
+  {
+   "name": "pic/Dips_-_Triceps_Version",
+   "files": [
+    "Dips_-_Triceps_Version-start.png",
+    "Dips_-_Triceps_Version-end.png"
+   ],
+   "sizes": [
+    [
+     304,
+     384
+    ],
+    [
+     304,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/triceps-dip"
+  },
+  {
+   "name": "pic/Dumbbell_Alternate_Bicep_Curl",
+   "files": [
+    "Dumbbell_Alternate_Bicep_Curl-start.png",
+    "Dumbbell_Alternate_Bicep_Curl-end.png"
+   ],
+   "sizes": [
+    [
+     182,
+     383
+    ],
+    [
+     182,
+     383
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-alternating-curl"
+  },
+  {
+   "name": "pic/Dumbbell_Bench_Press",
+   "files": [
+    "Dumbbell_Bench_Press-start.png",
+    "Dumbbell_Bench_Press-end.png"
+   ],
+   "sizes": [
+    [
+     462,
+     384
+    ],
+    [
+     462,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-bench-press"
+  },
+  {
+   "name": "pic/Dumbbell_Bicep_Curl",
+   "files": [
+    "Dumbbell_Bicep_Curl-start.png",
+    "Dumbbell_Bicep_Curl-end.png"
+   ],
+   "sizes": [
+    [
+     193,
+     384
+    ],
+    [
+     193,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-curl"
+  },
+  {
+   "name": "pic/Dumbbell_Flyes",
+   "files": [
+    "Dumbbell_Flyes-start.png",
+    "Dumbbell_Flyes-end.png"
+   ],
+   "sizes": [
+    [
+     469,
+     384
+    ],
+    [
+     469,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-fly"
+  },
+  {
+   "name": "pic/Dumbbell_Lunges",
+   "files": [
+    "Dumbbell_Lunges-start.png",
+    "Dumbbell_Lunges-end.png"
+   ],
+   "sizes": [
+    [
+     278,
+     384
+    ],
+    [
+     278,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-forward-lunge"
+  },
+  {
+   "name": "pic/Dumbbell_Rear_Lunge",
+   "files": [
+    "Dumbbell_Rear_Lunge-start.png",
+    "Dumbbell_Rear_Lunge-end.png"
+   ],
+   "sizes": [
+    [
+     277,
+     384
+    ],
+    [
+     277,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-reverse-lunge"
+  },
+  {
+   "name": "pic/Dumbbell_Shoulder_Press",
+   "files": [
+    "Dumbbell_Shoulder_Press-start.png",
+    "Dumbbell_Shoulder_Press-end.png"
+   ],
+   "sizes": [
+    [
+     280,
+     365
+    ],
+    [
+     280,
+     365
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-seated-shoulder-press"
+  },
+  {
+   "name": "pic/Dumbbell_Squat",
+   "files": [
+    "Dumbbell_Squat-start.png",
+    "Dumbbell_Squat-end.png"
+   ],
+   "sizes": [
+    [
+     194,
+     384
+    ],
+    [
+     194,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-squat"
+  },
+  {
+   "name": "pic/Dumbbell_Step_Ups",
+   "files": [
+    "Dumbbell_Step_Ups-start.png",
+    "Dumbbell_Step_Ups-end.png"
+   ],
+   "sizes": [
+    [
+     283,
+     384
+    ],
+    [
+     283,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-step-up"
+  },
+  {
+   "name": "pic/EZ-Bar_Curl",
+   "files": [
+    "EZ-Bar_Curl-start.png",
+    "EZ-Bar_Curl-end.png"
+   ],
+   "sizes": [
+    [
+     232,
+     381
+    ],
+    [
+     232,
+     381
+    ]
+   ],
+   "source": "open-exercises-dataset/ez-bar-curl"
+  },
+  {
+   "name": "pic/EZ-Bar_Skullcrusher",
+   "files": [
+    "EZ-Bar_Skullcrusher-start.png",
+    "EZ-Bar_Skullcrusher-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     360
+    ],
+    [
+     480,
+     360
+    ]
+   ],
+   "source": "open-exercise-illustrations/skull-crushers"
+  },
+  {
+   "name": "pic/Face_Pull",
+   "files": [
+    "Face_Pull-start.png",
+    "Face_Pull-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     379
+    ],
+    [
+     480,
+     379
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-face-pull"
+  },
+  {
+   "name": "pic/Flat_Bench_Lying_Leg_Raise",
+   "files": [
+    "Flat_Bench_Lying_Leg_Raise-start.png",
+    "Flat_Bench_Lying_Leg_Raise-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     367
+    ],
+    [
+     480,
+     367
+    ]
+   ],
+   "source": "open-exercises-dataset/bench-lying-leg-raise"
+  },
+  {
+   "name": "pic/Front_Barbell_Squat",
+   "files": [
+    "Front_Barbell_Squat-start.png",
+    "Front_Barbell_Squat-end.png"
+   ],
+   "sizes": [
+    [
+     259,
+     384
+    ],
+    [
+     259,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/barbell-front-squat"
+  },
+  {
+   "name": "pic/Glute_Kickback",
+   "files": [
+    "Glute_Kickback-start.png",
+    "Glute_Kickback-end.png"
+   ],
+   "sizes": [
+    [
+     466,
+     326
+    ],
+    [
+     466,
+     326
+    ]
+   ],
+   "source": "open-exercises-dataset/donkey-kick"
+  },
+  {
+   "name": "pic/Goblet_Squat",
+   "files": [
+    "Goblet_Squat-start.png",
+    "Goblet_Squat-end.png"
+   ],
+   "sizes": [
+    [
+     195,
+     384
+    ],
+    [
+     195,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-goblet-squat"
+  },
+  {
+   "name": "pic/Good_Morning",
+   "files": [
+    "Good_Morning-start.png",
+    "Good_Morning-end.png"
+   ],
+   "sizes": [
+    [
+     275,
+     384
+    ],
+    [
+     275,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/barbell-good-morning"
+  },
+  {
+   "name": "pic/Hack_Squat",
+   "files": [
+    "Hack_Squat-start.png",
+    "Hack_Squat-end.png"
+   ],
+   "sizes": [
+    [
+     418,
+     384
+    ],
+    [
+     418,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/hack-squat"
+  },
+  {
+   "name": "pic/Hammer_Curls",
+   "files": [
+    "Hammer_Curls-start.png",
+    "Hammer_Curls-end.png"
+   ],
+   "sizes": [
+    [
+     178,
+     384
+    ],
+    [
+     178,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-hammer-curl"
+  },
+  {
+   "name": "pic/Hanging_Leg_Raise",
+   "files": [
+    "Hanging_Leg_Raise-start.png",
+    "Hanging_Leg_Raise-end.png"
+   ],
+   "sizes": [
+    [
+     280,
+     383
+    ],
+    [
+     280,
+     383
+    ]
+   ],
+   "source": "open-exercises-dataset/hanging-leg-raise"
+  },
+  {
+   "name": "pic/Hyperextensions_Back_Extensions",
+   "files": [
+    "Hyperextensions_Back_Extensions-start.png",
+    "Hyperextensions_Back_Extensions-end.png"
+   ],
+   "sizes": [
+    [
+     422,
+     384
+    ],
+    [
+     422,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/back-extension"
+  },
+  {
+   "name": "pic/Incline_Dumbbell_Curl",
+   "files": [
+    "Incline_Dumbbell_Curl-start.png",
+    "Incline_Dumbbell_Curl-end.png"
+   ],
+   "sizes": [
+    [
+     401,
+     384
+    ],
+    [
+     401,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-incline-curl"
+  },
+  {
+   "name": "pic/Incline_Dumbbell_Flyes",
+   "files": [
+    "Incline_Dumbbell_Flyes-start.png",
+    "Incline_Dumbbell_Flyes-end.png"
+   ],
+   "sizes": [
+    [
+     422,
+     384
+    ],
+    [
+     422,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-incline-fly"
+  },
+  {
+   "name": "pic/Incline_Dumbbell_Press",
+   "files": [
+    "Incline_Dumbbell_Press-start.png",
+    "Incline_Dumbbell_Press-end.png"
+   ],
+   "sizes": [
+    [
+     395,
+     384
+    ],
+    [
+     395,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-incline-bench-press"
+  },
+  {
+   "name": "pic/Incline_Push-Up",
+   "files": [
+    "Incline_Push-Up-start.png",
+    "Incline_Push-Up-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     376
+    ],
+    [
+     480,
+     376
+    ]
+   ],
+   "source": "open-exercises-dataset/incline-push-up"
+  },
+  {
+   "name": "pic/Incline_Push-Up_Close-Grip",
+   "files": [
+    "Incline_Push-Up_Close-Grip-start.png",
+    "Incline_Push-Up_Close-Grip-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     366
+    ],
+    [
+     480,
+     366
+    ]
+   ],
+   "source": "open-exercises-dataset/incline-close-grip-push-up"
+  },
+  {
+   "name": "pic/Inverted_Row",
+   "files": [
+    "Inverted_Row-start.png",
+    "Inverted_Row-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     381
+    ],
+    [
+     480,
+     381
+    ]
+   ],
+   "source": "open-exercises-dataset/inverted-row"
+  },
+  {
+   "name": "pic/Lateral_Raise_-_With_Bands",
+   "files": [
+    "Lateral_Raise_-_With_Bands-start.png",
+    "Lateral_Raise_-_With_Bands-end.png"
+   ],
+   "sizes": [
+    [
+     390,
+     382
+    ],
+    [
+     390,
+     382
+    ]
+   ],
+   "source": "open-exercises-dataset/band-lateral-raise"
+  },
+  {
+   "name": "pic/Leg_Extensions",
+   "files": [
+    "Leg_Extensions-start.png",
+    "Leg_Extensions-end.png"
+   ],
+   "sizes": [
+    [
+     412,
+     379
+    ],
+    [
+     412,
+     379
+    ]
+   ],
+   "source": "open-exercises-dataset/leg-extension"
+  },
+  {
+   "name": "pic/Leg_Press",
+   "files": [
+    "Leg_Press-start.png",
+    "Leg_Press-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     367
+    ],
+    [
+     480,
+     367
+    ]
+   ],
+   "source": "open-exercises-dataset/leg-press"
+  },
+  {
+   "name": "pic/Leg_Swings",
+   "files": [
+    "Leg_Swings-start.png",
+    "Leg_Swings-end.png"
+   ],
+   "sizes": [
+    [
+     273,
+     273
+    ],
+    [
+     273,
+     273
+    ]
+   ],
+   "source": "open-exercises-dataset/front-to-back-leg-swing"
+  },
+  {
+   "name": "pic/Leverage_Incline_Chest_Press",
+   "files": [
+    "Leverage_Incline_Chest_Press-start.png",
+    "Leverage_Incline_Chest_Press-end.png"
+   ],
+   "sizes": [
+    [
+     438,
+     379
+    ],
+    [
+     438,
+     379
+    ]
+   ],
+   "source": "open-exercises-dataset/machine-incline-chest-press"
+  },
+  {
+   "name": "pic/Low_Cable_Crossover",
+   "files": [
+    "Low_Cable_Crossover-start.png",
+    "Low_Cable_Crossover-end.png"
+   ],
+   "sizes": [
+    [
+     451,
+     384
+    ],
+    [
+     451,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-low-to-high-fly"
+  },
+  {
+   "name": "pic/Lying_Dumbbell_Tricep_Extension",
+   "files": [
+    "Lying_Dumbbell_Tricep_Extension-start.png",
+    "Lying_Dumbbell_Tricep_Extension-end.png"
+   ],
+   "sizes": [
+    [
+     463,
+     384
+    ],
+    [
+     463,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-lying-triceps-extension"
+  },
+  {
+   "name": "pic/Lying_Leg_Curls",
+   "files": [
+    "Lying_Leg_Curls-start.png",
+    "Lying_Leg_Curls-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     358
+    ],
+    [
+     480,
+     358
+    ]
+   ],
+   "source": "open-exercises-dataset/lying-leg-curl"
+  },
+  {
+   "name": "pic/Machine_Bench_Press",
+   "files": [
+    "Machine_Bench_Press-start.png",
+    "Machine_Bench_Press-end.png"
+   ],
+   "sizes": [
+    [
+     415,
+     379
+    ],
+    [
+     415,
+     379
+    ]
+   ],
+   "source": "open-exercises-dataset/machine-chest-press"
+  },
+  {
+   "name": "pic/Machine_Glute_Kickback",
+   "files": [
+    "Machine_Glute_Kickback-start.png",
+    "Machine_Glute_Kickback-end.png"
+   ],
+   "sizes": [
+    [
+     435,
+     383
+    ],
+    [
+     435,
+     383
+    ]
+   ],
+   "source": "open-exercises-dataset/machine-glute-kickback"
+  },
+  {
+   "name": "pic/Machine_Preacher_Curls",
+   "files": [
+    "Machine_Preacher_Curls-start.png",
+    "Machine_Preacher_Curls-end.png"
+   ],
+   "sizes": [
+    [
+     350,
+     384
+    ],
+    [
+     350,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/machine-preacher-curl"
+  },
+  {
+   "name": "pic/Machine_Shoulder_Military_Press",
+   "files": [
+    "Machine_Shoulder_Military_Press-start.png",
+    "Machine_Shoulder_Military_Press-end.png"
+   ],
+   "sizes": [
+    [
+     436,
+     384
+    ],
+    [
+     436,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/machine-shoulder-press"
+  },
+  {
+   "name": "pic/Machine_Triceps_Extension",
+   "files": [
+    "Machine_Triceps_Extension-start.png",
+    "Machine_Triceps_Extension-end.png"
+   ],
+   "sizes": [
+    [
+     340,
+     383
+    ],
+    [
+     340,
+     383
+    ]
+   ],
+   "source": "open-exercises-dataset/machine-triceps-extension"
+  },
+  {
+   "name": "pic/Monster_Walk",
+   "files": [
+    "Monster_Walk-start.png",
+    "Monster_Walk-end.png"
+   ],
+   "sizes": [
+    [
+     359,
+     384
+    ],
+    [
+     359,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/band-lateral-walk"
+  },
+  {
+   "name": "pic/Natural_Glute_Ham_Raise",
+   "files": [
+    "Natural_Glute_Ham_Raise-start.png",
+    "Natural_Glute_Ham_Raise-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     360
+    ],
+    [
+     480,
+     360
+    ]
+   ],
+   "source": "open-exercises-dataset/nordic-hamstring-curl"
+  },
+  {
+   "name": "pic/Neutral_Grip_Chin-Up",
+   "files": [
+    "Neutral_Grip_Chin-Up-start.png",
+    "Neutral_Grip_Chin-Up-end.png"
+   ],
+   "sizes": [
+    [
+     297,
+     384
+    ],
+    [
+     297,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/neutral-grip-pull-up"
+  },
+  {
+   "name": "pic/One_Arm_Cable_Upright_Row",
+   "files": [
+    "One_Arm_Cable_Upright_Row-start.png",
+    "One_Arm_Cable_Upright_Row-end.png"
+   ],
+   "sizes": [
+    [
+     356,
+     381
+    ],
+    [
+     356,
+     381
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-upright-row"
+  },
+  {
+   "name": "pic/One_Arm_Dumbbell_Preacher_Curl",
+   "files": [
+    "One_Arm_Dumbbell_Preacher_Curl-start.png",
+    "One_Arm_Dumbbell_Preacher_Curl-end.png"
+   ],
+   "sizes": [
+    [
+     343,
+     380
+    ],
+    [
+     343,
+     380
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-single-arm-preacher-curl"
+  },
+  {
+   "name": "pic/One_Arm_Dumbbell_Shoulder_Press",
+   "files": [
+    "One_Arm_Dumbbell_Shoulder_Press-start.png",
+    "One_Arm_Dumbbell_Shoulder_Press-end.png"
+   ],
+   "sizes": [
+    [
+     197,
+     383
+    ],
+    [
+     197,
+     383
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-single-arm-shoulder-press"
+  },
+  {
+   "name": "pic/One_Arm_Lat_Pulldown",
+   "files": [
+    "One_Arm_Lat_Pulldown-start.png",
+    "One_Arm_Lat_Pulldown-end.png"
+   ],
+   "sizes": [
+    [
+     332,
+     384
+    ],
+    [
+     332,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-single-arm-lat-pulldown"
+  },
+  {
+   "name": "pic/One-Arm_Dumbbell_Row",
+   "files": [
+    "One-Arm_Dumbbell_Row-start.png",
+    "One-Arm_Dumbbell_Row-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     431
+    ],
+    [
+     480,
+     431
+    ]
+   ],
+   "source": "open-exercise-illustrations/dumbbell-row"
+  },
+  {
+   "name": "pic/One-Legged_Cable_Kickback",
+   "files": [
+    "One-Legged_Cable_Kickback-start.png",
+    "One-Legged_Cable_Kickback-end.png"
+   ],
+   "sizes": [
+    [
+     416,
+     383
+    ],
+    [
+     416,
+     383
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-glute-kickback"
+  },
+  {
+   "name": "pic/Pallof_Press",
+   "files": [
+    "Pallof_Press-start.png",
+    "Pallof_Press-end.png"
+   ],
+   "sizes": [
+    [
+     391,
+     384
+    ],
+    [
+     391,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-pallof-press"
+  },
+  {
+   "name": "pic/Preacher_Curl",
+   "files": [
+    "Preacher_Curl-start.png",
+    "Preacher_Curl-end.png"
+   ],
+   "sizes": [
+    [
+     331,
+     382
+    ],
+    [
+     331,
+     382
+    ]
+   ],
+   "source": "open-exercises-dataset/ez-bar-preacher-curl"
+  },
+  {
+   "name": "pic/Pull_Through",
+   "files": [
+    "Pull_Through-start.png",
+    "Pull_Through-end.png"
+   ],
+   "sizes": [
+    [
+     405,
+     384
+    ],
+    [
+     405,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-pull-through"
+  },
+  {
+   "name": "pic/Pullups",
+   "files": [
+    "Pullups-start.png",
+    "Pullups-end.png"
+   ],
+   "sizes": [
+    [
+     308,
+     384
+    ],
+    [
+     308,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/pull-up"
+  },
+  {
+   "name": "pic/Push-Ups_With_Feet_Elevated",
+   "files": [
+    "Push-Ups_With_Feet_Elevated-start.png",
+    "Push-Ups_With_Feet_Elevated-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     245
+    ],
+    [
+     480,
+     245
+    ]
+   ],
+   "source": "open-exercises-dataset/decline-push-up"
+  },
+  {
+   "name": "pic/Pushups",
+   "files": [
+    "Pushups-start.png",
+    "Pushups-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     299
+    ],
+    [
+     480,
+     299
+    ]
+   ],
+   "source": "open-exercises-dataset/push-up"
+  },
+  {
+   "name": "pic/Reverse_Crunch",
+   "files": [
+    "Reverse_Crunch-start.png",
+    "Reverse_Crunch-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     337
+    ],
+    [
+     480,
+     337
+    ]
+   ],
+   "source": "open-exercises-dataset/reverse-crunch"
+  },
+  {
+   "name": "pic/Reverse_Grip_Bent-Over_Rows",
+   "files": [
+    "Reverse_Grip_Bent-Over_Rows-start.png",
+    "Reverse_Grip_Bent-Over_Rows-end.png"
+   ],
+   "sizes": [
+    [
+     296,
+     383
+    ],
+    [
+     296,
+     383
+    ]
+   ],
+   "source": "open-exercises-dataset/barbell-reverse-grip-bent-over-row"
+  },
+  {
+   "name": "pic/Reverse_Nordic",
+   "files": [
+    "Reverse_Nordic-start.png",
+    "Reverse_Nordic-end.png"
+   ],
+   "sizes": [
+    [
+     361,
+     381
+    ],
+    [
+     361,
+     381
+    ]
+   ],
+   "source": "open-exercises-dataset/reverse-nordic-curl"
+  },
+  {
+   "name": "pic/Romanian_Deadlift",
+   "files": [
+    "Romanian_Deadlift-start.png",
+    "Romanian_Deadlift-end.png"
+   ],
+   "sizes": [
+    [
+     222,
+     384
+    ],
+    [
+     222,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/barbell-romanian-deadlift"
+  },
+  {
+   "name": "pic/Scapular_Pull-Up",
+   "files": [
+    "Scapular_Pull-Up-start.png",
+    "Scapular_Pull-Up-end.png"
+   ],
+   "sizes": [
+    [
+     261,
+     480
+    ],
+    [
+     261,
+     480
+    ]
+   ],
+   "source": "open-exercise-illustrations/scap-pulls"
+  },
+  {
+   "name": "pic/Seated_Barbell_Shoulder_Press",
+   "files": [
+    "Seated_Barbell_Shoulder_Press-start.png",
+    "Seated_Barbell_Shoulder_Press-end.png"
+   ],
+   "sizes": [
+    [
+     377,
+     384
+    ],
+    [
+     377,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/barbell-seated-overhead-press"
+  },
+  {
+   "name": "pic/Seated_Bent-Over_Rear_Delt_Raise",
+   "files": [
+    "Seated_Bent-Over_Rear_Delt_Raise-start.png",
+    "Seated_Bent-Over_Rear_Delt_Raise-end.png"
+   ],
+   "sizes": [
+    [
+     439,
+     384
+    ],
+    [
+     439,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-reverse-fly"
+  },
+  {
+   "name": "pic/Seated_Cable_Rows",
+   "files": [
+    "Seated_Cable_Rows-start.png",
+    "Seated_Cable_Rows-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     376
+    ],
+    [
+     480,
+     376
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-seated-row"
+  },
+  {
+   "name": "pic/Seated_Calf_Raise",
+   "files": [
+    "Seated_Calf_Raise-start.png",
+    "Seated_Calf_Raise-end.png"
+   ],
+   "sizes": [
+    [
+     305,
+     361
+    ],
+    [
+     305,
+     361
+    ]
+   ],
+   "source": "open-exercises-dataset/seated-calf-raise"
+  },
+  {
+   "name": "pic/Seated_Leg_Curl",
+   "files": [
+    "Seated_Leg_Curl-start.png",
+    "Seated_Leg_Curl-end.png"
+   ],
+   "sizes": [
+    [
+     303,
+     304
+    ],
+    [
+     303,
+     304
+    ]
+   ],
+   "source": "open-exercises-dataset/seated-leg-curl"
+  },
+  {
+   "name": "pic/Seated_One-arm_Cable_Pulley_Rows",
+   "files": [
+    "Seated_One-arm_Cable_Pulley_Rows-start.png",
+    "Seated_One-arm_Cable_Pulley_Rows-end.png"
+   ],
+   "sizes": [
+    [
+     474,
+     384
+    ],
+    [
+     474,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-seated-single-arm-row"
+  },
+  {
+   "name": "pic/Seated_Side_Lateral_Raise",
+   "files": [
+    "Seated_Side_Lateral_Raise-start.png",
+    "Seated_Side_Lateral_Raise-end.png"
+   ],
+   "sizes": [
+    [
+     402,
+     382
+    ],
+    [
+     402,
+     382
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-seated-lateral-raise"
+  },
+  {
+   "name": "pic/Side_Lateral_Raise",
+   "files": [
+    "Side_Lateral_Raise-start.png",
+    "Side_Lateral_Raise-end.png"
+   ],
+   "sizes": [
+    [
+     358,
+     380
+    ],
+    [
+     358,
+     380
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-lateral-raise"
+  },
+  {
+   "name": "pic/Single_Leg_Glute_Bridge",
+   "files": [
+    "Single_Leg_Glute_Bridge-start.png",
+    "Single_Leg_Glute_Bridge-end.png"
+   ],
+   "sizes": [
+    [
+     480,
+     268
+    ],
+    [
+     480,
+     268
+    ]
+   ],
+   "source": "open-exercises-dataset/single-leg-glute-bridge"
+  },
+  {
+   "name": "pic/Single_Leg_Romanian_Deadlift",
+   "files": [
+    "Single_Leg_Romanian_Deadlift-start.png",
+    "Single_Leg_Romanian_Deadlift-end.png"
+   ],
+   "sizes": [
+    [
+     441,
+     384
+    ],
+    [
+     441,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-single-leg-deadlift"
+  },
+  {
+   "name": "pic/Single-Leg_Leg_Extension",
+   "files": [
+    "Single-Leg_Leg_Extension-start.png",
+    "Single-Leg_Leg_Extension-end.png"
+   ],
+   "sizes": [
+    [
+     292,
+     272
+    ],
+    [
+     292,
+     272
+    ]
+   ],
+   "source": "open-exercises-dataset/single-leg-extension"
+  },
+  {
+   "name": "pic/Split_Squat_with_Dumbbells",
+   "files": [
+    "Split_Squat_with_Dumbbells-start.png",
+    "Split_Squat_with_Dumbbells-end.png"
+   ],
+   "sizes": [
+    [
+     249,
+     384
+    ],
+    [
+     249,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-split-squat"
+  },
+  {
+   "name": "pic/Squats_-_With_Bands",
+   "files": [
+    "Squats_-_With_Bands-start.png",
+    "Squats_-_With_Bands-end.png"
+   ],
+   "sizes": [
+    [
+     178,
+     384
+    ],
+    [
+     178,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/band-squat"
+  },
+  {
+   "name": "pic/Standing_Biceps_Cable_Curl",
+   "files": [
+    "Standing_Biceps_Cable_Curl-start.png",
+    "Standing_Biceps_Cable_Curl-end.png"
+   ],
+   "sizes": [
+    [
+     296,
+     384
+    ],
+    [
+     296,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-curl"
+  },
+  {
+   "name": "pic/Standing_Calf_Raises",
+   "files": [
+    "Standing_Calf_Raises-start.png",
+    "Standing_Calf_Raises-end.png"
+   ],
+   "sizes": [
+    [
+     330,
+     384
+    ],
+    [
+     330,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/machine-standing-calf-raise"
+  },
+  {
+   "name": "pic/Standing_Dumbbell_Calf_Raise",
+   "files": [
+    "Standing_Dumbbell_Calf_Raise-start.png",
+    "Standing_Dumbbell_Calf_Raise-end.png"
+   ],
+   "sizes": [
+    [
+     141,
+     384
+    ],
+    [
+     141,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-standing-calf-raise"
+  },
+  {
+   "name": "pic/Standing_Dumbbell_Triceps_Extension",
+   "files": [
+    "Standing_Dumbbell_Triceps_Extension-start.png",
+    "Standing_Dumbbell_Triceps_Extension-end.png"
+   ],
+   "sizes": [
+    [
+     136,
+     384
+    ],
+    [
+     136,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-overhead-triceps-extension"
+  },
+  {
+   "name": "pic/Standing_Dumbbell_Upright_Row",
+   "files": [
+    "Standing_Dumbbell_Upright_Row-start.png",
+    "Standing_Dumbbell_Upright_Row-end.png"
+   ],
+   "sizes": [
+    [
+     215,
+     384
+    ],
+    [
+     215,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-upright-row"
+  },
+  {
+   "name": "pic/Standing_Leg_Curl",
+   "files": [
+    "Standing_Leg_Curl-start.png",
+    "Standing_Leg_Curl-end.png"
+   ],
+   "sizes": [
+    [
+     449,
+     480
+    ],
+    [
+     449,
+     480
+    ]
+   ],
+   "source": "open-exercise-illustrations/standing-leg-curl-machine"
+  },
+  {
+   "name": "pic/Standing_Low-Pulley_Deltoid_Raise",
+   "files": [
+    "Standing_Low-Pulley_Deltoid_Raise-start.png",
+    "Standing_Low-Pulley_Deltoid_Raise-end.png"
+   ],
+   "sizes": [
+    [
+     407,
+     384
+    ],
+    [
+     407,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-single-arm-lateral-raise"
+  },
+  {
+   "name": "pic/Standing_Military_Press",
+   "files": [
+    "Standing_Military_Press-start.png",
+    "Standing_Military_Press-end.png"
+   ],
+   "sizes": [
+    [
+     293,
+     384
+    ],
+    [
+     293,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/barbell-overhead-press"
+  },
+  {
+   "name": "pic/Stiff-Legged_Dumbbell_Deadlift",
+   "files": [
+    "Stiff-Legged_Dumbbell_Deadlift-start.png",
+    "Stiff-Legged_Dumbbell_Deadlift-end.png"
+   ],
+   "sizes": [
+    [
+     249,
+     384
+    ],
+    [
+     249,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-romanian-deadlift"
+  },
+  {
+   "name": "pic/Straight-Arm_Pulldown",
+   "files": [
+    "Straight-Arm_Pulldown-start.png",
+    "Straight-Arm_Pulldown-end.png"
+   ],
+   "sizes": [
+    [
+     425,
+     384
+    ],
+    [
+     425,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-straight-arm-pulldown"
+  },
+  {
+   "name": "pic/Thigh_Abductor",
+   "files": [
+    "Thigh_Abductor-start.png",
+    "Thigh_Abductor-end.png"
+   ],
+   "sizes": [
+    [
+     353,
+     383
+    ],
+    [
+     353,
+     383
+    ]
+   ],
+   "source": "open-exercises-dataset/machine-hip-abduction"
+  },
+  {
+   "name": "pic/Thigh_Adductor",
+   "files": [
+    "Thigh_Adductor-start.png",
+    "Thigh_Adductor-end.png"
+   ],
+   "sizes": [
+    [
+     381,
+     381
+    ],
+    [
+     381,
+     381
+    ]
+   ],
+   "source": "open-exercises-dataset/machine-hip-adduction"
+  },
+  {
+   "name": "pic/Tricep_Dumbbell_Kickback",
+   "files": [
+    "Tricep_Dumbbell_Kickback-start.png",
+    "Tricep_Dumbbell_Kickback-end.png"
+   ],
+   "sizes": [
+    [
+     377,
+     384
+    ],
+    [
+     377,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-triceps-kickback"
+  },
+  {
+   "name": "pic/Triceps_Pushdown",
+   "files": [
+    "Triceps_Pushdown-start.png",
+    "Triceps_Pushdown-end.png"
+   ],
+   "sizes": [
+    [
+     298,
+     384
+    ],
+    [
+     298,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-triceps-pushdown"
+  },
+  {
+   "name": "pic/Triceps_Pushdown_-_Rope_Attachment",
+   "files": [
+    "Triceps_Pushdown_-_Rope_Attachment-start.png",
+    "Triceps_Pushdown_-_Rope_Attachment-end.png"
+   ],
+   "sizes": [
+    [
+     292,
+     384
+    ],
+    [
+     292,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-rope-triceps-pushdown"
+  },
+  {
+   "name": "pic/Triceps_Pushdown_-_V-Bar_Attachment",
+   "files": [
+    "Triceps_Pushdown_-_V-Bar_Attachment-start.png",
+    "Triceps_Pushdown_-_V-Bar_Attachment-end.png"
+   ],
+   "sizes": [
+    [
+     298,
+     384
+    ],
+    [
+     298,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/cable-triceps-pushdown"
+  },
+  {
+   "name": "pic/Underhand_Cable_Pulldowns",
+   "files": [
+    "Underhand_Cable_Pulldowns-start.png",
+    "Underhand_Cable_Pulldowns-end.png"
+   ],
+   "sizes": [
+    [
+     348,
+     384
+    ],
+    [
+     348,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/reverse-grip-lat-pulldown"
+  },
+  {
+   "name": "pic/V-Bar_Pulldown",
+   "files": [
+    "V-Bar_Pulldown-start.png",
+    "V-Bar_Pulldown-end.png"
+   ],
+   "sizes": [
+    [
+     356,
+     384
+    ],
+    [
+     356,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/neutral-grip-lat-pulldown"
+  },
+  {
+   "name": "pic/Weighted_Sissy_Squat",
+   "files": [
+    "Weighted_Sissy_Squat-start.png",
+    "Weighted_Sissy_Squat-end.png"
+   ],
+   "sizes": [
+    [
+     320,
+     384
+    ],
+    [
+     320,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/weighted-sissy-squat"
+  },
+  {
+   "name": "pic/Wide-Grip_Lat_Pulldown",
+   "files": [
+    "Wide-Grip_Lat_Pulldown-start.png",
+    "Wide-Grip_Lat_Pulldown-end.png"
+   ],
+   "sizes": [
+    [
+     320,
+     384
+    ],
+    [
+     320,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/lat-pulldown"
+  },
+  {
+   "name": "pic/Zottman_Curl",
+   "files": [
+    "Zottman_Curl-start.png",
+    "Zottman_Curl-end.png"
+   ],
+   "sizes": [
+    [
+     192,
+     384
+    ],
+    [
+     192,
+     384
+    ]
+   ],
+   "source": "open-exercises-dataset/dumbbell-zottman-curl"
+  }
+ ]
+}

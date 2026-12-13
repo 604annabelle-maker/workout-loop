@@ -1,5 +1,5 @@
 """
-Cuts the figure and its equipment out of a picture, for vendor-animations.mts:
+Cuts the figure and its equipment out of a picture, for vendor-pictures.mts:
 Open Exercise Illustrations draws on a black background, which she asked to
 have taken out. A flood fill could not tell dark shorts or a black machine
 from the backdrop; BiRefNet, a segmentation model, can. The lite version of
@@ -10,7 +10,7 @@ it lost part of a black bench, so this is the full one.
 
 Writes a PNG whose background is transparent. The model (about 1GB) is
 downloaded on first use, and needs about 9GB of memory, so one picture per
-run: vendor-animations.mts runs this once for each.
+run: vendor-pictures.mts runs this once for each.
 """
 
 import sys
